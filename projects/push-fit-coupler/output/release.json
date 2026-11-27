@@ -1,0 +1,41 @@
+{
+  "project": "push-fit-coupler",
+  "released_utc": "2026-11-27T19:51:18+00:00",
+  "spec_revision": 4,
+  "spec_status": "confirmed",
+  "forced": false,
+  "materials": [
+    "PLA"
+  ],
+  "fits": {
+    "PLA": {
+      "source": "fits.json (printer not named, PLA)",
+      "press": 0.05,
+      "snug": 0.1,
+      "sliding": 0.2,
+      "free": 0.3
+    }
+  },
+  "files": {
+    "PLA/print-sheet.md": "da0c4b788d780b54a9ea474c6e054ce8a14fec318097752985723cb85d56e4a6",
+    "PLA/push-fit-coupler-attachment.json": "be42fb492c53fc60c97c26236c3155865c919d4f47f90a64f5f4c23f341d1b57",
+    "PLA/push-fit-coupler-attachment.stl": "b560acb869f7a4bea7d18b0fd9a99466e885881849481e833098780453d03197",
+    "PLA/push-fit-coupler-mount.json": "7e102f3a59b5b3296e3c9f1b7f5ceaafe4ffb23b8a5d069cb7f23de77a5edc0b",
+    "PLA/push-fit-coupler-mount.stl": "7b3e994c16afa5bdb10a91e5b4e543e18e8fa9d1cb1230aac1192f37c090a0fa",
+    "PLA/push-fit-coupler-PLA.3mf": "4612f938efd9ea2acd083f8cb5c589016e296daf7ab84223d236c778b99fdddd",
+    "push-fit-coupler-drawing.svg": "59582eb0245edfc1b07b5707273bf291e13a0043e29393213e2013bc8eff5cfe",
+    "push-fit-coupler-spec.md": "f6e09e09e8421ab4cd065987646a83500cb2f4a39765154bf9f6da86fc34f7df"
+  },
+  "printcheck_warnings": {
+    "PLA/push-fit-coupler-attachment": [
+      "overhang: 60.4 mm2 of downward faces steeper than 45 deg (0.2 mm2 of it flat, not a short bridge); supports needed or redesign (chamfer, teardrop, split)",
+      "small_holes: 1 hole(s) narrower than 3 mm: they print undersize, compensate or drill out",
+      "thin_walls: 20/400 samples thinner than 0.8 mm (2 x nozzle), thinnest 0.097 mm"
+    ],
+    "PLA/push-fit-coupler-mount": [
+      "overhang: 33.4 mm2 of downward faces steeper than 45 deg (0.0 mm2 of it flat, not a short bridge); supports needed or redesign (chamfer, teardrop, split)",
+      "small_holes: 4 hole(s) narrower than 3 mm: they print undersize, compensate or drill out; 5 horizontal hole(s): use a teardrop or accept a rough top",
+      "thin_walls: 12/400 samples thinner than 0.8 mm (2 x nozzle), thinnest 0.055 mm"
+    ]
+  }
+}

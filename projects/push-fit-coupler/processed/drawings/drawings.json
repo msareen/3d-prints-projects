@@ -1,0 +1,132 @@
+{
+  "generated_utc": "2026-11-27T19:51:12+00:00",
+  "scale": "2:1",
+  "plan_cut_z": 7.6,
+  "bbox": {
+    "min": [
+      -8.0,
+      0.0,
+      0.0
+    ],
+    "max": [
+      54.7,
+      31.181,
+      15.2
+    ],
+    "size": [
+      62.7,
+      31.181,
+      15.2
+    ]
+  },
+  "parts": [
+    "push-fit-coupler-attachment",
+    "push-fit-coupler-mount"
+  ],
+  "views": {
+    "front": {
+      "visible_edges": 717,
+      "hidden_edges": 6242
+    },
+    "side": {
+      "visible_edges": 1033,
+      "hidden_edges": 7019
+    },
+    "top": {
+      "visible_edges": 2698,
+      "hidden_edges": 4382
+    },
+    "plan": {
+      "visible_edges": 2641,
+      "hidden_edges": 0
+    }
+  },
+  "checks": [
+    {
+      "check": "envelope X",
+      "spec": 62.7,
+      "model": 62.7,
+      "tol": 0.1,
+      "ok": true
+    },
+    {
+      "check": "envelope Y",
+      "spec": 31.1813,
+      "model": 31.181,
+      "tol": 0.1,
+      "ok": true
+    },
+    {
+      "check": "envelope Z",
+      "spec": 15.2,
+      "model": 15.2,
+      "tol": 0.1,
+      "ok": true
+    },
+    {
+      "check": "D9 front horizontal",
+      "measured": 16.0,
+      "expect": 16.0,
+      "tol": 0.2,
+      "ok": true
+    },
+    {
+      "check": "D11 front vertical",
+      "measured": 12.0,
+      "expect": 12.0,
+      "tol": 0.2,
+      "ok": true
+    },
+    {
+      "check": "D1 front horizontal",
+      "measured": 40.7,
+      "expect": 40.7000122,
+      "tol": 0.05,
+      "ok": true
+    },
+    {
+      "check": "D10 top vertical",
+      "measured": 12.4,
+      "expect": 12.4,
+      "tol": 0.2,
+      "ok": true
+    },
+    {
+      "check": "D12 top vertical",
+      "measured": 12.4,
+      "expect": 12.4,
+      "tol": 0.2,
+      "ok": true
+    },
+    {
+      "check": "D47 top vertical",
+      "measured": 6.0,
+      "expect": 6.0,
+      "tol": 0.2,
+      "ok": true
+    },
+    {
+      "check": "D16 side vertical",
+      "measured": 3.8,
+      "expect": 3.8,
+      "tol": 0.2,
+      "ok": true
+    },
+    {
+      "check": "D46 plan vertical",
+      "measured": 7.0,
+      "expect": 7.0,
+      "tol": 0.2,
+      "ok": true
+    },
+    {
+      "check": "D53 top vertical",
+      "measured": 5.8,
+      "expect": 5.8,
+      "tol": 0.2,
+      "ok": true
+    }
+  ],
+  "errors": [],
+  "ok": true
+}

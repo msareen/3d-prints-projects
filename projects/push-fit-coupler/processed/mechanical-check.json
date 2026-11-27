@@ -1,0 +1,677 @@
+{
+  "material": "PLA",
+  "fits": {
+    "snug": 0.1,
+    "sliding": 0.2
+  },
+  "seated_overlap_mm3": 2.128982753979436e-14,
+  "unscrew_sweep_max_overlap_mm3": 2.128982753979436e-14,
+  "unscrew_turns_checked": 4.5,
+  "face_into_mount_10deg_overlap_mm3": 2.479998621802631,
+  "free_turn_past_design_angle_tighten_deg": 14,
+  "free_turn_loosen_deg": 96,
+  "m6_nominal_overlap_mm3": 0.0,
+  "fitting_envelope_seated_overlap_mm3": 0.0,
+  "fitting_envelope_sweep_max_overlap_mm3": 0.0,
+  "fitting_axis_to_mount_face_mm": 6.6000000000000005,
+  "watertight": {
+    "mount": true,
+    "attachment": true
+  },
+  "passed": true,
+  "note": "Both threads come from one helix in the joint frame; the male helix is pre-shifted by THREAD_PRESHIFT toward the load flank. free_turn_past_design_angle_tighten_deg is how far the part can still turn on its seated face before a flank bears (nominal CAD; FDM swell reduces it). Nominal CAD clearance only: print accuracy and tightening torque are not modelled.",
+  "unscrew_sweep": [
+    {
+      "deg": 0.0,
+      "overlap_mm3": 2.128982753979436e-14
+    },
+    {
+      "deg": 10.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "deg": 20.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "deg": 30.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "deg": 40.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "deg": 50.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "deg": 60.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "deg": 70.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "deg": 80.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "deg": 90.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "deg": 100.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "deg": 110.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "deg": 120.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "deg": 130.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "deg": 140.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "deg": 150.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "deg": 160.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "deg": 170.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "deg": 180.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "deg": 190.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "deg": 200.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "deg": 210.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "deg": 220.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "deg": 230.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "deg": 240.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "deg": 250.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "deg": 260.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "deg": 270.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "deg": 280.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "deg": 290.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "deg": 300.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "deg": 310.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "deg": 320.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "deg": 330.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "deg": 340.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "deg": 350.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "deg": 360.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "deg": 370.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "deg": 380.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "deg": 390.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "deg": 400.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "deg": 410.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "deg": 420.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "deg": 430.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "deg": 440.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "deg": 450.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "deg": 460.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "deg": 470.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "deg": 480.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "deg": 490.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "deg": 500.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "deg": 510.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "deg": 520.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "deg": 530.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "deg": 540.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "deg": 550.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "deg": 560.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "deg": 570.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "deg": 580.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "deg": 590.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "deg": 600.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "deg": 610.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "deg": 620.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "deg": 630.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "deg": 640.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "deg": 650.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "deg": 660.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "deg": 670.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "deg": 680.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "deg": 690.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "deg": 700.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "deg": 710.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "deg": 720.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "deg": 730.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "deg": 740.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "deg": 750.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "deg": 760.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "deg": 770.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "deg": 780.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "deg": 790.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "deg": 800.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "deg": 810.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "deg": 820.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "deg": 830.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "deg": 840.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "deg": 850.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "deg": 860.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "deg": 870.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "deg": 880.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "deg": 890.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "deg": 900.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "deg": 910.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "deg": 920.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "deg": 930.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "deg": 940.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "deg": 950.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "deg": 960.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "deg": 970.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "deg": 980.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "deg": 990.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "deg": 1000.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "deg": 1010.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "deg": 1020.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "deg": 1030.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "deg": 1040.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "deg": 1050.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "deg": 1060.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "deg": 1070.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "deg": 1080.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "deg": 1090.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "deg": 1100.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "deg": 1110.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "deg": 1120.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "deg": 1130.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "deg": 1140.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "deg": 1150.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "deg": 1160.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "deg": 1170.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "deg": 1180.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "deg": 1190.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "deg": 1200.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "deg": 1210.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "deg": 1220.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "deg": 1230.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "deg": 1240.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "deg": 1250.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "deg": 1260.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "deg": 1270.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "deg": 1280.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "deg": 1290.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "deg": 1300.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "deg": 1310.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "deg": 1320.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "deg": 1330.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "deg": 1340.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "deg": 1350.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "deg": 1360.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "deg": 1370.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "deg": 1380.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "deg": 1390.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "deg": 1400.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "deg": 1410.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "deg": 1420.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "deg": 1430.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "deg": 1440.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "deg": 1450.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "deg": 1460.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "deg": 1470.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "deg": 1480.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "deg": 1490.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "deg": 1500.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "deg": 1510.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "deg": 1520.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "deg": 1530.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "deg": 1540.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "deg": 1550.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "deg": 1560.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "deg": 1570.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "deg": 1580.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "deg": 1590.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "deg": 1600.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "deg": 1610.0,
+      "overlap_mm3": 0.0
+    },
+    {
+      "deg": 1620.0,
+      "overlap_mm3": 0.0
+    }
+  ]
+}

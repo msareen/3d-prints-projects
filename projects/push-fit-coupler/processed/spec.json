@@ -1,0 +1,712 @@
+{
+ "schema": "design-pipeline/spec@1",
+ "project": "push-fit-coupler",
+ "status": "confirmed",
+ "revision": 4,
+ "units": "mm",
+ "summary": "Two PLA parts joined by an M10x1.5 screw thread. The original handle mount is kept, but its twist-lock socket is filled and replaced by an M10 threaded hole. The new attachment carries the male M10 stub directly on its back face (the stop face), and the exposed M6x1 seat for the brass push-fit fitting; bare filament enters opposite the outgoing tube.",
+ "inputs": [
+  {
+   "file": "input/brief.md",
+   "kind": "text",
+   "notes": "Original user request"
+  },
+  {
+   "file": "input/pushfit_coupler.3mf",
+   "kind": "model",
+   "notes": "One watertight original mount; designer user_1409559140, license metadata BY-NC"
+  },
+  {
+   "file": "input/Screenshot 2026-11-27 215206.png",
+   "kind": "screenshot",
+   "notes": "PC4-M6 listing: M6, OD 4 mm PTFE tube, 1.75 mm filament; also says PC4-01"
+  },
+  {
+   "file": "input/Screenshot 2026-11-27 215347.png",
+   "kind": "screenshot",
+   "notes": "Original handle assembly, no dimension callouts"
+  },
+  {
+   "file": "input/Screenshot 2026-11-27 222826.png",
+   "kind": "screenshot",
+   "notes": "Original mount close-up, no dimension callouts"
+  }
+ ],
+ "datum": {
+  "origin": "Print layout. Attachment: X=0 at centre of body width, Y=0 at front of threaded body, Z=0 on bed. Mount: original source orientation, minimum corner at X=MOUNT_X (14), Y=0, Z=0.",
+  "x": "Attachment across the body; mount along its long arm",
+  "y": "Attachment: along the screw axis toward the mount; mount: toward its socket face",
+  "z": "Print direction. Attachment: filament axis, toward the metal fitting"
+ },
+ "print": {
+  "printer": "Bambu Lab A1 mini",
+  "printer_bed": [
+   180,
+   180,
+   180
+  ],
+  "nozzle": 0.4,
+  "layer": 0.2,
+  "material": "PLA",
+  "materials": [
+   "PLA"
+  ],
+  "supports": true,
+  "orientation": "Mount: original orientation, threaded hole axis horizontal. Attachment: body upright (M6 seat vertical, on top), M10 stub horizontal with a flat on the bed",
+  "quantity": 1
+ },
+ "parts": [
+  {
+   "name": "push-fit-coupler-mount",
+   "description": "Original handle mount; twist-lock socket filled, M10x1.5 threaded hole added"
+  },
+  {
+   "name": "push-fit-coupler-attachment",
+   "description": "Body with M6x1 seat and filament passage; its back face is the stop; M10x1.5 male stub"
+  }
+ ],
+ "dimensions": [
+  {
+   "id": "D1",
+   "name": "Mount X envelope (original, unchanged)",
+   "value": 40.7000122,
+   "basis": "measured",
+   "confidence": "high",
+   "critical": true,
+   "source": "input/pushfit_coupler.3mf transformed vertex bounds",
+   "fit": null
+  },
+  {
+   "id": "D2",
+   "name": "Mount Y envelope (original, unchanged)",
+   "value": 31.1813183,
+   "basis": "measured",
+   "confidence": "high",
+   "critical": true,
+   "source": "input/pushfit_coupler.3mf transformed vertex bounds",
+   "fit": null
+  },
+  {
+   "id": "D3",
+   "name": "Mount Z envelope (original, unchanged)",
+   "value": 15.20001221,
+   "basis": "measured",
+   "confidence": "high",
+   "critical": true,
+   "source": "input/pushfit_coupler.3mf transformed vertex bounds",
+   "fit": null
+  },
+  {
+   "id": "D4",
+   "name": "Fitting nominal thread major diameter",
+   "value": 6,
+   "basis": "given",
+   "confidence": "high",
+   "critical": true,
+   "source": "User explicitly confirmed M6x1 in follow-up",
+   "fit": null,
+   "param": "THREAD_D"
+  },
+  {
+   "id": "D5",
+   "name": "Fitting exposed thread length",
+   "value": 5,
+   "basis": "given",
+   "confidence": "high",
+   "critical": true,
+   "source": "User: 5mm thread lenght",
+   "fit": null,
+   "param": "HARDWARE_LENGTH"
+  },
+  {
+   "id": "D6",
+   "name": "PTFE tube outer diameter",
+   "value": 4,
+   "basis": "measured",
+   "confidence": "medium",
+   "critical": true,
+   "source": "Screenshot 2026-11-27 215206.png: OD 4 mm PTFE Tube",
+   "fit": null
+  },
+  {
+   "id": "D7",
+   "name": "Filament diameter",
+   "value": 1.75,
+   "basis": "measured",
+   "confidence": "medium",
+   "critical": true,
+   "source": "Screenshot 2026-11-27 215206.png: Feed for 1.75 mm Filament",
+   "fit": null
+  },
+  {
+   "id": "D8",
+   "name": "Fitting thread pitch",
+   "value": 1,
+   "basis": "given",
+   "confidence": "high",
+   "critical": true,
+   "source": "User: yes m6x1",
+   "fit": null,
+   "param": "THREAD_PITCH"
+  },
+  {
+   "id": "D9",
+   "name": "Threaded body width",
+   "value": 16.0,
+   "tol": 0.2,
+   "basis": "default",
+   "confidence": "medium",
+   "critical": false,
+   "source": "Engineering choice under user go-ahead; verify by fit test",
+   "fit": null,
+   "param": "BODY_W"
+  },
+  {
+   "id": "D10",
+   "name": "Body depth; back face is the stop face",
+   "value": 12.4,
+   "tol": 0.2,
+   "basis": "default",
+   "confidence": "medium",
+   "critical": false,
+   "source": "Revision 4 design choice (neck removed); verify by fit test",
+   "fit": null,
+   "param": "BODY_D"
+  },
+  {
+   "id": "D11",
+   "name": "Threaded body height / filament path length",
+   "value": 12.0,
+   "tol": 0.2,
+   "basis": "default",
+   "confidence": "medium",
+   "critical": false,
+   "source": "Engineering choice under user go-ahead; verify by fit test",
+   "fit": null,
+   "param": "BODY_H"
+  },
+  {
+   "id": "D12",
+   "name": "Stop face Y (body back face seats on the mount face)",
+   "value": 12.4,
+   "tol": 0.2,
+   "basis": "default",
+   "confidence": "medium",
+   "critical": false,
+   "source": "Revision 4 design choice (neck removed); verify by fit test",
+   "fit": null,
+   "param": "SOCKET_FACE"
+  },
+  {
+   "id": "D16",
+   "name": "Joint axis Z above print bed (attachment)",
+   "value": 3.8,
+   "tol": 0.2,
+   "basis": "default",
+   "confidence": "medium",
+   "critical": false,
+   "source": "Revision 3 design choice (screw joint); verify by fit test",
+   "fit": null,
+   "param": "AXIS_Z"
+  },
+  {
+   "id": "D32",
+   "name": "Filament guide bore diameter",
+   "value": 2.6,
+   "tol": 0.2,
+   "basis": "default",
+   "confidence": "medium",
+   "critical": false,
+   "source": "Engineering choice under user go-ahead; verify by fit test",
+   "fit": null,
+   "param": "PASSAGE_D"
+  },
+  {
+   "id": "D33",
+   "name": "Filament entry mouth diameter",
+   "value": 5.0,
+   "tol": 0.2,
+   "basis": "default",
+   "confidence": "medium",
+   "critical": false,
+   "source": "Engineering choice under user go-ahead; verify by fit test",
+   "fit": null,
+   "param": "ENTRY_D"
+  },
+  {
+   "id": "D34",
+   "name": "Filament entry funnel depth",
+   "value": 1.2,
+   "tol": 0.2,
+   "basis": "default",
+   "confidence": "medium",
+   "critical": false,
+   "source": "Engineering choice under user go-ahead; verify by fit test",
+   "fit": null,
+   "param": "ENTRY_DEPTH"
+  },
+  {
+   "id": "D35",
+   "name": "Threaded socket total depth",
+   "value": 5.4,
+   "tol": 0.2,
+   "basis": "default",
+   "confidence": "medium",
+   "critical": false,
+   "source": "Engineering choice under user go-ahead; verify by fit test",
+   "fit": null,
+   "param": "THREAD_DEPTH"
+  },
+  {
+   "id": "D36",
+   "name": "Thread starting chamfer depth",
+   "value": 0.4,
+   "tol": 0.2,
+   "basis": "default",
+   "confidence": "medium",
+   "critical": false,
+   "source": "Engineering choice under user go-ahead; verify by fit test",
+   "fit": null,
+   "param": "THREAD_ENTRY"
+  },
+  {
+   "id": "D37",
+   "name": "Small bed-edge relief",
+   "value": 0.2,
+   "tol": 0.2,
+   "basis": "default",
+   "confidence": "medium",
+   "critical": false,
+   "source": "Engineering choice under user go-ahead; verify by fit test",
+   "fit": null,
+   "param": "FOOT"
+  },
+  {
+   "id": "D38",
+   "name": "Original socket mouth diameter (filled in rev 3)",
+   "value": 12.0,
+   "tol": 0.05,
+   "basis": "measured",
+   "confidence": "high",
+   "critical": false,
+   "source": "Source 3MF cross sections",
+   "fit": null,
+   "param": "SOCKET_D"
+  },
+  {
+   "id": "D40",
+   "name": "Original twist-lock slot outer radius (fill radius covers it)",
+   "value": 7.0,
+   "tol": 0.05,
+   "basis": "measured",
+   "confidence": "high",
+   "critical": false,
+   "source": "Source 3MF cross sections",
+   "fit": null,
+   "param": "SOCKET_DEEP_R"
+  },
+  {
+   "id": "D42",
+   "name": "Original twist-lock slot depth (fill depth covers it)",
+   "value": 5.0,
+   "tol": 0.05,
+   "basis": "measured",
+   "confidence": "high",
+   "critical": false,
+   "source": "Source 3MF cross sections",
+   "fit": null,
+   "param": "SOCKET_DEPTH"
+  },
+  {
+   "id": "D43",
+   "name": "Joint thread major diameter (M10)",
+   "value": 10.0,
+   "tol": 0.1,
+   "basis": "default",
+   "confidence": "medium",
+   "critical": false,
+   "source": "Revision 3 design choice: largest ISO size leaving >= 2.4 mm wall in the 15.2 mm mount block",
+   "fit": null,
+   "param": "JOINT_D"
+  },
+  {
+   "id": "D44",
+   "name": "Joint thread pitch (ISO coarse)",
+   "value": 1.5,
+   "tol": 0.0,
+   "basis": "default",
+   "confidence": "medium",
+   "critical": false,
+   "source": "Revision 3 design choice: ISO coarse pitch for M10, robust when printed",
+   "fit": null,
+   "param": "JOINT_P"
+  },
+  {
+   "id": "D45",
+   "name": "Joint thread clearance per side (each part)",
+   "value": 0.2,
+   "tol": 0.05,
+   "basis": "default",
+   "confidence": "medium",
+   "critical": false,
+   "source": "PLA material profile sliding clearance; tune in 0.05 mm steps",
+   "fit": "sliding"
+  },
+  {
+   "id": "D46",
+   "name": "Threaded hole depth in mount, from socket face",
+   "value": 7.0,
+   "tol": 0.2,
+   "basis": "default",
+   "confidence": "medium",
+   "critical": false,
+   "source": "Revision 3 design choice (screw joint); verify by fit test",
+   "fit": null,
+   "param": "HOLE_DEPTH"
+  },
+  {
+   "id": "D47",
+   "name": "Male thread stub length beyond the stop face",
+   "value": 6.0,
+   "tol": 0.2,
+   "basis": "default",
+   "confidence": "medium",
+   "critical": false,
+   "source": "Revision 3 design choice (screw joint); verify by fit test",
+   "fit": null,
+   "param": "STUB_L"
+  },
+  {
+   "id": "D48",
+   "name": "Threaded hole mouth chamfer",
+   "value": 0.8,
+   "tol": 0.2,
+   "basis": "default",
+   "confidence": "medium",
+   "critical": false,
+   "source": "Revision 3 design choice (screw joint); verify by fit test",
+   "fit": null,
+   "param": "HOLE_CHAMFER"
+  },
+  {
+   "id": "D49",
+   "name": "Stub tip chamfer",
+   "value": 0.8,
+   "tol": 0.2,
+   "basis": "default",
+   "confidence": "medium",
+   "critical": false,
+   "source": "Revision 3 design choice (screw joint); verify by fit test",
+   "fit": null,
+   "param": "STUB_CHAMFER"
+  },
+  {
+   "id": "D52",
+   "name": "Socket fill depth in mount, from socket face",
+   "value": 6.0,
+   "tol": 0.2,
+   "basis": "default",
+   "confidence": "medium",
+   "critical": false,
+   "source": "Derived: covers original 5.0 mm twist-lock socket (D42) plus 1 mm",
+   "fit": null,
+   "param": "FILL_DEPTH"
+  },
+  {
+   "id": "D53",
+   "name": "Fitting / filament axis Y from body front",
+   "value": 5.8,
+   "tol": 0.2,
+   "basis": "default",
+   "confidence": "medium",
+   "critical": false,
+   "source": "Rev 2 position (was BODY_D/2), kept unchanged",
+   "fit": null,
+   "param": "FIT_Y"
+  },
+  {
+   "id": "D54",
+   "name": "Largest fitting hex across corners that clears the mount face",
+   "value": 12.0,
+   "tol": 0.0,
+   "basis": "default",
+   "confidence": "medium",
+   "critical": false,
+   "source": "Design limit. Catalogue PC4-M6 hex 10 mm AF = 11.55 mm AC (Pisco PC table; 3dprintingcanada listing). User to measure their fitting",
+   "fit": null,
+   "param": "HEX_AC_MAX"
+  },
+  {
+   "id": "D55",
+   "name": "Gap between that hex and the mount face plane",
+   "value": 0.6,
+   "tol": 0.0,
+   "basis": "derived",
+   "confidence": "medium",
+   "critical": false,
+   "source": "D12 - D53 - D54/2",
+   "fit": null,
+   "param": "HEX_MARGIN"
+  },
+  {
+   "id": "D56",
+   "name": "Male thread axial pre-shift out of the hole (about 41 deg of phase)",
+   "value": 0.17,
+   "tol": 0.0,
+   "basis": "derived",
+   "confidence": "medium",
+   "critical": false,
+   "source": "Independent review: flank gap 0.2 mm lets a centred stub turn 55 deg on the seated face; 0.17 mm leaves about 14 deg in CAD, about 0 with FDM swell",
+   "fit": null,
+   "param": "THREAD_PRESHIFT"
+  }
+ ],
+ "features": [
+  {
+   "id": "F1",
+   "name": "Threaded mounting body (attachment)",
+   "count": 1,
+   "position": "X=-8..8,Y=0..12.4,Z=0..12",
+   "dims": [
+    "D9",
+    "D10",
+    "D11",
+    "D53"
+   ],
+   "notes": "Metal fitting screws downward into top at X=0,Y=5.8."
+  },
+  {
+   "id": "F2",
+   "name": "Filament passage (attachment)",
+   "count": 1,
+   "position": "Axis X=0,Y=5.8; through Z",
+   "dims": [
+    "D4",
+    "D5",
+    "D8",
+    "D32",
+    "D33",
+    "D34",
+    "D35",
+    "D36"
+   ],
+   "notes": "Unchanged from rev 2: 2.6 mm bore, 5 mm entry funnel, M6x1 top seat."
+  },
+  {
+   "id": "F3",
+   "name": "Stop face (attachment body back)",
+   "count": 1,
+   "position": "Plane Y=12.4, X=-8..8, Z=0..12",
+   "dims": [
+    "D12",
+    "D16",
+    "D54",
+    "D55"
+   ],
+   "notes": "Body back face seats on the mount's socket face. Fitting hex up to 12.0 mm across corners stays 0.6 mm clear of the face plane, so it can never touch the mount."
+  },
+  {
+   "id": "F4",
+   "name": "M10x1.5 male stub (attachment)",
+   "count": 1,
+   "position": "Axis X=0,Z=3.8, Y=12.4..18.4; flat at Z=0 (bed)",
+   "dims": [
+    "D43",
+    "D44",
+    "D45",
+    "D47",
+    "D49",
+    "D56"
+   ],
+   "notes": "Right-hand ISO 60-degree profile, 0.8 mm tip chamfer. Thread phase set so the filament axis ends near the rev-2 angle when the stop face seats; male helix pre-shifted 0.17 mm (D56) toward the load flank."
+  },
+  {
+   "id": "F5",
+   "name": "Filled socket and M10x1.5 threaded hole (mount)",
+   "count": 1,
+   "position": "Source axis X=7.6,Z=7.6 along -Y from face Y=31.1813; in print layout X=21.6",
+   "dims": [
+    "D1",
+    "D2",
+    "D3",
+    "D38",
+    "D40",
+    "D42",
+    "D43",
+    "D44",
+    "D45",
+    "D46",
+    "D48",
+    "D52"
+   ],
+   "notes": "Socket region filled with the block's own outline 6 mm deep, then a blind 7 mm M10 hole with 0.8 mm mouth chamfer. Min wall to block faces 2.4 mm; back wall 3.0 mm."
+  }
+ ],
+ "assumptions": [
+  "User request 2026-11-28 (revision 4): shorten the space between the body and the screw as much as possible. Limit: the brass fitting's hex must not cross the mount face plane.",
+  "User request (2026-11-28): change the original design so both parts join with a screw; the main mount gets the threaded hole, the new attachment carries the threaded screw; output two objects.",
+  "Printer A1 mini (180 x 180 x 180 mm), 0.4 mm nozzle, 0.2 mm layer, PLA only, as in revision 2.",
+  "The original mount is otherwise unchanged. Its design is BY-NC (designer user_1409559140): this modified copy is for personal, non-commercial use with attribution.",
+  "Seated angle: the filament axis is designed to end at +55 degrees in source X/Z, as in revision 2. The angle comes from the thread phase, not a key, so it depends on how tight the printed threads are. Threads with clearance can turn on the seated face until a flank bears; the male helix is pre-shifted 0.17 mm (D56) so this free turn is about 14 degrees in nominal CAD and less on a real print (FDM swell). Expect the final angle within about +/-15 degrees of the design. If the exact direction matters, adjust the 0.05 mm fit steps or add a key.",
+  "Installed transform unchanged: socket centre source (7.6,31.1813183,7.6); attachment print X points +145 degrees in source X/Z, print Z points +55 degrees, print +Y points source -Y.",
+  "Printed-on-printed thread: each part gets the PLA sliding clearance (0.20 mm per side) on both radii: 0.4 mm radial gap at crests, 0.2 mm normal gap on each flank. Adjust in 0.05 mm steps only.",
+  "M6x1 seat unchanged: snug allowance 0.10 mm (rev 2).",
+  "The male stub is trimmed flat at the bed (axis 3.8 mm up), so about 17 % of the thread circumference at the bottom does not engage. Full thread profile on both parts overlaps over about 2.9 turns, about 2.4 turn-equivalents after the flat; ample for hand tightening.",
+  "Both threads print with a horizontal axis. Print with supports off: the remaining overhangs are thread flanks and the arched roof of the M10 hole. print.supports stays true only because the conservative overhang check flags the flanks.",
+  "No fit coupon added; the first print is the fit trial.",
+  "The socket fill is kept 0.05 mm inside the block walls so no faces coincide; a 0.05 mm step remains where one old slot broke through the rounded corner, far below print resolution.",
+  "Fitting hex size not measured: catalogue PC4-M6 is 10 mm across flats (11.55 across corners). The design allows up to 12.0 mm across corners. Measure yours across the corners before printing; if it is larger, raise D10/D12.",
+  "Tighten the brass fitting into the attachment before screwing the attachment into the mount: only 0.6 mm remains on the mount side of the hex for a spanner.",
+  "Review (2026-11-28, independent agent): verified thread hand, ISO profile, clearances, seated contact, fitting-hex clearance, mount modification and bed stability; found the free-turn angle issue (fixed by D56) and the elephant-foot risk at the stub flat (slicer elephant-foot compensation about 0.15 mm)."
+ ],
+ "open_questions": [],
+ "drawing": {
+  "plan_cut_z": 7.6,
+  "dimensions": [
+   {
+    "id": "D9",
+    "view": "front",
+    "from": [
+     -8,
+     0,
+     4
+    ],
+    "to": [
+     8,
+     0,
+     4
+    ],
+    "offset": 10
+   },
+   {
+    "id": "D11",
+    "view": "front",
+    "from": [
+     0,
+     0,
+     0
+    ],
+    "to": [
+     0,
+     0,
+     12
+    ],
+    "offset": 18
+   },
+   {
+    "id": "D1",
+    "view": "front",
+    "from": [
+     14,
+     0,
+     0
+    ],
+    "to": [
+     54.7000122,
+     0,
+     0
+    ],
+    "offset": 18
+   },
+   {
+    "id": "D10",
+    "view": "top",
+    "from": [
+     8,
+     0,
+     0
+    ],
+    "to": [
+     8,
+     12.4,
+     0
+    ],
+    "offset": 10
+   },
+   {
+    "id": "D12",
+    "view": "top",
+    "from": [
+     -8,
+     0,
+     0
+    ],
+    "to": [
+     -8,
+     12.4,
+     0
+    ],
+    "offset": 10
+   },
+   {
+    "id": "D47",
+    "view": "top",
+    "from": [
+     0,
+     12.4,
+     0
+    ],
+    "to": [
+     0,
+     18.4,
+     0
+    ],
+    "offset": 20
+   },
+   {
+    "id": "D16",
+    "view": "side",
+    "from": [
+     0,
+     15,
+     0
+    ],
+    "to": [
+     0,
+     15,
+     3.8
+    ],
+    "offset": 10,
+    "on_geometry": false
+   },
+   {
+    "id": "D46",
+    "view": "plan",
+    "from": [
+     21.6,
+     24.1813183,
+     7.6
+    ],
+    "to": [
+     15,
+     31.1813183,
+     7.6
+    ],
+    "orient": "vertical",
+    "offset": 20
+   },
+   {
+    "id": "D53",
+    "view": "top",
+    "from": [
+     0,
+     0,
+     0
+    ],
+    "to": [
+     0,
+     5.8,
+     0
+    ],
+    "offset": -20,
+    "on_geometry": false
+   }
+  ]
+ },
+ "envelope": {
+  "x": 62.7,
+  "y": 31.1813,
+  "z": 15.2,
+  "tolerance": 0.1
+ }
+}
