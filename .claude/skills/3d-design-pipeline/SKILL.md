@@ -87,6 +87,27 @@ so its reason for the default does not apply. Its hard limits all still hold:
 - Use quick builds during geometry iteration; regenerate drawings when geometry
   changes. Full release checks are still mandatory. Reuse an already-running
   viewer for the same project instead of starting another server.
+- **Always show the HTML render.** Whenever you present geometry to the user
+  (a draft preview before the spec is confirmed, after every build that
+  changes geometry, after a revision, and at hand-over after `finalize`), make
+  sure the interactive three.js viewer is running and give its URL. Do not
+  hand over a PNG alone. Start it in the background with `pipeline.py view
+  <project>` (it opens the browser and serves `processed/model/`, the print
+  layout). That print-layout viewer is the main one: it shows exactly the
+  objects that are released. For multi-part designs that assemble, you may add
+  a second "how it fits" viewer with
+  `python -P $P3D/scripts/serve.py <folder> --bed X x Y x Z --open`
+  on a folder such as `processed/assembly/`. Keep that view from looking like
+  one merged part. **Explode it**: move the parts apart along the assembly
+  direction, about 15 mm, so each piece reads as separate. The viewer labels parts
+  by file stem, so **name every file `PREVIEW-how-it-fits-<part>[-how-moved]`**,
+  for example `PREVIEW-how-it-fits-attachment-pulled-out-15mm.stl`. Never name a
+  preview file like a released part. Check the exploded fit and the seated fit
+  in a script, not by eye. A draft folder in the scratchpad works the same way.
+  If a viewer is already serving that folder, keep it: reload the page to see
+  the new files. Stop viewers that serve stale or deleted folders. In the
+  message, list each URL with what it shows, and how to cut a section through
+  the important feature.
 - Release only the materials the user asked for (`print.materials`); after a
   revision, finalize all of them, never just one with `--material`. For uncertain snap/press fits, suggest a
   small fit coupon before a full print; obtain agreement before adding it to
@@ -159,12 +180,17 @@ guessed critical dimension wastes a print.
    A red annotation, or exit code 1, means the model and the spec disagree.
    Fix the model, or fix the spec with the user. Never move the annotation
    just to make the check pass.
-4. **3D view.** Run `pipeline.py view <project>` in the background. It
+4. **3D view (required every time geometry is shown).** Run `pipeline.py view <project>` in the background. It
    serves `processed/model/` on 127.0.0.1 with the 3d-print-design three.js
-   viewer and prints the URL. Give the user that URL and the path to
-   `processed/drawings/sheet.svg`. For an image in chat, run
+   viewer, opens the browser and prints the URL. Give the user that URL (and the
+   optional exploded "how it fits" URL for multi-part designs, see "Always show the HTML render")
+   and the path to `processed/drawings/sheet.svg`. A PNG is an extra, never a
+   replacement for the viewer. For an image in chat, run
    `uv run python -P $P3D/scripts/render_png.py projects/<project>/processed/model --out projects/<project>/processed/drawings/preview.png`
    (render_png.py needs only the standard library, so the system Python works too).
+   On Windows it does not find Chrome by itself: set
+   `CHROME_PATH="C:/Program Files/Google/Chrome/Application/chrome.exe"` first,
+   or it falls back to an SVG.
    Renders named `preview*` in `processed/drawings/` are published by the showcase
    and nothing regenerates them: after the last geometry change, re-render every
    one (same name and view) or delete it. `status` and `finalize` warn about
@@ -238,7 +264,8 @@ $P3D Step 9 (accepted preview warnings with a reason, assembly, test fit).
 This includes the notes in the first release and avoids a routine second full
 build of every material. Inspect the final warnings; if they require new notes
 or changes, update the source notes or model and finalize again. Hand over with
-links to the material-specific 3MF, print sheet, and drawings. End with
+links to the material-specific 3MF, print sheet, and drawings, and the URL(s) of
+the running 3D viewer showing the released geometry. End with
 $P3D Step 10: slicing and printing are the user's steps, and you never
 contact the printer. Mention that photos of the finished print can go in
 `output/printed-pic/` (scrub them too); the showcase shows them once they
@@ -249,6 +276,8 @@ are committed and pushed.
 - [ ] spec.md + spec.json: confirmed, `check` passes, no estimated critical dimensions
 - [ ] printcheck passes; every warning is fixed or accepted in the print sheet
 - [ ] `draw` exits 0: envelope and every annotation match the model
-- [ ] the user has seen the drawings and the 3D view
+- [ ] the user has seen the drawings and the 3D view; the hand-over message gives the
+      running viewer URL(s) for the released geometry (print layout first; for multi-part designs optionally the exploded,
+      PREVIEW-named "how it fits" view, clearly described as a preview that is not released)
 - [ ] `output/<MAT>/` exists for each material in print.materials, with the STL(s), the 3MF and print-sheet.md
 - [ ] `output/` holds the drawing, the spec and release.json
