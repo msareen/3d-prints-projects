@@ -1,0 +1,33 @@
+{
+  "project": "cocktail-parrot-egg",
+  "released_utc": "2026-11-15T13:28:53+00:00",
+  "spec_revision": 3,
+  "spec_status": "confirmed",
+  "forced": false,
+  "materials": [
+    "PLA"
+  ],
+  "fits": {
+    "PLA": {
+      "source": "fits.json (printer not named, PLA)",
+      "press": 0.05,
+      "snug": 0.1,
+      "sliding": 0.2,
+      "free": 0.3
+    }
+  },
+  "files": {
+    "cocktail-parrot-egg-drawing.svg": "221a3d0c90ab3d7f91507296d9f9aa73d3bfb4e9edea8fdf524b7ac4e35fb3ac",
+    "cocktail-parrot-egg-spec.md": "2fbbab43606bb5f31e222b2197c68bf9e61cfe4061d689cc5bcc343e7936240c",
+    "PLA/cocktail-parrot-egg-PLA.3mf": "01273d8e3782999c86d001ca18c338a81861f10c11c0cb42ea594109d5322642",
+    "PLA/cocktail-parrot-egg.json": "95a3cd1efe0ef988aaaede05ca2c8ae7627df868a5a743d35b7c5d05845acf12",
+    "PLA/cocktail-parrot-egg.stl": "04bfc4936fcbbef3029265c216bd885ed56a4dbede9e481e2785d71da8dff9ef",
+    "PLA/print-sheet.md": "dceb56942d112da52e33872f712bf5cd95113b9a483c0d58993e4cb547dee3d4"
+  },
+  "printcheck_warnings": {
+    "PLA/cocktail-parrot-egg": [
+      "overhang: 433.4 mm2 of downward faces steeper than 45 deg (0.0 mm2 of it flat, not a short bridge); supports needed or redesign (chamfer, teardrop, split)",
+      "thin_walls: 17/400 samples thinner than 0.8 mm (2 x nozzle), thinnest 0.02 mm"
+    ]
+  }
+}

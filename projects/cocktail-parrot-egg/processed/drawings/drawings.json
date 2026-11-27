@@ -1,0 +1,96 @@
+{
+  "generated_utc": "2026-11-15T13:28:45+00:00",
+  "scale": "2:1",
+  "plan_cut_z": 13.1,
+  "bbox": {
+    "min": [
+      -37.25,
+      -9.75,
+      0.0
+    ],
+    "max": [
+      37.25,
+      9.75,
+      26.4
+    ],
+    "size": [
+      74.5,
+      19.5,
+      26.4
+    ]
+  },
+  "parts": [
+    "cocktail-parrot-egg"
+  ],
+  "views": {
+    "front": {
+      "visible_edges": 1384,
+      "hidden_edges": 885
+    },
+    "side": {
+      "visible_edges": 498,
+      "hidden_edges": 296
+    },
+    "top": {
+      "visible_edges": 288,
+      "hidden_edges": 1200
+    },
+    "plan": {
+      "visible_edges": 0,
+      "hidden_edges": 0
+    }
+  },
+  "checks": [
+    {
+      "check": "envelope X",
+      "spec": 74.5,
+      "model": 74.5,
+      "tol": 0.5,
+      "ok": true
+    },
+    {
+      "check": "envelope Y",
+      "spec": 19.5,
+      "model": 19.5,
+      "tol": 0.5,
+      "ok": true
+    },
+    {
+      "check": "envelope Z",
+      "spec": 26.4,
+      "model": 26.4,
+      "tol": 0.5,
+      "ok": true
+    },
+    {
+      "check": "D2 front horizontal",
+      "measured": 19.5,
+      "expect": 19.5,
+      "tol": 0.3,
+      "ok": true
+    },
+    {
+      "check": "D17 side vertical",
+      "measured": 26.4,
+      "expect": 26.4,
+      "tol": 0.05,
+      "ok": true
+    },
+    {
+      "check": "D9 front horizontal",
+      "measured": 74.5,
+      "expect": 74.5,
+      "tol": 0.05,
+      "ok": true
+    },
+    {
+      "check": "D12 front horizontal",
+      "measured": 14.0,
+      "expect": 14.0,
+      "tol": 0.05,
+      "ok": true
+    }
+  ],
+  "errors": [],
+  "ok": true
+}

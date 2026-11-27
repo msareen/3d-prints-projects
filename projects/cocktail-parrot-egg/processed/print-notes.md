@@ -1,0 +1,7 @@
+- Three identical round eggs on one plate. Each stands tip up on a built-in breakaway support: a 14 mm pedestal with a cradle under the round blunt end and a 2.5 mm neck into the egg. No slicer supports are needed (turn them off) and no brim is needed: the pedestal has 154 mm2 of bed contact.
+- printcheck shows two accepted warnings: the egg's underside over the 0.2 mm gap counts as an overhang, and the pedestal rim is a knife edge. Both are the support working as designed. If the cradle fuses to the egg, raise SUP_GAP to 0.25 or 0.3 in build.py and rebuild.
+- After printing, twist the pedestal off at the neck, then sand the blunt end flush (120 then 240 grit) and prime or paint if you want a smooth shell.
+- Each egg is solid PLA, about 6.2 g at 100 % infill. A real cockatiel egg weighs about 4 to 5.5 g (estimate), so use roughly 40 to 60 % infill with 3 walls for a similar weight.
+- Slow down the last layers near the tip and keep the part-cooling fan on full so the tip does not droop.
+- Eggs are 25.0 x 19.5 mm, the mid-range of published cockatiel egg sizes (24.5 x 19 and 26 x 20 mm). Real eggs vary by about 1 mm.
+- Set SUPPORT_ON = 0 in processed/build.py (and D11 in the spec) to get the plain eggs without the built-in support.

@@ -1,0 +1,332 @@
+{
+  "schema": "design-pipeline/spec@1",
+  "project": "cocktail-parrot-egg",
+  "status": "confirmed",
+  "revision": 3,
+  "units": "mm",
+  "summary": "Three identical solid, fully round cockatiel-sized eggs, 25.0 x 19.5 mm, on one plate. Each egg has a built-in breakaway support: a wide pedestal with a cradle that follows the round blunt end, joined by a thin neck. The support is a switch (SUPPORT_ON) in build.py.",
+  "inputs": [
+    {
+      "file": "input/brief.md",
+      "kind": "text",
+      "notes": "the user's request and answers: three identical solid eggs, PLA, A1 mini"
+    }
+  ],
+  "datum": {
+    "origin": "centre of the middle egg's flat base, on the bed",
+    "x": "along the row of eggs, left to right seen from the front",
+    "y": "across the eggs, towards the back (front faces -Y)",
+    "z": "up = print direction; the flats sit on Z = 0"
+  },
+  "envelope": {
+    "x": 74.5,
+    "y": 19.5,
+    "z": 26.4,
+    "tolerance": 0.5
+  },
+  "print": {
+    "printer_bed": [
+      180,
+      180,
+      180
+    ],
+    "nozzle": 0.4,
+    "layer": 0.2,
+    "material": "PLA",
+    "materials": [
+      "PLA"
+    ],
+    "supports": true,
+    "orientation": "each egg stands tip up on its built-in pedestal (14 mm wide, 1.2 mm floor); the cradle follows the blunt end 0.2 mm below it, and a 2.5 mm neck joins them; no extra slicer supports needed",
+    "quantity": 1
+  },
+  "parts": [
+    {
+      "name": "cocktail-parrot-egg",
+      "description": "one plate holding three identical separate eggs in a row"
+    }
+  ],
+  "dimensions": [
+    {
+      "id": "D1",
+      "name": "egg height as printed (flat to tip)",
+      "value": 25.0,
+      "basis": "default",
+      "confidence": "medium",
+      "critical": false,
+      "source": "web: parrots.org 24.5 mm; Honolulu Zoo 26 mm; mid-range chosen",
+      "fit": null,
+      "tol": "\u00b10.3",
+      "param": "EGG_H"
+    },
+    {
+      "id": "D2",
+      "name": "egg maximum width",
+      "value": 19.5,
+      "basis": "default",
+      "confidence": "medium",
+      "critical": false,
+      "source": "web: parrots.org 19 mm; Honolulu Zoo 20 mm; mid-range chosen",
+      "fit": null,
+      "tol": "\u00b10.3",
+      "param": "EGG_W"
+    },
+    {
+      "id": "D3",
+      "name": "widest point shift towards the blunt end",
+      "value": 0.8,
+      "basis": "estimated",
+      "confidence": "medium",
+      "critical": false,
+      "source": "design choice: slight egg asymmetry (cockatiel eggs are 'rounded')",
+      "fit": null,
+      "param": "SHIFT"
+    },
+    {
+      "id": "D4",
+      "name": "flat cut off the blunt end",
+      "value": 0.0,
+      "basis": "default",
+      "confidence": "high",
+      "critical": false,
+      "source": "rev 3: the egg is fully round; the built-in support carries it, so no flat is cut",
+      "fit": null,
+      "param": "CUT"
+    },
+    {
+      "id": "D5",
+      "name": "gap between neighbouring eggs",
+      "value": 8.0,
+      "basis": "default",
+      "confidence": "high",
+      "critical": false,
+      "source": "room for a brim and for the slicer's travel",
+      "fit": null,
+      "param": "GAP"
+    },
+    {
+      "id": "D6",
+      "name": "un-cut ovoid length (derived)",
+      "value": 25.0,
+      "basis": "derived",
+      "confidence": "high",
+      "critical": false,
+      "source": "D1 + D4",
+      "fit": null
+    },
+    {
+      "id": "D8",
+      "name": "egg pitch, centre to centre (derived)",
+      "value": 27.5,
+      "basis": "derived",
+      "confidence": "high",
+      "critical": false,
+      "source": "D2 + D5",
+      "fit": null
+    },
+    {
+      "id": "D9",
+      "name": "overall plate length in X (derived)",
+      "value": 74.5,
+      "basis": "derived",
+      "confidence": "high",
+      "critical": false,
+      "source": "3 x D2 + 2 x D5",
+      "fit": null
+    },
+    {
+      "id": "D10",
+      "name": "number of eggs",
+      "value": 3,
+      "basis": "given",
+      "confidence": "high",
+      "critical": false,
+      "source": "user: 'three realistic eggs', 'on one plate'",
+      "fit": null
+    },
+    {
+      "id": "D11",
+      "name": "built-in support under each egg (1 = on, 0 = off)",
+      "value": 1,
+      "basis": "given",
+      "confidence": "high",
+      "critical": false,
+      "source": "user: the eggs fell off at rev 2; 'inbuilt option so support gets enabled'",
+      "fit": null,
+      "param": "SUPPORT_ON"
+    },
+    {
+      "id": "D12",
+      "name": "support pedestal diameter",
+      "value": 14.0,
+      "basis": "default",
+      "confidence": "medium",
+      "critical": false,
+      "source": "wide base so a 25 mm egg cannot tip; the egg's overhang is under 45 deg beyond this radius",
+      "fit": null,
+      "param": "SUP_D"
+    },
+    {
+      "id": "D13",
+      "name": "pedestal floor under the cradle",
+      "value": 1.2,
+      "basis": "default",
+      "confidence": "high",
+      "critical": false,
+      "source": "6 layers of solid base",
+      "fit": null,
+      "param": "SUP_BASE"
+    },
+    {
+      "id": "D14",
+      "name": "air gap between cradle and egg",
+      "value": 0.2,
+      "basis": "default",
+      "confidence": "high",
+      "critical": false,
+      "source": "one layer: the cradle peels away from the egg",
+      "fit": null,
+      "param": "SUP_GAP"
+    },
+    {
+      "id": "D15",
+      "name": "breakaway neck diameter",
+      "value": 2.5,
+      "basis": "default",
+      "confidence": "medium",
+      "critical": false,
+      "source": "joins the egg to the pedestal; snaps off, then sand",
+      "fit": null,
+      "param": "NECK_D"
+    },
+    {
+      "id": "D16",
+      "name": "height of the egg's lowest point (derived)",
+      "value": 1.4,
+      "basis": "derived",
+      "confidence": "high",
+      "critical": false,
+      "source": "D13 + D14",
+      "fit": null
+    },
+    {
+      "id": "D17",
+      "name": "overall height with support (derived)",
+      "value": 26.4,
+      "basis": "derived",
+      "confidence": "high",
+      "critical": false,
+      "source": "D16 + D1",
+      "fit": null
+    }
+  ],
+  "features": [
+    {
+      "id": "F1",
+      "name": "round ovoid egg",
+      "count": 3,
+      "position": "centres at x = -27.5, 0, +27.5, y = 0; lowest point at z = 1.4",
+      "dims": [
+        "D1",
+        "D2",
+        "D3",
+        "D4",
+        "D6"
+      ],
+      "notes": "Hugelschaffer egg curve r(x) = (W/2) sqrt((L^2 - 4x^2) / (L^2 + 8 w x + 4 w^2)), revolved about the vertical axis; wide end down"
+    },
+    {
+      "id": "F3",
+      "name": "built-in support",
+      "count": 3,
+      "position": "under each egg, centred on its axis, from z = 0",
+      "dims": [
+        "D11",
+        "D12",
+        "D13",
+        "D14",
+        "D15"
+      ],
+      "notes": "a 14 mm cylinder with a cradle on top that follows the egg 0.2 mm below it, plus a 2.5 mm neck into the egg's blunt end; SUPPORT_ON = 0 removes it"
+    }
+  ],
+  "assumptions": [
+    "A1: 'cocktail parrot' means a cockatiel. Published egg sizes: 24.5 x 19 mm (parrots.org) and 26 x 20 mm (Honolulu Zoo); 25.0 x 19.5 is the mid-range. Last-laid eggs of a clutch are smaller, so real eggs vary by about +/-1 mm.",
+    "A2: A solid PLA egg weighs about 6.2 g at 100 % infill (egg 4.97 cm3 from the build; the support adds about 0.5 g and breaks off). A real cockatiel egg is about 4 to 5.5 g (estimate, not a published weight). Lower the infill if the weight matters.",
+    "A3: The shell is smooth and white-ish. Real cockatiel eggs are white and slightly glossy; the slicer layers (0.2 mm) leave slight steps near the pointed end.",
+    "A4: Rev 3: rev 2 failed in the user's print (eggs fell off the 5 mm flat). The support is now part of the model. Break the neck, then sand the blunt end; expect a small rough patch there. SUPPORT_ON = 0 gives the rev 2 shape.",
+    "A5: Printer is a Bambu A1 mini (180 x 180 x 180 mm), 0.4 mm nozzle, 0.2 mm layers, PLA, as the user chose.",
+    "A6: printcheck reports two accepted warnings: the egg's underside over the 0.2 mm gap counts as an overhang, and the pedestal rim is a knife edge. Both are the support working as designed."
+  ],
+  "open_questions": [],
+  "drawing": {
+    "plan_cut_z": 13.1,
+    "dimensions": [
+      {
+        "id": "D2",
+        "view": "front",
+        "from": [
+          -9.75,
+          0,
+          13.1
+        ],
+        "to": [
+          9.75,
+          0,
+          13.1
+        ],
+        "offset": -6,
+        "expect": 19.5
+      },
+      {
+        "id": "D17",
+        "view": "side",
+        "from": [
+          0,
+          0,
+          0
+        ],
+        "to": [
+          0,
+          0,
+          26.4
+        ],
+        "orient": "vertical",
+        "offset": 14,
+        "expect": 26.4
+      },
+      {
+        "id": "D9",
+        "view": "front",
+        "from": [
+          -37.25,
+          0,
+          13.1
+        ],
+        "to": [
+          37.25,
+          0,
+          13.1
+        ],
+        "offset": 14,
+        "expect": 74.5
+      },
+      {
+        "id": "D12",
+        "view": "front",
+        "from": [
+          -7,
+          0,
+          0
+        ],
+        "to": [
+          7,
+          0,
+          0
+        ],
+        "offset": -12,
+        "expect": 14.0
+      }
+    ]
+  }
+}
