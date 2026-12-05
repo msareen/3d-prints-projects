@@ -116,8 +116,8 @@ EDGE_R = 0.6                     # round-over of the profile's outside corners
 FOOT_CHAMFER = 0.3               # bed-edge chamfer that hides elephant foot
 TOP_CHAMFER = 0.3                # top-edge chamfer
 
-CLIP_C = FITS["sliding"]                      # clearance per side around the bar
-PEG_D = HOLE_D - 2 * FITS["free"]             # D36 peg diameter: a loose locator
+CLIP_C = FITS["press"]                        # clearance per side around the bar: tight snap (rev 3, was sliding 0.20)
+PEG_D = HOLE_D - 2 * FITS["snug"]             # D36 peg diameter: snug in the hole (rev 3, was free)
 CLIP_IN_W = BAR_D + 2 * CLIP_C                # D27 clip inside width
 CLIP_IN_H = BAR_H + 2 * CLIP_C                # D28 clip inside height, bridge underside to the hook bottoms
 

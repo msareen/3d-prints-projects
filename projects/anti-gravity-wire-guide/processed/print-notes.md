@@ -1,4 +1,4 @@
-## Part notes: anti-gravity-wire-guide (revision 2)
+## Part notes: anti-gravity-wire-guide (revision 3)
 
 **Orientation.** Print it on its side, as exported: the clip-and-loop outline flat on the bed,
 12 mm tall. No supports. The peg lies on the bed on a 0.5 mm flat.
@@ -11,12 +11,15 @@
 3. Push the toolhead cable up into the loop through the 4.5 mm slit in its bottom wall (6.5 mm
    lead-in). The cable runs along the bar and slides up and down inside the loop as Z moves.
 
+**Revision 3 (after the test print).** Revision 2 was a little loose on the bar (the loop end
+swung about 2 mm) and its peg was loose. Revision 3 grips the bar with 0.05 mm per side instead
+of 0.20 (a tight snap fit), and the peg is Ø3.3 instead of Ø2.9 (snug in the 3.5 hole).
+
 **If the fit is off** (change these fits in 0.05 mm steps, then rebuild):
 - The clip is too tight to click on, or cracks: raise the clip clearance (`fits-PLA.json`
-  "sliding") from 0.20 to 0.25, or reduce the hook depth D31 from 0.8 to 0.75.
-- The clip is loose on the bar: lower "sliding" to 0.15.
-- The peg doesn't enter the hole (the printed hole is often small): sand the peg, or reduce
-  "free" to make the peg thinner. The peg only stops sliding; the clip holds the part.
+  "press") from 0.05 to 0.10, or reduce the hook depth D31 from 0.8 to 0.75.
+- The peg is too tight for the hole: sand it lightly, or raise "snug" from 0.10 to 0.15.
+- The peg is still loose: lower "snug" to 0.05.
 - The cable won't go through the slit, or falls out: the slit is 4.5 mm (expect about 4.3 mm as
   printed). Measure the cable and widen or narrow D9.
 

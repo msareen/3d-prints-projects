@@ -1,20 +1,20 @@
 {
-  "generated_utc": "2026-12-05T09:45:19+00:00",
+  "generated_utc": "2026-12-05T10:14:32+00:00",
   "scale": "1:1",
   "plan_cut_z": 1.0,
   "bbox": {
     "min": [
-      -33.4,
-      -65.7,
+      -33.25,
+      -65.85,
       0.0
     ],
     "max": [
-      15.4,
-      2.6,
+      15.25,
+      2.45,
       12.0
     ],
     "size": [
-      48.8,
+      48.5,
       68.3,
       12.0
     ]
@@ -24,27 +24,27 @@
   ],
   "views": {
     "front": {
-      "visible_edges": 641,
+      "visible_edges": 655,
       "hidden_edges": 13
     },
     "side": {
-      "visible_edges": 537,
-      "hidden_edges": 91
+      "visible_edges": 534,
+      "hidden_edges": 106
     },
     "top": {
-      "visible_edges": 382,
-      "hidden_edges": 29
+      "visible_edges": 398,
+      "hidden_edges": 30
     },
     "plan": {
-      "visible_edges": 113,
+      "visible_edges": 106,
       "hidden_edges": 0
     }
   },
   "checks": [
     {
       "check": "envelope X",
-      "spec": 48.8,
-      "model": 48.8,
+      "spec": 48.5,
+      "model": 48.5,
       "tol": 0.5,
       "ok": true
     },
@@ -64,8 +64,8 @@
     },
     {
       "check": "D27 top horizontal",
-      "measured": 28.8,
-      "expect": 28.8,
+      "measured": 28.5,
+      "expect": 28.5,
       "tol": 0.05,
       "ok": true
     },
@@ -78,8 +78,8 @@
     },
     {
       "check": "D28 top vertical",
-      "measured": 10.9,
-      "expect": 10.9,
+      "measured": 10.6,
+      "expect": 10.6,
       "tol": 0.05,
       "ok": true
     },

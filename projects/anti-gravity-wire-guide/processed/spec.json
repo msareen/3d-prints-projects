@@ -2,9 +2,9 @@
  "schema": "design-pipeline/spec@1",
  "project": "anti-gravity-wire-guide",
  "status": "confirmed",
- "revision": 2,
+ "revision": 3,
  "units": "mm",
- "summary": "Snap-on cable guide for the top grip bar of the Anti-Gravity Handle on a Bambu Lab A1 mini (revision 2, 'straight drop'). A clip wraps the 28.4 x 10.5 mm printed bar and hooks 0.8 mm under its bottom chamfers; a Ø2.9 peg in the bar's 3.5 mm top hole stops it sliding. From the clip's top a tall loop (63.5 mm clear inside, 10 mm wide) hangs down beside the bar's outer face. The toolhead cable runs along the bar through the loop and rides up and down inside it as Z moves, so it hangs beside the handle instead of landing on it. The cable is pushed in through a 4.5 mm gap in the loop's bottom wall.",
+ "summary": "Snap-on cable guide for the top grip bar of the Anti-Gravity Handle on a Bambu Lab A1 mini (revision 2, 'straight drop'). A clip wraps the 28.4 x 10.5 mm printed bar tightly (0.05 per side) and hooks 0.8 mm under its bottom chamfers; a Ø3.3 peg in the bar's 3.5 mm top hole stops it sliding. From the clip's top a tall loop (63.5 mm clear inside, 10 mm wide) hangs down beside the bar's outer face. The toolhead cable runs along the bar through the loop and rides up and down inside it as Z moves, so it hangs beside the handle instead of landing on it. The cable is pushed in through a 4.5 mm gap in the loop's bottom wall.",
  "inputs": [
   {
    "file": "input/Anti-Gravity_Handle_BambuLab_A1_Mini.gcode(2).3mf",
@@ -49,7 +49,7 @@
   "z": "up = print direction = along the grip bar and the cable (the part lies on its side); the part sits on Z = 0"
  },
  "envelope": {
-  "x": 48.8,
+  "x": 48.5,
   "y": 68.3,
   "z": 12.0,
   "tolerance": 0.5
@@ -248,21 +248,21 @@
   {
    "id": "D27",
    "name": "clip inside width",
-   "value": 28.8,
+   "value": 28.5,
    "basis": "derived",
    "confidence": "high",
    "critical": true,
-   "source": "D1 + 2 x 0.20 (PLA sliding clearance per side)",
+   "source": "D1 + 2 x 0.05 (PLA press clearance): tight snap; rev 2 had 0.20 per side and the printed clip was loose (user test print 2026-12-05)",
    "fit": null
   },
   {
    "id": "D28",
    "name": "clip inside height, bridge underside to the hook bottoms",
-   "value": 10.9,
+   "value": 10.6,
    "basis": "derived",
    "confidence": "high",
    "critical": true,
-   "source": "D2 + 2 x 0.20",
+   "source": "D2 + 2 x 0.05",
    "fit": null
   },
   {
@@ -294,7 +294,7 @@
    "basis": "default",
    "confidence": "medium",
    "critical": false,
-   "source": "leg strain 1.5 x 2.0 x 0.8 / 12.7² ≈ 1.5 % (PLA 1–2 %); 45° hook on the 45° chamfer: snaps on and pulls off by hand",
+   "source": "leg strain 1.5 x 2.0 x 0.8 / 12.6² ≈ 1.5 % (PLA 1–2 %); 45° hook on the 45° chamfer: snaps on and pulls off by hand",
    "fit": null,
    "param": "LIP"
   },
@@ -345,11 +345,11 @@
   {
    "id": "D36",
    "name": "peg diameter",
-   "value": 2.9,
+   "value": 3.3,
    "basis": "derived",
    "confidence": "medium",
    "critical": false,
-   "source": "D4 - 2 x 0.30 (PLA free): a loose locator; the printed hole is likely a little small, as the bar printed large",
+   "source": "D4 - 2 x 0.10 (PLA snug); rev 2's 2.9 was loose in the printed hole (user test print 2026-12-05)",
    "fit": null
   }
  ],
@@ -358,7 +358,7 @@
    "id": "F1",
    "name": "snap clip (top bridge and two legs)",
    "count": 1,
-   "position": "around the bar section: X -17.4..15.4, Y -10.7..2.6, Z 0..12",
+   "position": "around the bar section: X -17.25..15.25, Y -10.55..2.45, Z 0..12",
    "dims": [
     "D1",
     "D2",
@@ -395,13 +395,13 @@
     "D20",
     "D21"
    ],
-   "notes": "in the 3.5 top hole; the hole is 1.0 towards the mount side, so the clip fits one way round"
+   "notes": "in the 3.5 top hole, snug (Ø3.3); the hole is 1.0 towards the mount side, so the clip fits one way round"
   },
   {
    "id": "F4",
    "name": "cable loop",
    "count": 1,
-   "position": "beside the outer leg: interior X -31.0..-21.0, Y -63.3..0.2; outside X -33.4..-18.6, Y -65.7..2.6",
+   "position": "beside the outer leg: interior X -30.85..-20.85, Y -63.45..0.05; outside X -33.25..-18.45, Y -65.85..2.45",
    "dims": [
     "D26",
     "D32",
@@ -415,7 +415,7 @@
    "id": "F5",
    "name": "cable opening",
    "count": 1,
-   "position": "centre of the loop's bottom wall, X = -26.0, Y -65.7..-63.3",
+   "position": "centre of the loop's bottom wall, X = -25.85, Y -65.85..-63.45",
    "dims": [
     "D9",
     "D10"
@@ -428,7 +428,7 @@
   "A2: the loop hangs on the bar's OUTER face (away from the handle's mount block). On the mount side, the block 50 mm below the bar would hit it. Checked against the 3MF: no overlap.",
   "A3: the top hole is 1.0 mm towards the mount side, so the clip fits only one way round (peg in the hole, loop on the outer face).",
   "A4: the printed bar is 28.4 x 10.5 (calipers); the chamfers and the hole position are taken from the 3MF.",
-  "A5: the clip snaps on from above (legs spread 0.8 each) and pulls off by hand; the hooks sit on 45° chamfers, so they hold but do not lock.",
+  "A5: the clip snaps on from above (legs spread 0.8 each) and pulls off by hand. It grips the bar with 0.05 per side, and the hooks pull it down onto the bar's 45° chamfers.",
   "A6: Bambu Lab A1 mini, 180 x 180 x 180 mm, 0.4 mm nozzle, 0.2 mm layers, PLA, no supports.",
   "A7: the handle (BY-NC, from the supplied 3MF) is only a measuring and fit-check reference; it is not modified or released.",
   "A8: Suggested-design.png is the user's concept; the loop width, wall, opening and hook sizes are defaults chosen here."
@@ -487,6 +487,12 @@
    "question": "Measurements: bar height (top to bottom face, next to the hole) and the toolhead cable diameter, with calipers.",
    "blocking": true,
    "answer": "bar height 10.5 mm (user caliper; 3MF 10.0). Cable diameter not given: range 5.5..7.5 kept (2026-12-05)"
+  },
+  {
+   "id": "Q10",
+   "question": "Test print of revision 2: how does it fit?",
+   "blocking": true,
+   "answer": "clip a little loose (the loop end swings about 2 mm) and peg too loose; make it a tight snap fit and the peg thicker (2026-12-05)"
   }
  ],
  "drawing": {
@@ -496,12 +502,12 @@
     "id": "D27",
     "view": "top",
     "from": [
-     -15.4,
+     -15.25,
      -5,
      6
     ],
     "to": [
-     13.4,
+     13.25,
      -5,
      6
     ],
@@ -511,12 +517,12 @@
     "id": "D29",
     "view": "top",
     "from": [
-     -17.4,
+     -17.25,
      -5,
      6
     ],
     "to": [
-     -15.4,
+     -15.25,
      -5,
      6
     ],
@@ -527,12 +533,12 @@
     "view": "top",
     "from": [
      5,
-     0.2,
+     0.05,
      6
     ],
     "to": [
      -16,
-     -10.7,
+     -10.55,
      6
     ],
     "orient": "vertical",
@@ -542,12 +548,12 @@
     "id": "D34",
     "view": "top",
     "from": [
-     -31.0,
+     -30.85,
      -30,
      6
     ],
     "to": [
-     -21.0,
+     -20.85,
      -30,
      6
     ],
@@ -557,13 +563,13 @@
     "id": "D26",
     "view": "top",
     "from": [
-     -26.0,
-     0.2,
+     -25.85,
+     0.05,
      6
     ],
     "to": [
-     -28.8,
-     -63.3,
+     -28.5,
+     -63.45,
      6
     ],
     "orient": "vertical",
@@ -573,13 +579,13 @@
     "id": "D9",
     "view": "top",
     "from": [
-     -28.25,
-     -64,
+     -28.1,
+     -64.2,
      6
     ],
     "to": [
-     -23.75,
-     -64,
+     -23.6,
+     -64.2,
      6
     ],
     "offset": 10

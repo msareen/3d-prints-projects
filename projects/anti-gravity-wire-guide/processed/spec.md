@@ -1,6 +1,6 @@
 # anti-gravity-wire-guide: design specification
 
-> Status: **confirmed**, revision 2. All dimensions in mm. Machine-readable twin:
+> Status: **confirmed**, revision 3. All dimensions in mm. Machine-readable twin:
 > `spec.json` (same IDs). The model is built only from what is written here.
 
 ## 1. Purpose and context
@@ -44,8 +44,8 @@ The views were extracted first, from the concept render, the marked-up photo, th
 | D2 | grip bar height (printed, top to bottom face, = top hole length) | 10.5 |
 | D3 | grip bar edge chamfer (all four long edges, 45°) | 2.5 |
 | D26 | cable loop clear length (inside, vertical) | 63.5 |
-| D27 | clip inside width | 28.8 |
-| D28 | clip inside height, bridge underside to the hook bottoms | 10.9 |
+| D27 | clip inside width | 28.5 |
+| D28 | clip inside height, bridge underside to the hook bottoms | 10.6 |
 | D29 | clip leg thickness | 2 |
 | D30 | top bridge thickness | 2.4 |
 | D31 | hook depth under the bar's bottom chamfers | 0.8 |
@@ -61,8 +61,8 @@ The views were extracted first, from the concept render, the marked-up photo, th
 ```
    loop (hangs beside the outer face)      clip around the bar
    ┌────────────┐ ┌────────────────────────────────┐   ^ +Y
-   │ ┌────────┐ │ │ ┌──── 28.8 inside ───────────┐ │   |
-   │ │        │ │ │ │      bar 28.4 x 10.5       │ │ 10.9
+   │ ┌────────┐ │ │ ┌──── 28.5 inside ───────────┐ │   |
+   │ │        │ │ │ │      bar 28.4 x 10.5       │ │ 10.6
    │ │ 10 wide│ │ │ └\_______________________/┘ │   |
    │ │        │ │ └─┘ hooks 0.8 under chamfers └─┘
    │ │ 63.5   │ │  ^ 1.2 leg gap
@@ -104,20 +104,20 @@ The views were extracted first, from the concept render, the marked-up photo, th
 | ID | Dimension | Value |
 |---|---|---:|
 | D5 | top hole offset from the bar centreline (across the bar) | 1 |
-| D36 | peg diameter | 2.9 |
+| D36 | peg diameter | 3.3 |
 | D19 | peg length below the top of the bar | 6 |
 | D4 | top hole diameter (through the grip bar, screwdriver access) | 3.5 |
 | D21 | peg flat at the bed | 0.5 |
 
 ## 5. Overall description
 
-One PLA piece, printed on its side, 48.8 × 68.3 × 12.0.
-- **Clip (F1).** It wraps the printed grip bar (28.4 × 10.5, 2.5 chamfers) with 0.2 clearance per
+One PLA piece, printed on its side, 48.5 × 68.3 × 12.0.
+- **Clip (F1).** It wraps the printed grip bar (28.4 × 10.5, 2.5 chamfers) with 0.05 clearance per
   side. The inner corners follow the chamfers.
 - **Hooks (F2).** These are at the foot of both legs and reach 0.8 under the bar's bottom chamfers. Push the clip
   down from above: each 2.0 leg spreads 0.8 (about 1.5 % strain) and clicks under the bar. The 45° hooks
   sit on 45° chamfers, so the clip holds firmly and still pulls off by hand.
-- **Peg (F3).** It is Ø2.9 and 6 long, and goes into the 3.5 top hole. It only stops the clip sliding along the bar. The hole
+- **Peg (F3).** It is Ø3.3 and 6 long, and sits snug in the 3.5 top hole. It stops the clip sliding along the bar and helps stop it tilting. The hole
   is 1.0 off centre towards the mount side, so the clip fits one way round.
 - **Loop (F4).** It hangs from the top bridge beside the bar's outer face, separated from the outer leg
   by a 1.2 gap so that leg can still flex (it moves 0.8). Inside it is 63.5 tall and 10 wide, with R2 corners and 2.4 walls.
@@ -144,16 +144,16 @@ One PLA piece, printed on its side, 48.8 × 68.3 × 12.0.
 | D21 | peg flat at the bed | 0.5 | default | medium | no | flat reaches the 45° tangent points of the Ø3.3 peg, so no part of the lying peg overhangs more than 45°; 2.3 mm wide first layer | PEG_FLAT |
 | D25 | handle overall width (printed), scale check | 110.7 | measured | high | no | input/20261205_133227.jpg and _133233.jpg: caliper '110.7' across the frame (mesh 110.0, +0.6 %) |  |
 | D26 | cable loop clear length (inside, vertical) | 63.5 | given | high | no | input/Suggested-design.png: caption '63.5 mm clear length'; confirmed by the user 2026-12-05 (answer 2a) | LOOP_L |
-| D27 | clip inside width | 28.8 | derived | high | yes | D1 + 2 x 0.20 (PLA sliding clearance per side) |  |
-| D28 | clip inside height, bridge underside to the hook bottoms | 10.9 | derived | high | yes | D2 + 2 x 0.20 |  |
+| D27 | clip inside width | 28.5 | derived | high | yes | D1 + 2 x 0.05 (PLA press clearance): tight snap; rev 2 had 0.20 per side and the printed clip was loose (user test print 2026-12-05) |  |
+| D28 | clip inside height, bridge underside to the hook bottoms | 10.6 | derived | high | yes | D2 + 2 x 0.05 |  |
 | D29 | clip leg thickness | 2 | default | medium | no | 5 perimeters; thin enough to flex over the bar | LEG_T |
 | D30 | top bridge thickness | 2.4 | default | medium | no | 6 perimeters; carries the loop | TOP_T |
-| D31 | hook depth under the bar's bottom chamfers | 0.8 | default | medium | no | leg strain 1.5 x 2.0 x 0.8 / 12.7² ≈ 1.5 % (PLA 1–2 %); 45° hook on the 45° chamfer: snaps on and pulls off by hand | LIP |
+| D31 | hook depth under the bar's bottom chamfers | 0.8 | default | medium | no | leg strain 1.5 x 2.0 x 0.8 / 12.6² ≈ 1.5 % (PLA 1–2 %); 45° hook on the 45° chamfer: snaps on and pulls off by hand | LIP |
 | D32 | gap between the outer leg and the loop | 1.2 | default | medium | no | > D31 0.8: the outer leg can flex while the loop stays put; reduced from 2.0 at the user's request (2026-12-05) | LEG_GAP |
 | D33 | loop wall thickness | 2.4 | default | medium | no | 6 perimeters | LOOP_T |
 | D34 | loop clear width inside | 10 | default | medium | no | D6 7.5 + 2.5: the cable slides freely | LOOP_W |
 | D35 | loop inside corner radius | 2 | default | medium | no | no corner for the cable to catch on; small enough to leave a flat beside the 5.0 opening | LOOP_R |
-| D36 | peg diameter | 2.9 | derived | medium | no | D4 - 2 x 0.30 (PLA free): a loose locator; the printed hole is likely a little small, as the bar printed large |  |
+| D36 | peg diameter | 3.3 | derived | medium | no | D4 - 2 x 0.10 (PLA snug); rev 2's 2.9 was loose in the printed hole (user test print 2026-12-05) |  |
 
 Retired in revision 2 (C-ring design): D8, D11, D12, D14–D18, D22–D24. IDs are not reused.
 
@@ -161,20 +161,20 @@ Retired in revision 2 (C-ring design): D8, D11, D12, D14–D18, D22–D24. IDs a
 
 | ID | Feature | Count | Position (from datum) | Dimensions | Notes |
 |---|---|---|---|---|---|
-| F1 | snap clip (top bridge and two legs) | 1 | around the bar section: X -17.4..15.4, Y -10.7..2.6, Z 0..12 | D1, D2, D3, D13, D27, D28, D29, D30 | wraps the bar; the inner corners follow the bar's 2.5 chamfers |
+| F1 | snap clip (top bridge and two legs) | 1 | around the bar section: X -17.25..15.25, Y -10.55..2.45, Z 0..12 | D1, D2, D3, D13, D27, D28, D29, D30 | wraps the bar; the inner corners follow the bar's 2.5 chamfers |
 | F2 | hooks | 2 | leg feet, under the bottom chamfers at X -15.4..-14.4 and 12.4..13.4, Y -10.7..-9.1 | D31, D3 | 45° top face on the 45° chamfer |
-| F3 | locating peg | 1 | axis along Y at X = 0, Z = 0.95, from Y = 0 down to Y = -6 | D4, D5, D36, D19, D20, D21 | in the 3.5 top hole; the hole is 1.0 towards the mount side, so the clip fits one way round |
-| F4 | cable loop | 1 | beside the outer leg: interior X -31.0..-21.0, Y -63.3..0.2; outside X -33.4..-18.6, Y -65.7..2.6 | D26, D32, D33, D34, D35 | hangs from the top bridge; the cable runs along Z through it |
-| F5 | cable opening | 1 | centre of the loop's bottom wall, X = -26.0, Y -65.7..-63.3 | D9, D10 | push the cable up through it; 4.5 wide, 6.5 lead-in |
+| F3 | locating peg | 1 | axis along Y at X = 0, Z = 0.95, from Y = 0 down to Y = -6 | D4, D5, D36, D19, D20, D21 | in the 3.5 top hole, snug (Ø3.3); the hole is 1.0 towards the mount side, so the clip fits one way round |
+| F4 | cable loop | 1 | beside the outer leg: interior X -30.85..-20.85, Y -63.45..0.05; outside X -33.25..-18.45, Y -65.85..2.45 | D26, D32, D33, D34, D35 | hangs from the top bridge; the cable runs along Z through it |
+| F5 | cable opening | 1 | centre of the loop's bottom wall, X = -25.85, Y -65.85..-63.45 | D9, D10 | push the cable up through it; 4.5 wide, 6.5 lead-in |
 
 ## 8. Consistency checks
 
-- Clip width: D1 + 2 × 0.20 = 28.4 + 0.4 = 28.8 = D27 ✓ (drawn and checked).
-- Clip height: D2 + 2 × 0.20 = 10.5 + 0.4 = 10.9 = D28 ✓.
-- X chain: loop 2.4 + 10 + 2.4, gap 1.2, legs 2.0 + 28.8 + 2.0 = 48.8 = envelope X ✓.
-- Y chain: bridge 2.4 + 0.2, loop 63.5 + 2.4 = 68.5 less 0.2 (loop top = bridge underside) = 68.3 = envelope Y ✓.
+- Clip width: D1 + 2 × 0.05 = 28.4 + 0.1 = 28.5 = D27 ✓ (drawn and checked).
+- Clip height: D2 + 2 × 0.05 = 10.5 + 0.1 = 10.6 = D28 ✓.
+- X chain: loop 2.4 + 10 + 2.4, gap 1.2, legs 2.0 + 28.5 + 2.0 = 48.5 = envelope X ✓.
+- Y chain: bridge 2.4 + 0.05, loop 63.5 + 2.4 = 68.35 less 0.05 (loop top = bridge underside) = 68.3 = envelope Y ✓.
 - The opening is 4.5, 1.0 below D7 (5.5), and the loop is 10 wide, above D6 (7.5) ✓.
-- Hook strain: 1.5 × t × δ / L² = 1.5 × 2.0 × 0.8 / 12.7² = 1.5 % (PLA limit 1–2 %) ✓.
+- Hook strain: 1.5 × t × δ / L² = 1.5 × 2.0 × 0.8 / 12.6² = 1.5 % (PLA limit 1–2 %) ✓.
 - The printed handle is 110.7 wide against 110.0 in the mesh (D25), and the bar is 28.4 × 10.5 against 28.0 × 10.0. The bar
   sizes come from the calipers, not the mesh.
 - Fit, scripted with manifold3d:
@@ -185,7 +185,7 @@ Retired in revision 2 (C-ring design): D8, D11, D12, D14–D18, D22–D24. IDs a
 ## 9. Print setup
 
 Bambu Lab A1 mini (180 × 180 × 180), 0.4 nozzle, 0.2 layers, PLA, no supports, 1 off.
-on its side: the clip + loop profile flat on the bed, extruded 12 mm up; the peg lies on the bed with a 0.5 mm flat. Fits: PLA profile, sliding 0.20 around the bar, free 0.30 for the peg.
+on its side: the clip + loop profile flat on the bed, extruded 12 mm up; the peg lies on the bed with a 0.5 mm flat. Fits: PLA profile, press 0.05 around the bar, snug 0.10 for the peg.
 
 ## 10. Assumptions
 
@@ -193,7 +193,7 @@ on its side: the clip + loop profile flat on the bed, extruded 12 mm up; the peg
 - A2: the loop hangs on the bar's OUTER face (away from the handle's mount block). On the mount side, the block 50 mm below the bar would hit it. Checked against the 3MF: no overlap.
 - A3: the top hole is 1.0 mm towards the mount side, so the clip fits only one way round (peg in the hole, loop on the outer face).
 - A4: the printed bar is 28.4 x 10.5 (calipers); the chamfers and the hole position are taken from the 3MF.
-- A5: the clip snaps on from above (legs spread 0.8 each) and pulls off by hand; the hooks sit on 45° chamfers, so they hold but do not lock.
+- A5: the clip snaps on from above (legs spread 0.8 each) and pulls off by hand. It grips the bar with 0.05 per side, and the hooks pull it down onto the bar's 45° chamfers.
 - A6: Bambu Lab A1 mini, 180 x 180 x 180 mm, 0.4 mm nozzle, 0.2 mm layers, PLA, no supports.
 - A7: the handle (BY-NC, from the supplied 3MF) is only a measuring and fit-check reference; it is not modified or released.
 - A8: Suggested-design.png is the user's concept; the loop width, wall, opening and hook sizes are defaults chosen here.
@@ -211,6 +211,7 @@ on its side: the clip + loop profile flat on the bed, extruded 12 mm up; the peg
 | Q7 | Is 63.5 mm the loop's inside length to keep, and where should the loop sit: hanging below the bar, or rising above it? | yes | 2a: keep 63.5 inside, the loop hangs down beside the bar (2026-12-05) |
 | Q8 | Attachment: snap clip around the whole bar (lips under the bottom chamfers) plus the peg in the top hole, clip only, or the revision 1 saddle? | yes | 3a: snap clip around the whole bar + peg in the top hole (2026-12-05) |
 | Q9 | Measurements: bar height (top to bottom face, next to the hole) and the toolhead cable diameter, with calipers. | yes | bar height 10.5 mm (user caliper; 3MF 10.0). Cable diameter not given: range 5.5..7.5 kept (2026-12-05) |
+| Q10 | Test print of revision 2: how does it fit? | yes | clip a little loose (the loop end swings about 2 mm) and peg too loose; make it a tight snap fit and the peg thicker (2026-12-05) |
 
 ## Revisions
 
@@ -219,3 +220,5 @@ on its side: the clip + loop profile flat on the bed, extruded 12 mm up; the peg
   D1 28.0 → 28.4 and D2 10.0 → 10.5 (calipers). D19 8 → 6. Added D25–D36. Retired the C-ring dimensions. Views extracted first.
   Then, at the user's request, D9 (the push-in slit) 5.0 → 4.5 to hold the cable more tightly,
   and D32 (the gap between the loop and the clip) 2.0 → 1.2. Confirmed by the user 2026-12-05.
+- Revision 3 (2026-12-05): after the test print the clip was a little loose and the peg too loose.
+  Clip clearance 0.20 → 0.05 per side (D27 28.8 → 28.5, D28 10.9 → 10.6): a tight snap fit. Peg Ø2.9 → Ø3.3 (D36).

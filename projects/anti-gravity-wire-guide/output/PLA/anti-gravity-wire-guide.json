@@ -1,33 +1,33 @@
 {
   "name": "anti-gravity-wire-guide",
   "units": "mm",
-  "generated_utc": "2026-12-05T09:45:19+00:00",
+  "generated_utc": "2026-12-05T10:14:32+00:00",
   "generator": "3d-print-design build script",
   "stl": "anti-gravity-wire-guide.stl",
-  "stl_sha256": "9156bd8cb676cc15d7f8167505c8da37f12b3bb11cb6b7ec6590def1783b2e22",
+  "stl_sha256": "3a52136cfcb4d0066a3da302198cb9ccb3cffe7f3f1b961676121358955af9c4",
   "material": "PLA",
   "density_g_cm3": 1.24,
   "bbox": {
     "min": [
-      -33.4,
-      -65.7,
+      -33.25,
+      -65.85,
       0.0
     ],
     "max": [
-      15.4,
-      2.6,
+      15.25,
+      2.45,
       12.0
     ],
     "size": [
-      48.8,
+      48.5,
       68.3,
       12.0
     ]
   },
-  "volume_mm3": 6030.89,
-  "estimated_mass_g_solid": 7.48,
+  "volume_mm3": 6005.18,
+  "estimated_mass_g_solid": 7.45,
   "mass_note": "upper bound at 100 % infill; a slicer estimate with your infill will be lower",
-  "triangles": 1342,
+  "triangles": 1370,
   "printcheck": {
     "ok": true,
     "errors": [],
@@ -36,7 +36,7 @@
       {
         "name": "units",
         "status": "pass",
-        "message": "size 48.8 x 68.3 x 12.0 mm",
+        "message": "size 48.5 x 68.3 x 12.0 mm",
         "data": {}
       },
       {
@@ -52,9 +52,9 @@
       {
         "name": "volume",
         "status": "pass",
-        "message": "6030.9 mm3",
+        "message": "6005.2 mm3",
         "data": {
-          "volume_mm3": 6030.891
+          "volume_mm3": 6005.183
         }
       },
       {
@@ -69,10 +69,10 @@
       {
         "name": "on_bed",
         "status": "pass",
-        "message": "392.8 mm2 flat contact on the bed",
+        "message": "391.1 mm2 flat contact on the bed",
         "data": {
           "min_z": 0.0,
-          "contact_area_mm2": 392.79,
+          "contact_area_mm2": 391.14,
           "min_contact_mm2": 10.0,
           "floating_bodies": []
         }
@@ -138,7 +138,7 @@
           "samples_asked": 400,
           "measured": 400,
           "thin_samples": 0,
-          "min_thickness_mm": 2.001
+          "min_thickness_mm": 1.99
         }
       },
       {
@@ -149,48 +149,48 @@
           "inside": [
             [
               0.0,
-              1.4,
+              1.25,
               6.0
             ],
             [
-              -16.4,
+              -16.25,
               -5.25,
               6.0
             ],
             [
-              14.399999999999999,
+              14.25,
               -5.25,
               6.0
             ],
             [
-              -32.199999999999996,
-              -31.549999999999997,
+              -32.05,
+              -31.700000000000003,
               6.0
             ],
             [
-              -19.799999999999997,
-              -31.549999999999997,
+              -19.65,
+              -31.700000000000003,
               6.0
             ],
             [
               0.0,
               -3.0,
-              0.95
+              1.15
             ]
           ],
           "outside": [
             [
-              -25.999999999999996,
-              -31.549999999999997,
+              -25.849999999999998,
+              -31.700000000000003,
               6.0
             ],
             [
-              -25.999999999999996,
-              -64.5,
+              -25.849999999999998,
+              -64.65,
               6.0
             ],
             [
-              -18.0,
+              -17.85,
               -5.25,
               6.0
             ],
@@ -201,7 +201,7 @@
             ],
             [
               0.0,
-              -11.7,
+              -11.55,
               6.0
             ]
           ],
@@ -210,25 +210,25 @@
       }
     ],
     "stats": {
-      "triangles": 1342,
-      "vertices": 673,
+      "triangles": 1370,
+      "vertices": 687,
       "bbox_min": [
-        -33.4,
-        -65.7,
+        -33.25,
+        -65.85,
         0.0
       ],
       "bbox_max": [
-        15.4,
-        2.6,
+        15.25,
+        2.45,
         12.0
       ],
       "size": [
-        48.8,
+        48.5,
         68.3,
         12.0
       ],
-      "surface_area_mm2": 5867.04,
-      "volume_mm3": 6030.891,
+      "surface_area_mm2": 5842.39,
+      "volume_mm3": 6005.183,
       "bodies": 1
     }
   },
@@ -280,69 +280,69 @@
     "EDGE_R": 0.6,
     "FOOT_CHAMFER": 0.3,
     "TOP_CHAMFER": 0.3,
-    "CLIP_C": 0.2,
-    "PEG_D": 2.9,
-    "CLIP_IN_W": 28.8,
-    "CLIP_IN_H": 10.9,
+    "CLIP_C": 0.05,
+    "PEG_D": 3.3,
+    "CLIP_IN_W": 28.5,
+    "CLIP_IN_H": 10.6,
     "BAR_X0": -15.2,
     "BAR_X1": 13.2,
-    "LEG_OUT0": -17.4,
-    "LEG_OUT1": 15.4,
-    "TOP_Y": 2.6,
-    "FOOT_Y": -10.7,
-    "LOOP_IN1": -21.0,
-    "LOOP_IN0": -31.0,
-    "LOOP_X0": -33.4,
-    "LOOP_TOP": 0.2,
-    "LOOP_BOT": -63.3,
-    "LOOP_Y0": -65.7,
-    "LOOP_CX": -26.0,
-    "PEG_Z": 0.95,
+    "LEG_OUT0": -17.25,
+    "LEG_OUT1": 15.25,
+    "TOP_Y": 2.45,
+    "FOOT_Y": -10.55,
+    "LOOP_IN1": -20.85,
+    "LOOP_IN0": -30.85,
+    "LOOP_X0": -33.25,
+    "LOOP_TOP": 0.05,
+    "LOOP_BOT": -63.45,
+    "LOOP_Y0": -65.85,
+    "LOOP_CX": -25.85,
+    "PEG_Z": 1.15,
     "PROBES_INSIDE": [
       [
         0.0,
-        1.4,
+        1.25,
         6.0
       ],
       [
-        -16.4,
+        -16.25,
         -5.25,
         6.0
       ],
       [
-        14.4,
+        14.25,
         -5.25,
         6.0
       ],
       [
-        -32.2,
-        -31.55,
+        -32.05,
+        -31.7,
         6.0
       ],
       [
-        -19.8,
-        -31.55,
+        -19.65,
+        -31.7,
         6.0
       ],
       [
         0.0,
         -3.0,
-        0.95
+        1.15
       ]
     ],
     "PROBES_OUTSIDE": [
       [
-        -26.0,
-        -31.55,
+        -25.85,
+        -31.7,
         6.0
       ],
       [
-        -26.0,
-        -64.5,
+        -25.85,
+        -64.65,
         6.0
       ],
       [
-        -18.0,
+        -17.85,
         -5.25,
         6.0
       ],
@@ -353,7 +353,7 @@
       ],
       [
         0.0,
-        -11.7,
+        -11.55,
         6.0
       ]
     ]
