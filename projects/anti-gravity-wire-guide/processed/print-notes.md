@@ -24,3 +24,15 @@ of 0.20 (a tight snap fit), and the peg is Ø3.3 instead of Ø2.9 (snug in the 3
   printed). Measure the cable and widen or narrow D9.
 
 **Accepted.** The cable diameter was not measured. The loop takes 5.5 to 7.5 mm cables.
+
+## Flag pole (anti-gravity-wire-guide-flag, revision 4): plate 2
+
+- **Printing.** It prints on its own plate, lying flat and diagonally, as exported. It is about 19 cm long,
+  which fits only on the diagonal of the 18 cm bed. Don't rotate it square to the bed. The pole, pin and ball
+  have a small flat underneath, so no supports are needed.
+- **Fitting.** Push the Ø5.4 pin into the Ø5.6 hole in the frame's top corner, above the mount plate, until the step rests
+  on the edge of the hole. It goes about 30 mm deep. It is tight with a little wiggle, and it turns, so you can point the flag where you like.
+- **If the fit is off** (change it in 0.05 mm steps): pin too loose → lower "snug" in `fits-PLA.json`
+  from 0.10 to 0.05; too tight → sand it lightly, or raise "snug" to 0.15. (The wire guide's peg uses
+  the same "snug" value.)
+- **Purpose.** It stops the PTFE filament tube and the toolhead cable flipping over that side of the handle.

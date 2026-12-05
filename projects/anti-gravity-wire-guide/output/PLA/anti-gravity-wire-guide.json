@@ -1,7 +1,7 @@
 {
   "name": "anti-gravity-wire-guide",
   "units": "mm",
-  "generated_utc": "2026-12-05T10:14:32+00:00",
+  "generated_utc": "2026-12-05T10:45:59+00:00",
   "generator": "3d-print-design build script",
   "stl": "anti-gravity-wire-guide.stl",
   "stl_sha256": "3a52136cfcb4d0066a3da302198cb9ccb3cffe7f3f1b961676121358955af9c4",
@@ -242,7 +242,10 @@
     },
     "NAME": "anti-gravity-wire-guide",
     "MATERIAL": "PLA",
-    "COLOR": "#f07a2a",
+    "COLOR": {
+      "": "#f07a2a",
+      "flag": "#f0a02a"
+    },
     "COLOUR_NAME": "orange",
     "PRINTER": "generic",
     "PRINTER_BED": [
@@ -254,7 +257,10 @@
     "LAYER": 0.2,
     "OVERHANG_LIMIT": 45,
     "SUPPORTS_ALLOWED": false,
-    "EXPECTED_BODIES": 1,
+    "EXPECTED_BODIES": {
+      "": 1,
+      "flag": 1
+    },
     "ASSEMBLY": false,
     "BAR_D": 28.4,
     "BAR_H": 10.5,
@@ -298,7 +304,28 @@
     "LOOP_Y0": -65.85,
     "LOOP_CX": -25.85,
     "PEG_Z": 1.15,
-    "PROBES_INSIDE": [
+    "HOLE2_D": 5.6,
+    "PIN_L": 30.0,
+    "PIN_TIP": 0.5,
+    "POLE_D": 7.0,
+    "POLE_L": 160.0,
+    "BALL_D": 10.0,
+    "FLAG_H": 30.0,
+    "FLAG_W": 45.0,
+    "FLAG_T": 2.0,
+    "FLAG_GAP": 2.0,
+    "FLAG_R": 1.0,
+    "AXIS_H": 1.9,
+    "FLAG_ROT": 45.0,
+    "FLAG_X": 28.0,
+    "FLAG_Y": -64.0,
+    "PIN_D": 5.4,
+    "TOTAL_L": 190.0,
+    "BALL_U": 185.0,
+    "FLAG_U1": 178.0,
+    "FLAG_U0": 148.0,
+    "FLAG_TIP_V": 48.5,
+    "PROBES_INSIDE_GUIDE": [
       [
         0.0,
         1.25,
@@ -330,7 +357,7 @@
         1.15
       ]
     ],
-    "PROBES_OUTSIDE": [
+    "PROBES_OUTSIDE_GUIDE": [
       [
         -25.85,
         -31.7,
@@ -356,7 +383,109 @@
         -11.55,
         6.0
       ]
-    ]
+    ],
+    "PROBES_INSIDE": {
+      "": [
+        [
+          0.0,
+          1.25,
+          6.0
+        ],
+        [
+          -16.25,
+          -5.25,
+          6.0
+        ],
+        [
+          14.25,
+          -5.25,
+          6.0
+        ],
+        [
+          -32.05,
+          -31.7,
+          6.0
+        ],
+        [
+          -19.65,
+          -31.7,
+          6.0
+        ],
+        [
+          0.0,
+          -3.0,
+          1.15
+        ]
+      ],
+      "flag": [
+        [
+          38.606602,
+          -53.393398,
+          1.9
+        ],
+        [
+          105.781746,
+          13.781746,
+          1.9
+        ],
+        [
+          158.814755,
+          66.814755,
+          6.4
+        ],
+        [
+          127.348503,
+          67.168308,
+          1.0
+        ]
+      ]
+    },
+    "PROBES_OUTSIDE": {
+      "": [
+        [
+          -25.85,
+          -31.7,
+          6.0
+        ],
+        [
+          -25.85,
+          -64.65,
+          6.0
+        ],
+        [
+          -17.85,
+          -5.25,
+          6.0
+        ],
+        [
+          7.1,
+          -5.25,
+          6.0
+        ],
+        [
+          0.0,
+          -11.55,
+          6.0
+        ]
+      ],
+      "flag": [
+        [
+          38.606602,
+          -53.393398,
+          4.9
+        ],
+        [
+          102.599765,
+          16.963726,
+          1.9
+        ],
+        [
+          127.348503,
+          67.168308,
+          2.3
+        ]
+      ]
+    }
   },
   "preview_color": "#f07a2a",
   "printer_bed": [

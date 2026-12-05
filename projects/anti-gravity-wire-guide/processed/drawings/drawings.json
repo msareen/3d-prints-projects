@@ -1,6 +1,6 @@
 {
-  "generated_utc": "2026-12-05T10:14:32+00:00",
-  "scale": "1:1",
+  "generated_utc": "2026-12-05T10:45:58+00:00",
+  "scale": "1:2",
   "plan_cut_z": 1.0,
   "bbox": {
     "min": [
@@ -9,49 +9,50 @@
       0.0
     ],
     "max": [
-      15.25,
-      2.45,
+      163.815,
+      85.738,
       12.0
     ],
     "size": [
-      48.5,
-      68.3,
+      197.065,
+      151.588,
       12.0
     ]
   },
   "parts": [
+    "anti-gravity-wire-guide-flag",
     "anti-gravity-wire-guide"
   ],
   "views": {
     "front": {
-      "visible_edges": 655,
-      "hidden_edges": 13
+      "visible_edges": 1066,
+      "hidden_edges": 283
     },
     "side": {
-      "visible_edges": 534,
-      "hidden_edges": 106
+      "visible_edges": 748,
+      "hidden_edges": 556
     },
     "top": {
-      "visible_edges": 398,
-      "hidden_edges": 30
+      "visible_edges": 871,
+      "hidden_edges": 188
     },
     "plan": {
-      "visible_edges": 106,
+      "visible_edges": 132,
       "hidden_edges": 0
     }
   },
   "checks": [
     {
       "check": "envelope X",
-      "spec": 48.5,
-      "model": 48.5,
+      "spec": 197.1,
+      "model": 197.065,
       "tol": 0.5,
       "ok": true
     },
     {
       "check": "envelope Y",
-      "spec": 68.3,
-      "model": 68.3,
+      "spec": 151.6,
+      "model": 151.588,
       "tol": 0.5,
       "ok": true
     },
@@ -108,6 +109,48 @@
       "check": "D13 front vertical",
       "measured": 12.0,
       "expect": 12.0,
+      "tol": 0.05,
+      "ok": true
+    },
+    {
+      "check": "D43 top aligned",
+      "measured": 160.023,
+      "expect": 160.0,
+      "tol": 0.1,
+      "ok": true
+    },
+    {
+      "check": "D41 top aligned",
+      "measured": 30.004,
+      "expect": 30.004166377354995,
+      "tol": 0.05,
+      "ok": true
+    },
+    {
+      "check": "D42 top aligned",
+      "measured": 7.0,
+      "expect": 7.0,
+      "tol": 0.05,
+      "ok": true
+    },
+    {
+      "check": "D40 top aligned",
+      "measured": 5.401,
+      "expect": 5.4,
+      "tol": 0.05,
+      "ok": true
+    },
+    {
+      "check": "D46 top aligned",
+      "measured": 45.0,
+      "expect": 45.0,
+      "tol": 0.05,
+      "ok": true
+    },
+    {
+      "check": "D45 top aligned",
+      "measured": 30.0,
+      "expect": 30.0,
       "tol": 0.05,
       "ok": true
     }

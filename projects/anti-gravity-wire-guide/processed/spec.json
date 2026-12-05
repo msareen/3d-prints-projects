@@ -2,9 +2,9 @@
  "schema": "design-pipeline/spec@1",
  "project": "anti-gravity-wire-guide",
  "status": "confirmed",
- "revision": 3,
+ "revision": 4,
  "units": "mm",
- "summary": "Snap-on cable guide for the top grip bar of the Anti-Gravity Handle on a Bambu Lab A1 mini (revision 2, 'straight drop'). A clip wraps the 28.4 x 10.5 mm printed bar tightly (0.05 per side) and hooks 0.8 mm under its bottom chamfers; a Ø3.3 peg in the bar's 3.5 mm top hole stops it sliding. From the clip's top a tall loop (63.5 mm clear inside, 10 mm wide) hangs down beside the bar's outer face. The toolhead cable runs along the bar through the loop and rides up and down inside it as Z moves, so it hangs beside the handle instead of landing on it. The cable is pushed in through a 4.5 mm gap in the loop's bottom wall.",
+ "summary": "Snap-on cable guide for the top grip bar of the Anti-Gravity Handle on a Bambu Lab A1 mini (revision 2, 'straight drop'). A clip wraps the 28.4 x 10.5 mm printed bar tightly (0.05 per side) and hooks 0.8 mm under its bottom chamfers; a Ø3.3 peg in the bar's 3.5 mm top hole stops it sliding. From the clip's top a tall loop (63.5 mm clear inside, 10 mm wide) hangs down beside the bar's outer face. The toolhead cable runs along the bar through the loop and rides up and down inside it as Z moves, so it hangs beside the handle instead of landing on it. The cable is pushed in through a 4.5 mm gap in the loop's bottom wall. Revision 4 adds a second part on its own plate: a flag pole that stands in the vertical Ø5.6 hole in the frame's top corner (above the mount plate), 160 mm tall above the handle with a triangular pennant, so the PTFE filament tube and the cable cannot flip over that side of the handle.",
  "inputs": [
   {
    "file": "input/Anti-Gravity_Handle_BambuLab_A1_Mini.gcode(2).3mf",
@@ -49,10 +49,11 @@
   "z": "up = print direction = along the grip bar and the cable (the part lies on its side); the part sits on Z = 0"
  },
  "envelope": {
-  "x": 48.5,
-  "y": 68.3,
+  "x": 197.1,
+  "y": 151.6,
   "z": 12.0,
-  "tolerance": 0.5
+  "tolerance": 0.5,
+  "note": "both parts as placed in the model (guide at the origin, flag pole beside it, diagonal); each is printed on its own plate"
  },
  "print": {
   "printer": "Bambu Lab A1 mini",
@@ -68,13 +69,25 @@
    "PLA"
   ],
   "supports": false,
-  "orientation": "on its side: the clip + loop profile flat on the bed, extruded 12 mm up; the peg lies on the bed with a 0.5 mm flat",
-  "quantity": 1
+  "orientation": "on its side: the clip + loop profile flat on the bed, extruded 12 mm up; the peg lies on the bed with a 0.5 mm flat; flag pole: lying flat on its own plate, diagonally (pole and pennant on the bed, flat under the pole)",
+  "quantity": 1,
+  "plates": [
+   [
+    "anti-gravity-wire-guide"
+   ],
+   [
+    "flag"
+   ]
+  ]
  },
  "parts": [
   {
    "name": "anti-gravity-wire-guide",
    "description": "one piece: snap clip with hooks, locating peg, tall cable loop with a push-in gap"
+  },
+  {
+   "name": "anti-gravity-wire-guide-flag",
+   "description": "flag pole: Ø5.4 pin in the corner hole, Ø7 pole 160 above the handle, ball top, triangular pennant; printed lying flat, diagonally, on its own plate"
   }
  ],
  "dimensions": [
@@ -351,6 +364,146 @@
    "critical": false,
    "source": "D4 - 2 x 0.10 (PLA snug); rev 2's 2.9 was loose in the printed hole (user test print 2026-12-05)",
    "fit": null
+  },
+  {
+   "id": "D37",
+   "name": "corner hole diameter (vertical, in the frame's top corner above the mount plate)",
+   "value": 5.6,
+   "basis": "measured",
+   "confidence": "high",
+   "critical": true,
+   "source": "input 3MF mesh: equal-area diameter 5.57 at handle X -49, Z -14.5, from Y -27 up to the corner surface; user confirmed the hole (marker picture, 2026-12-05)",
+   "fit": "snug",
+   "param": "HOLE2_D"
+  },
+  {
+   "id": "D38",
+   "name": "corner hole usable depth below its top rim",
+   "value": 58.0,
+   "basis": "measured",
+   "confidence": "high",
+   "critical": false,
+   "source": "input 3MF mesh: Ø5.6 from the rim (Y 31.3 to 35.7 on the rounded corner) down to Y -27, then Ø3.5 to the bottom",
+   "fit": null
+  },
+  {
+   "id": "D39",
+   "name": "corner hole rim height, high side / low side (corner is rounded, R15)",
+   "value": 35.7,
+   "basis": "measured",
+   "confidence": "high",
+   "critical": false,
+   "source": "input 3MF mesh section at Z -14.5: 35.7 on the inner side, 31.3 on the outer side; the shoulder rests on the high side",
+   "fit": null
+  },
+  {
+   "id": "D40",
+   "name": "flag pin diameter",
+   "value": 5.4,
+   "basis": "derived",
+   "confidence": "high",
+   "critical": true,
+   "source": "D37 - 2 x 0.10 (PLA snug): tight with a little wiggle, as asked",
+   "fit": null
+  },
+  {
+   "id": "D41",
+   "name": "flag pin length into the hole",
+   "value": 30.0,
+   "basis": "default",
+   "confidence": "medium",
+   "critical": false,
+   "source": "about half the 58 mm hole: steady against the 160 mm lever",
+   "fit": null,
+   "param": "PIN_L"
+  },
+  {
+   "id": "D42",
+   "name": "pole diameter above the handle",
+   "value": 7.0,
+   "basis": "default",
+   "confidence": "medium",
+   "critical": false,
+   "source": "stiffer than the pin; the shoulder step rests on the hole rim",
+   "fit": null,
+   "param": "POLE_D"
+  },
+  {
+   "id": "D43",
+   "name": "pole height above the handle (shoulder to the top of the ball)",
+   "value": 160.0,
+   "basis": "given",
+   "confidence": "high",
+   "critical": false,
+   "source": "user: 'vertical cylindrical bar 16cm in length'; answer 2: above the handle, can be longer as it prints diagonally",
+   "fit": null,
+   "param": "POLE_L"
+  },
+  {
+   "id": "D44",
+   "name": "ball on top of the pole, diameter",
+   "value": 10.0,
+   "basis": "default",
+   "confidence": "medium",
+   "critical": false,
+   "source": "looks finished; lying on the bed it is cut by the same flat as the pole (no overhang over 45°)",
+   "fit": null,
+   "param": "BALL_D"
+  },
+  {
+   "id": "D45",
+   "name": "pennant height along the pole",
+   "value": 30.0,
+   "basis": "default",
+   "confidence": "medium",
+   "critical": false,
+   "source": "user: triangular flag; size chosen here",
+   "fit": null,
+   "param": "FLAG_H"
+  },
+  {
+   "id": "D46",
+   "name": "pennant length from the pole to the tip",
+   "value": 45.0,
+   "basis": "default",
+   "confidence": "medium",
+   "critical": false,
+   "source": "user: triangular flag; size chosen here",
+   "fit": null,
+   "param": "FLAG_W"
+  },
+  {
+   "id": "D47",
+   "name": "pennant thickness",
+   "value": 2.0,
+   "basis": "default",
+   "confidence": "medium",
+   "critical": false,
+   "source": "a flat plate on the bed (z 0..2): the same shape on both sides; its mid-plane is 0.9 below the pole axis, on the pole's flat side (it must lie on the bed with the pole)",
+   "fit": null,
+   "param": "FLAG_T"
+  },
+  {
+   "id": "D48",
+   "name": "flat under the lying pole and pin, below the axis",
+   "value": 1.9,
+   "basis": "derived",
+   "confidence": "high",
+   "critical": false,
+   "source": "pin radius 2.7 x cos45 = 1.91: the lying pin's underside is no steeper than 45°; the pole and ball share the same flat",
+   "fit": null,
+   "param": "AXIS_H"
+  },
+  {
+   "id": "D49",
+   "name": "pin tip chamfer",
+   "value": 0.5,
+   "basis": "default",
+   "confidence": "medium",
+   "critical": false,
+   "source": "lead-in into the hole",
+   "fit": null,
+   "param": "PIN_TIP"
   }
  ],
  "features": [
@@ -421,6 +574,54 @@
     "D10"
    ],
    "notes": "push the cable up through it; 4.5 wide, 6.5 lead-in"
+  },
+  {
+   "id": "F6",
+   "name": "flag pin",
+   "count": 1,
+   "position": "bottom 30 mm of the pole, in the corner hole",
+   "dims": [
+    "D37",
+    "D40",
+    "D41",
+    "D48",
+    "D49"
+   ],
+   "notes": "round with a flat on one side (from printing lying down); turns freely in the hole"
+  },
+  {
+   "id": "F7",
+   "name": "pole",
+   "count": 1,
+   "position": "from the shoulder on the hole rim up 160 mm",
+   "dims": [
+    "D42",
+    "D43",
+    "D39"
+   ],
+   "notes": "the step from Ø5.4 to Ø7 rests on the high side of the rim"
+  },
+  {
+   "id": "F8",
+   "name": "ball top",
+   "count": 1,
+   "position": "top of the pole",
+   "dims": [
+    "D44"
+   ],
+   "notes": ""
+  },
+  {
+   "id": "F9",
+   "name": "triangular pennant",
+   "count": 1,
+   "position": "on the pole just below the ball; hoist 30 along the pole, tip 45 out",
+   "dims": [
+    "D45",
+    "D46",
+    "D47"
+   ],
+   "notes": "flat plate, the same on both sides; lies on the bed with the pole, so it sits 0.9 off the pole's centre line on the flat side"
   }
  ],
  "assumptions": [
@@ -431,7 +632,11 @@
   "A5: the clip snaps on from above (legs spread 0.8 each) and pulls off by hand. It grips the bar with 0.05 per side, and the hooks pull it down onto the bar's 45° chamfers.",
   "A6: Bambu Lab A1 mini, 180 x 180 x 180 mm, 0.4 mm nozzle, 0.2 mm layers, PLA, no supports.",
   "A7: the handle (BY-NC, from the supplied 3MF) is only a measuring and fit-check reference; it is not modified or released.",
-  "A8: Suggested-design.png is the user's concept; the loop width, wall, opening and hook sizes are defaults chosen here."
+  "A8: Suggested-design.png is the user's concept; the loop width, wall, opening and hook sizes are defaults chosen here.",
+  "A9: the flag pole turns freely in the round hole, so the flag can point any way (user: 'how does it matter where it point').",
+  "A10: the pin has a 1.9 flat on one side (it prints lying down), so it fits with a little wiggle in that direction (user: 'a little wiggle is fine').",
+  "A11: the pole prints lying flat, diagonally, on its own plate of the 3MF (user: separate plate). The pennant is a flat plate, the same on both sides; it sits 0.9 off the pole's centre line, on the flat side.",
+  "A12: the pole stops the PTFE filament tube and the toolhead cable from flipping over that side of the handle (user, 2026-12-05)."
  ],
  "open_questions": [
   {
@@ -493,6 +698,18 @@
    "question": "Test print of revision 2: how does it fit?",
    "blocking": true,
    "answer": "clip a little loose (the loop end swings about 2 mm) and peg too loose; make it a tight snap fit and the peg thicker (2026-12-05)"
+  },
+  {
+   "id": "Q11",
+   "question": "Flag pole: which hole, how long, plate, flag shape, direction?",
+   "blocking": true,
+   "answer": "the corner hole marked in the picture; 160 above the handle (can be longer, print diagonally); its own plate; triangular; direction does not matter, same on both sides (2026-12-05)"
+  },
+  {
+   "id": "Q12",
+   "question": "Is 'PETG pile' the PTFE filament tube?",
+   "blocking": false,
+   "answer": "yes: the PTFE filament tube; the pole stops the tube and the cable flipping over (2026-12-05)"
   }
  ],
  "drawing": {
@@ -605,6 +822,108 @@
     ],
     "orient": "vertical",
     "offset": -10
+   },
+   {
+    "id": "D43",
+    "view": "top",
+    "from": [
+     47.304,
+     -40.878,
+     1.9
+    ],
+    "to": [
+     162.35,
+     70.35,
+     1.9
+    ],
+    "orient": "aligned",
+    "offset": 12,
+    "tol": 0.1
+   },
+   {
+    "id": "D41",
+    "view": "top",
+    "from": [
+     26.444,
+     -62.444,
+     1.9
+    ],
+    "to": [
+     47.304,
+     -40.878,
+     1.9
+    ],
+    "orient": "aligned",
+    "offset": 10,
+    "on_geometry": true,
+    "expect": 30.004166377354995,
+    "tol": 0.05
+   },
+   {
+    "id": "D42",
+    "view": "top",
+    "from": [
+     101.186,
+     4.236,
+     1.9
+    ],
+    "to": [
+     96.236,
+     9.186,
+     1.9
+    ],
+    "orient": "aligned",
+    "offset": 10
+   },
+   {
+    "id": "D40",
+    "view": "top",
+    "from": [
+     40.516,
+     -55.303,
+     1.9
+    ],
+    "to": [
+     36.697,
+     -51.484,
+     1.9
+    ],
+    "orient": "aligned",
+    "offset": 10
+   },
+   {
+    "id": "D46",
+    "view": "top",
+    "from": [
+     140.784,
+     53.733,
+     1.9
+    ],
+    "to": [
+     108.964,
+     85.553,
+     1.9
+    ],
+    "orient": "aligned",
+    "offset": 10,
+    "on_geometry": false
+   },
+   {
+    "id": "D45",
+    "view": "top",
+    "from": [
+     132.652,
+     40.652,
+     1.9
+    ],
+    "to": [
+     153.865,
+     61.865,
+     1.9
+    ],
+    "orient": "aligned",
+    "offset": -10,
+    "on_geometry": false
    }
   ]
  },
@@ -616,7 +935,7 @@
     "input/20261205_133159.jpg",
     "input/3MF mesh"
    ],
-   "outline": "the whole profile: the U clip around the 28.4 x 10.5 bar section with hooks under the bottom chamfers; the leg gap; the tall loop beside the outer leg, 63.5 x 10 inside with R3 corners, and the 5.0 opening in its bottom wall",
+   "outline": "the whole profile: the U clip around the 28.4 x 10.5 bar section with hooks under the bottom chamfers; the leg gap; the tall loop beside the outer leg, 63.5 x 10 inside with R3 corners, and the 5.0 opening in its bottom wall; beside it the flag pole lying diagonally on its own plate: pin, step, pole, ball and pennant",
    "dims": [
     "D1",
     "D2",
@@ -634,13 +953,23 @@
     "D9",
     "D10",
     "D6",
-    "D7"
+    "D7",
+    "D40",
+    "D41",
+    "D42",
+    "D43",
+    "D45",
+    "D46"
    ],
    "features": [
     "F1",
     "F2",
     "F4",
-    "F5"
+    "F5",
+    "F6",
+    "F7",
+    "F8",
+    "F9"
    ]
   },
   "front": {
@@ -701,6 +1030,65 @@
     "F1",
     "F3",
     "F4"
+   ]
+  },
+  "flag-side": {
+   "looking": "flag pole standing in the hole, seen side-on with the pennant face-on",
+   "sources": [
+    "input/brief.md",
+    "input/3MF mesh"
+   ],
+   "outline": "Ø5.4 pin 30 long (in the hole), step to the Ø7 pole, pole up 160 above the handle to a Ø10 ball; triangular pennant 30 tall x 45 long just below the ball",
+   "dims": [
+    "D40",
+    "D41",
+    "D42",
+    "D43",
+    "D44",
+    "D45",
+    "D46",
+    "D49"
+   ],
+   "features": [
+    "F6",
+    "F7",
+    "F8",
+    "F9"
+   ]
+  },
+  "flag-end": {
+   "looking": "down the pole from above (installed), or along the pole as printed",
+   "sources": [
+    "input/3MF mesh"
+   ],
+   "outline": "the Ø10 ball and Ø7 pole circles with the 1.9 flat on one side; the pennant seen edge-on, 2 thick, flush with the flat side (mid-plane 0.9 off the axis)",
+   "dims": [
+    "D42",
+    "D44",
+    "D47",
+    "D48"
+   ],
+   "features": [
+    "F7",
+    "F8",
+    "F9",
+    "F6"
+   ]
+  },
+  "handle-corner": {
+   "looking": "section through the corner hole (handle Z = -14.5), from the 3MF",
+   "sources": [
+    "input/3MF mesh",
+    "user's confirmation of the hole"
+   ],
+   "outline": "vertical Ø5.6 hole 58 deep in the rounded top corner above the mount plate, rim 35.7 on the inner side and 31.3 on the outer side; Ø3.5 at the bottom",
+   "dims": [
+    "D37",
+    "D38",
+    "D39"
+   ],
+   "features": [
+    "F6"
    ]
   }
  }

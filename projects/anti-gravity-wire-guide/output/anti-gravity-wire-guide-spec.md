@@ -1,6 +1,6 @@
 # anti-gravity-wire-guide: design specification
 
-> Status: **confirmed**, revision 3. All dimensions in mm. Machine-readable twin:
+> Status: **confirmed**, revision 4. All dimensions in mm. Machine-readable twin:
 > `spec.json` (same IDs). The model is built only from what is written here.
 
 ## 1. Purpose and context
@@ -109,7 +109,59 @@ The views were extracted first, from the concept render, the marked-up photo, th
 | D4 | top hole diameter (through the grip bar, screwdriver access) | 3.5 |
 | D21 | peg flat at the bed | 0.5 |
 
+### 4.5 flag-side (flag pole standing in the hole, seen side-on with the pennant face-on)
+- Sources: input/brief.md, input/3MF mesh
+- Outline: Ø5.4 pin 30 long (in the hole), step to the Ø7 pole, pole up 160 above the handle to a Ø10 ball; triangular pennant 30 tall x 45 long just below the ball
+- Features: F6, F7, F8, F9
+
+| ID | Dimension | Value |
+|---|---|---:|
+| D40 | flag pin diameter | 5.4 |
+| D41 | flag pin length into the hole | 30 |
+| D42 | pole diameter above the handle | 7 |
+| D43 | pole height above the handle (shoulder to the top of the ball) | 160 |
+| D44 | ball on top of the pole, diameter | 10 |
+| D45 | pennant height along the pole | 30 |
+| D46 | pennant length from the pole to the tip | 45 |
+| D49 | pin tip chamfer | 0.5 |
+
+### 4.6 flag-end (down the pole from above (installed), or along the pole as printed)
+- Sources: input/3MF mesh
+- Outline: the Ø10 ball and Ø7 pole circles with the 1.9 flat on one side; the pennant seen edge-on, 2 thick, flush with the flat side (mid-plane 0.9 off the axis)
+- Features: F7, F8, F9, F6
+
+| ID | Dimension | Value |
+|---|---|---:|
+| D42 | pole diameter above the handle | 7 |
+| D44 | ball on top of the pole, diameter | 10 |
+| D47 | pennant thickness | 2 |
+| D48 | flat under the lying pole and pin, below the axis | 1.9 |
+
+### 4.7 handle-corner (section through the corner hole (handle Z = -14.5), from the 3MF)
+- Sources: input/3MF mesh, user's confirmation of the hole
+- Outline: vertical Ø5.6 hole 58 deep in the rounded top corner above the mount plate, rim 35.7 on the inner side and 31.3 on the outer side; Ø3.5 at the bottom
+- Features: F6
+
+| ID | Dimension | Value |
+|---|---|---:|
+| D37 | corner hole diameter (vertical, in the frame's top corner above the mount plate) | 5.6 |
+| D38 | corner hole usable depth below its top rim | 58 |
+| D39 | corner hole rim height, high side / low side (corner is rounded, R15) | 35.7 |
+
+
 ## 5. Overall description
+
+**Part 2, flag pole (revision 4).** It goes on its own plate.
+- **Pin (F6).** It is Ø5.4 and 30 long, and goes into the Ø5.6 hole in the frame's top corner (the corner above the mount plate,
+  58 deep). The fit is tight with a little wiggle, and the pole turns freely, so the flag can point any way.
+- **Pole (F7).** It is Ø7 and stands 160 above the handle. The step from Ø5.4 to Ø7 rests on the high side of the hole rim.
+- **Ball (F8).** It is Ø10, on top.
+- **Pennant (F9).** It is a triangle, 30 tall along the pole and 45 out to the tip, 2 thick. It is the same on both sides. It lies on the bed with the pole,
+  so it sits 0.9 off the pole's centre line, on the flat side.
+- **Printing.** It prints lying flat, diagonally. The pole, ball and pin share a 1.9 flat on the bed.
+- **Purpose.** It stops the PTFE filament tube and the cable flipping over that side of the handle.
+
+**Part 1, wire guide.**
 
 One PLA piece, printed on its side, 48.5 × 68.3 × 12.0.
 - **Clip (F1).** It wraps the printed grip bar (28.4 × 10.5, 2.5 chamfers) with 0.05 clearance per
@@ -154,6 +206,19 @@ One PLA piece, printed on its side, 48.5 × 68.3 × 12.0.
 | D34 | loop clear width inside | 10 | default | medium | no | D6 7.5 + 2.5: the cable slides freely | LOOP_W |
 | D35 | loop inside corner radius | 2 | default | medium | no | no corner for the cable to catch on; small enough to leave a flat beside the 5.0 opening | LOOP_R |
 | D36 | peg diameter | 3.3 | derived | medium | no | D4 - 2 x 0.10 (PLA snug); rev 2's 2.9 was loose in the printed hole (user test print 2026-12-05) |  |
+| D37 | corner hole diameter (vertical, in the frame's top corner above the mount plate) | 5.6 | measured | high | yes | input 3MF mesh: equal-area diameter 5.57 at handle X -49, Z -14.5, from Y -27 up to the corner surface; user confirmed the hole (marker picture, 2026-12-05) | HOLE2_D |
+| D38 | corner hole usable depth below its top rim | 58 | measured | high | no | input 3MF mesh: Ø5.6 from the rim (Y 31.3 to 35.7 on the rounded corner) down to Y -27, then Ø3.5 to the bottom |  |
+| D39 | corner hole rim height, high side / low side (corner is rounded, R15) | 35.7 | measured | high | no | input 3MF mesh section at Z -14.5: 35.7 on the inner side, 31.3 on the outer side; the shoulder rests on the high side |  |
+| D40 | flag pin diameter | 5.4 | derived | high | yes | D37 - 2 x 0.10 (PLA snug): tight with a little wiggle, as asked |  |
+| D41 | flag pin length into the hole | 30 | default | medium | no | about half the 58 mm hole: steady against the 160 mm lever | PIN_L |
+| D42 | pole diameter above the handle | 7 | default | medium | no | stiffer than the pin; the shoulder step rests on the hole rim | POLE_D |
+| D43 | pole height above the handle (shoulder to the top of the ball) | 160 | given | high | no | user: 'vertical cylindrical bar 16cm in length'; answer 2: above the handle, can be longer as it prints diagonally | POLE_L |
+| D44 | ball on top of the pole, diameter | 10 | default | medium | no | looks finished; lying on the bed it is cut by the same flat as the pole (no overhang over 45°) | BALL_D |
+| D45 | pennant height along the pole | 30 | default | medium | no | user: triangular flag; size chosen here | FLAG_H |
+| D46 | pennant length from the pole to the tip | 45 | default | medium | no | user: triangular flag; size chosen here | FLAG_W |
+| D47 | pennant thickness | 2 | default | medium | no | a flat plate on the bed (z 0..2): the same shape on both sides; its mid-plane is 0.9 below the pole axis, on the pole's flat side (it must lie on the bed with the pole) | FLAG_T |
+| D48 | flat under the lying pole and pin, below the axis | 1.9 | derived | high | no | pin radius 2.7 x cos45 = 1.91: the lying pin's underside is no steeper than 45°; the pole and ball share the same flat | AXIS_H |
+| D49 | pin tip chamfer | 0.5 | default | medium | no | lead-in into the hole | PIN_TIP |
 
 Retired in revision 2 (C-ring design): D8, D11, D12, D14–D18, D22–D24. IDs are not reused.
 
@@ -166,6 +231,10 @@ Retired in revision 2 (C-ring design): D8, D11, D12, D14–D18, D22–D24. IDs a
 | F3 | locating peg | 1 | axis along Y at X = 0, Z = 0.95, from Y = 0 down to Y = -6 | D4, D5, D36, D19, D20, D21 | in the 3.5 top hole, snug (Ø3.3); the hole is 1.0 towards the mount side, so the clip fits one way round |
 | F4 | cable loop | 1 | beside the outer leg: interior X -30.85..-20.85, Y -63.45..0.05; outside X -33.25..-18.45, Y -65.85..2.45 | D26, D32, D33, D34, D35 | hangs from the top bridge; the cable runs along Z through it |
 | F5 | cable opening | 1 | centre of the loop's bottom wall, X = -25.85, Y -65.85..-63.45 | D9, D10 | push the cable up through it; 4.5 wide, 6.5 lead-in |
+| F6 | flag pin | 1 | bottom 30 mm of the pole, in the corner hole | D37, D40, D41, D48, D49 | round with a flat on one side (from printing lying down); turns freely in the hole |
+| F7 | pole | 1 | from the shoulder on the hole rim up 160 mm | D42, D43, D39 | the step from Ø5.4 to Ø7 rests on the high side of the rim |
+| F8 | ball top | 1 | top of the pole | D44 |  |
+| F9 | triangular pennant | 1 | on the pole just below the ball; hoist 30 along the pole, tip 45 out | D45, D46, D47 | flat plate, the same on both sides; lies on the bed with the pole, so it sits 0.9 off the pole's centre line on the flat side |
 
 ## 8. Consistency checks
 
@@ -185,7 +254,7 @@ Retired in revision 2 (C-ring design): D8, D11, D12, D14–D18, D22–D24. IDs a
 ## 9. Print setup
 
 Bambu Lab A1 mini (180 × 180 × 180), 0.4 nozzle, 0.2 layers, PLA, no supports, 1 off.
-on its side: the clip + loop profile flat on the bed, extruded 12 mm up; the peg lies on the bed with a 0.5 mm flat. Fits: PLA profile, press 0.05 around the bar, snug 0.10 for the peg.
+on its side: the clip + loop profile flat on the bed, extruded 12 mm up; the peg lies on the bed with a 0.5 mm flat; flag pole: lying flat on its own plate, diagonally (pole and pennant on the bed, flat under the pole). Fits: PLA profile, press 0.05 around the bar, snug 0.10 for the peg.
 
 ## 10. Assumptions
 
@@ -197,6 +266,10 @@ on its side: the clip + loop profile flat on the bed, extruded 12 mm up; the peg
 - A6: Bambu Lab A1 mini, 180 x 180 x 180 mm, 0.4 mm nozzle, 0.2 mm layers, PLA, no supports.
 - A7: the handle (BY-NC, from the supplied 3MF) is only a measuring and fit-check reference; it is not modified or released.
 - A8: Suggested-design.png is the user's concept; the loop width, wall, opening and hook sizes are defaults chosen here.
+- A9: the flag pole turns freely in the round hole, so the flag can point any way (user: 'how does it matter where it point').
+- A10: the pin has a 1.9 flat on one side (it prints lying down), so it fits with a little wiggle in that direction (user: 'a little wiggle is fine').
+- A11: the pole prints lying flat, diagonally, on its own plate of the 3MF (user: separate plate). The pennant is a flat plate, the same on both sides; it sits 0.9 off the pole's centre line, on the flat side.
+- A12: the pole stops the PTFE filament tube and the toolhead cable from flipping over that side of the handle (user, 2026-12-05).
 
 ## 11. Open questions
 
@@ -212,6 +285,8 @@ on its side: the clip + loop profile flat on the bed, extruded 12 mm up; the peg
 | Q8 | Attachment: snap clip around the whole bar (lips under the bottom chamfers) plus the peg in the top hole, clip only, or the revision 1 saddle? | yes | 3a: snap clip around the whole bar + peg in the top hole (2026-12-05) |
 | Q9 | Measurements: bar height (top to bottom face, next to the hole) and the toolhead cable diameter, with calipers. | yes | bar height 10.5 mm (user caliper; 3MF 10.0). Cable diameter not given: range 5.5..7.5 kept (2026-12-05) |
 | Q10 | Test print of revision 2: how does it fit? | yes | clip a little loose (the loop end swings about 2 mm) and peg too loose; make it a tight snap fit and the peg thicker (2026-12-05) |
+| Q11 | Flag pole: which hole, how long, plate, flag shape, direction? | yes | the corner hole marked in the picture; 160 above the handle (can be longer, print diagonally); its own plate; triangular; direction does not matter, same on both sides (2026-12-05) |
+| Q12 | Is 'PETG pile' the PTFE filament tube? | no | yes: the PTFE filament tube; the pole stops the tube and the cable flipping over (2026-12-05) |
 
 ## Revisions
 
@@ -222,3 +297,5 @@ on its side: the clip + loop profile flat on the bed, extruded 12 mm up; the peg
   and D32 (the gap between the loop and the clip) 2.0 → 1.2. Confirmed by the user 2026-12-05.
 - Revision 3 (2026-12-05): after the test print the clip was a little loose and the peg too loose.
   Clip clearance 0.20 → 0.05 per side (D27 28.8 → 28.5, D28 10.9 → 10.6): a tight snap fit. Peg Ø2.9 → Ø3.3 (D36).
+- Revision 4 (2026-12-05, draft): adds the flag pole on its own plate (D37–D49, F6–F9). Confirmed by the user 2026-12-05.
+  Fit, scripted against the 3MF at 12 angles: the step rests on the rim (Y ≈ 35.5), the pin is 30 deep in the Ø5.6 hole, and nothing else touches.

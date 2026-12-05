@@ -68,7 +68,7 @@ FITS = cad.load_fits(PROJECT_DIR)  # per-side clearances: fits.json if present, 
 # ===================== PARAMETERS START (edit only this block) =====================
 NAME = "anti-gravity-wire-guide"          # output file stem: a-z, 0-9 and dashes only
 MATERIAL = "PLA"                 # spec print.material (user, 2026-12-03)
-COLOR = "#f07a2a"                # preview colour (orange, like the handle in the listing photos)
+COLOR = {"": "#f07a2a", "flag": "#f0a02a"}  # preview colours: guide orange, flag pole amber
 COLOUR_NAME = "orange"           # filament colour in words; goes to the print hand-off
 
 PRINTER = "generic"              # printer profile (scripts/printers.py)
@@ -77,8 +77,8 @@ NOZZLE = 0.4                     # nozzle diameter; minimum wall = 2 x NOZZLE
 LAYER = 0.2                      # layer height
 OVERHANG_LIMIT = 45              # degrees from vertical this printer manages without support
 SUPPORTS_ALLOWED = False         # spec print.supports: printed on its side, no supports
-EXPECTED_BODIES = 1              # one solid
-ASSEMBLY = False                 # single part
+EXPECTED_BODIES = {"": 1, "flag": 1}  # each part is one solid
+ASSEMBLY = False                 # two separate parts, each on its own plate (spec print.plates)
 
 # Print frame (revision 2): X across the grip bar (+X = mount side, the loop hangs on -X, the
 # outer face), Y = installed up (Y = 0 on the top of the bar), Z = print up = along the bar and
@@ -136,7 +136,39 @@ LOOP_Y0 = LOOP_BOT - LOOP_T                   # bottom of the guide
 LOOP_CX = (LOOP_IN0 + LOOP_IN1) / 2
 PEG_Z = PEG_D / 2 - PEG_FLAT                  # peg axis height above the bed
 
-PROBES_INSIDE = [
+# --- flag pole (part "flag", revision 4) ---
+HOLE2_D = 5.6                    # D37 corner hole diameter (measured, 3MF mesh 5.57)
+PIN_L = 30.0                     # D41 pin length into the hole (58 deep available)
+PIN_TIP = 0.5                    # D49 pin tip chamfer, lead-in
+POLE_D = 7.0                     # D42 pole diameter above the handle
+POLE_L = 160.0                   # D43 pole height above the handle, shoulder to the top of the ball (user: 16 cm)
+BALL_D = 10.0                    # D44 ball on top
+FLAG_H = 30.0                    # D45 pennant height along the pole
+FLAG_W = 45.0                    # D46 pennant length from the pole to the tip
+FLAG_T = 2.0                     # D47 pennant thickness
+FLAG_GAP = 2.0                   # pennant top edge below the ball
+FLAG_R = 1.0                     # rounding of the pennant corners
+AXIS_H = 1.9                     # D48 pole axis above the bed: pin radius x cos45 (45° rule under the lying pin)
+FLAG_ROT = 45.0                  # laid diagonally on its plate (19 cm > the 18 cm bed side)
+FLAG_X = 28.0                    # placed beside the guide in the model (each part gets its own plate)
+FLAG_Y = -64.0
+
+PIN_D = HOLE2_D - 2 * FITS["snug"]            # D40 pin diameter: tight with a little wiggle
+TOTAL_L = PIN_L + POLE_L                      # pin tip to the top of the ball
+BALL_U = TOTAL_L - BALL_D / 2                 # ball centre along the pole
+FLAG_U1 = BALL_U - BALL_D / 2 - FLAG_GAP      # pennant top edge along the pole
+FLAG_U0 = FLAG_U1 - FLAG_H                    # pennant bottom edge
+FLAG_TIP_V = POLE_D / 2 + FLAG_W              # pennant tip, out from the pole axis
+
+
+def flag_to_print(u, v, z):
+    """Flag-pole frame (u along the pole from the pin tip, v towards the pennant) -> print frame."""
+    import math
+    c, s_ = math.cos(math.radians(FLAG_ROT)), math.sin(math.radians(FLAG_ROT))
+    return (FLAG_X + u * c - v * s_, FLAG_Y + u * s_ + v * c, z)
+
+
+PROBES_INSIDE_GUIDE = [
     (0.0, CLIP_C + TOP_T / 2, GUIDE_L / 2),                        # top bridge
     (LEG_OUT0 + LEG_T / 2, -BAR_H / 2, GUIDE_L / 2),               # -X leg
     (LEG_OUT1 - LEG_T / 2, -BAR_H / 2, GUIDE_L / 2),               # +X leg
@@ -144,13 +176,24 @@ PROBES_INSIDE = [
     (LOOP_IN1 + LOOP_T / 2, (LOOP_TOP + LOOP_BOT) / 2, GUIDE_L / 2),  # loop inner wall
     (0.0, -PEG_L / 2, PEG_Z),                                      # peg
 ]
-PROBES_OUTSIDE = [
+PROBES_OUTSIDE_GUIDE = [
     (LOOP_CX, (LOOP_TOP + LOOP_BOT) / 2, GUIDE_L / 2),             # inside the loop
     (LOOP_CX, LOOP_BOT - LOOP_T / 2, GUIDE_L / 2),                 # in the bottom opening
     (LEG_OUT0 - LEG_GAP / 2, -BAR_H / 2, GUIDE_L / 2),             # in the leg gap
     (BAR_D / 4, -BAR_H / 2, GUIDE_L / 2),                          # where the bar goes
     (0.0, FOOT_Y - 1, GUIDE_L / 2),                                # under the bar, between the hooks
 ]
+PROBES_INSIDE = {"": PROBES_INSIDE_GUIDE, "flag": [
+    flag_to_print(PIN_L / 2, 0, AXIS_H),                           # pin
+    flag_to_print(PIN_L + POLE_L / 2, 0, AXIS_H),                  # pole
+    flag_to_print(BALL_U, 0, AXIS_H + BALL_D / 2 - 0.5),           # ball, above the pole
+    flag_to_print((FLAG_U0 + FLAG_U1) / 2, FLAG_W / 2, FLAG_T / 2),  # pennant
+]}
+PROBES_OUTSIDE = {"": PROBES_OUTSIDE_GUIDE, "flag": [
+    flag_to_print(PIN_L / 2, 0, AXIS_H + PIN_D / 2 + 0.3),         # just above the pin
+    flag_to_print(PIN_L + POLE_L / 2, POLE_D / 2 + 1, AXIS_H),     # beside the pole, below the pennant
+    flag_to_print((FLAG_U0 + FLAG_U1) / 2, FLAG_W / 2, FLAG_T + 0.3),  # just above the pennant
+]}
 # ====================== PARAMETERS END ======================
 
 
@@ -202,9 +245,31 @@ def peg():
     return cad.intersection(p, bed)
 
 
+def flag_pole():
+    """Flag pole lying on the bed: built along +X (u) with its axis at AXIS_H, flat at z = 0."""
+    n_pin = cad.segments_for(PIN_D)
+    pin = cad.union(cad.cylinder(PIN_D - 2 * PIN_TIP, PIN_TIP, n=n_pin, d_top=PIN_D),
+                    cad.translate(cad.cylinder(PIN_D, PIN_L - PIN_TIP + 0.5, n=n_pin), z=PIN_TIP))
+    step = (POLE_D - PIN_D) / 2
+    shoulder = cad.translate(cad.cylinder(PIN_D, step, d_top=POLE_D), z=PIN_L)   # 45° step onto the rim
+    pole = cad.translate(cad.cylinder(POLE_D, BALL_U - PIN_L - step), z=PIN_L + step)
+    rod = cad.rotate(cad.union(pin, shoulder, pole), y=90)                       # Z axis -> +X
+    ball = cad.translate(m3.Manifold.sphere(BALL_D / 2, cad.segments_for(BALL_D)), x=BALL_U)
+    rod = cad.translate(cad.union(rod, ball), z=AXIS_H)
+    import math
+    half = math.atan2(FLAG_H / 2, FLAG_TIP_V)                    # half-angle at the tip
+    tip = FLAG_TIP_V + FLAG_R * (1 / math.sin(half) - 1)          # so the rounded tip still reaches FLAG_TIP_V
+    tri = shapely.Polygon([(FLAG_U0, 0), (FLAG_U1, 0), ((FLAG_U0 + FLAG_U1) / 2, tip)])
+    tri = tri.buffer(-FLAG_R, join_style="round").buffer(FLAG_R, join_style="round")
+    pennant = cad.chamfered_extrude(tri, FLAG_T, bottom=FOOT_CHAMFER, top=TOP_CHAMFER)
+    bed = cad.box(4 * TOTAL_L, 4 * TOTAL_L, 4 * BALL_D)                         # keep z >= 0: the flat
+    part = cad.intersection(cad.union(rod, pennant), bed)
+    return cad.translate(cad.rotate(part, z=FLAG_ROT), x=FLAG_X, y=FLAG_Y)
+
+
 def build_part():
     body = cad.chamfered_extrude(profile(), GUIDE_L, bottom=FOOT_CHAMFER, top=TOP_CHAMFER)
-    return cad.union(body, peg())
+    return {"": cad.union(body, peg()), "flag": flag_pole()}
 # ====================== GEOMETRY END ======================
 
 

@@ -1,7 +1,7 @@
 {
   "project": "anti-gravity-wire-guide",
-  "released_utc": "2026-12-05T10:14:33+00:00",
-  "spec_revision": 3,
+  "released_utc": "2026-12-05T10:46:01+00:00",
+  "spec_revision": 4,
   "spec_status": "confirmed",
   "forced": false,
   "materials": [
@@ -17,14 +17,18 @@
     }
   },
   "files": {
-    "anti-gravity-wire-guide-drawing.svg": "e22ae91f521a033bd1a5547db1824484c5c9509dd6bcf15df5d76b50bfb3e3aa",
-    "anti-gravity-wire-guide-spec.md": "8f73aaeeec38f0d03bfdf1007a46d4acf0be30c0e1edb193f14d7c8a04f0322c",
-    "PLA/anti-gravity-wire-guide-PLA.3mf": "b07bb517c9f7c99c75422ccd13aa735d0eb1c3def641fc3cd24b000b4e2ae6be",
-    "PLA/anti-gravity-wire-guide.json": "b84fcc544c6237b3b446cdb8ac250d35d6a0c0e776ac20ab36e426b9d5ee8710",
+    "anti-gravity-wire-guide-drawing.svg": "87a4f98e1967e586e0ed2caadecf2de504394173c1bd0472d623e7246fd897eb",
+    "anti-gravity-wire-guide-spec.md": "7420cb7ab3b762dd8b8d63706eb1b5eaa9e75783f378fb122a2bf5c8685e41bf",
+    "PLA/anti-gravity-wire-guide-flag.json": "f0325a1d80a62029401ad9eae8f9e10f3e582a366a1c1417c7ffdea8f2b6e1d7",
+    "PLA/anti-gravity-wire-guide-flag.stl": "d73c51fa2a6d79b43b8593d16cbb089389ccd26cd135f28599e76b91d8e40d93",
+    "PLA/anti-gravity-wire-guide-PLA-plates.svg": "16ef3b8d11b59f48a0070268e2b9340e42195c07494b062c238f8507465f33a3",
+    "PLA/anti-gravity-wire-guide-PLA.3mf": "e064dd4c4b70d16ccbeb8ab92e9cad05327e1836dfbc99b8a2b9e4b4b20b2a97",
+    "PLA/anti-gravity-wire-guide.json": "7183c95b1572cf7db1c86532a2c6496802036d51c0a2d78b184bdab125f75024",
     "PLA/anti-gravity-wire-guide.stl": "3a52136cfcb4d0066a3da302198cb9ccb3cffe7f3f1b961676121358955af9c4",
-    "PLA/print-sheet.md": "9d5b34455e6bfa8673985da038fb46fe12a598f2c318e16d064089b12b951969"
+    "PLA/print-sheet.md": "2a28577f8f0852552f2d5a1d728cd8b1e6cfce10573d06e078300f7f6d6912a1"
   },
   "printcheck_warnings": {
+    "PLA/anti-gravity-wire-guide-flag": [],
     "PLA/anti-gravity-wire-guide": []
   }
 }
