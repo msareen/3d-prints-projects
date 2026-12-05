@@ -1,0 +1,30 @@
+{
+  "project": "anti-gravity-wire-guide",
+  "released_utc": "2026-12-05T09:45:20+00:00",
+  "spec_revision": 2,
+  "spec_status": "confirmed",
+  "forced": false,
+  "materials": [
+    "PLA"
+  ],
+  "fits": {
+    "PLA": {
+      "source": "fits.json (printer not named, PLA)",
+      "press": 0.05,
+      "snug": 0.1,
+      "sliding": 0.2,
+      "free": 0.3
+    }
+  },
+  "files": {
+    "anti-gravity-wire-guide-drawing.svg": "7a998c06488d3d2e8334ddb79d492f663c2117dffac54d4a4c61c3b4129fb175",
+    "anti-gravity-wire-guide-spec.md": "fe6ad175c9b989d8feb67540f6ac016fc0b30798c1e31c1a191f366b9ccc5d0e",
+    "PLA/anti-gravity-wire-guide-PLA.3mf": "91ffb5054ae0e7df97747d42d0289cfb5b59f38a2a183ea4efdbb0348aa50ffc",
+    "PLA/anti-gravity-wire-guide.json": "ba39617b3c44fe89cb4b826edbf9ac256c511634d12ffffdbfa3e79c7b332ded",
+    "PLA/anti-gravity-wire-guide.stl": "9156bd8cb676cc15d7f8167505c8da37f12b3bb11cb6b7ec6590def1783b2e22",
+    "PLA/print-sheet.md": "fd1a2e701689058652c15adb7d643413e96463cbf2b504f7d50b6563d693057b"
+  },
+  "printcheck_warnings": {
+    "PLA/anti-gravity-wire-guide": []
+  }
+}

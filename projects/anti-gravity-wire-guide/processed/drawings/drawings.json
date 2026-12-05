@@ -1,0 +1,117 @@
+{
+  "generated_utc": "2026-12-05T09:45:19+00:00",
+  "scale": "1:1",
+  "plan_cut_z": 1.0,
+  "bbox": {
+    "min": [
+      -33.4,
+      -65.7,
+      0.0
+    ],
+    "max": [
+      15.4,
+      2.6,
+      12.0
+    ],
+    "size": [
+      48.8,
+      68.3,
+      12.0
+    ]
+  },
+  "parts": [
+    "anti-gravity-wire-guide"
+  ],
+  "views": {
+    "front": {
+      "visible_edges": 641,
+      "hidden_edges": 13
+    },
+    "side": {
+      "visible_edges": 537,
+      "hidden_edges": 91
+    },
+    "top": {
+      "visible_edges": 382,
+      "hidden_edges": 29
+    },
+    "plan": {
+      "visible_edges": 113,
+      "hidden_edges": 0
+    }
+  },
+  "checks": [
+    {
+      "check": "envelope X",
+      "spec": 48.8,
+      "model": 48.8,
+      "tol": 0.5,
+      "ok": true
+    },
+    {
+      "check": "envelope Y",
+      "spec": 68.3,
+      "model": 68.3,
+      "tol": 0.5,
+      "ok": true
+    },
+    {
+      "check": "envelope Z",
+      "spec": 12.0,
+      "model": 12.0,
+      "tol": 0.5,
+      "ok": true
+    },
+    {
+      "check": "D27 top horizontal",
+      "measured": 28.8,
+      "expect": 28.8,
+      "tol": 0.05,
+      "ok": true
+    },
+    {
+      "check": "D29 top horizontal",
+      "measured": 2.0,
+      "expect": 2.0,
+      "tol": 0.05,
+      "ok": true
+    },
+    {
+      "check": "D28 top vertical",
+      "measured": 10.9,
+      "expect": 10.9,
+      "tol": 0.05,
+      "ok": true
+    },
+    {
+      "check": "D34 top horizontal",
+      "measured": 10.0,
+      "expect": 10.0,
+      "tol": 0.05,
+      "ok": true
+    },
+    {
+      "check": "D26 top vertical",
+      "measured": 63.5,
+      "expect": 63.5,
+      "tol": 0.05,
+      "ok": true
+    },
+    {
+      "check": "D9 top horizontal",
+      "measured": 4.5,
+      "expect": 4.5,
+      "tol": 0.05,
+      "ok": true
+    },
+    {
+      "check": "D13 front vertical",
+      "measured": 12.0,
+      "expect": 12.0,
+      "tol": 0.05,
+      "ok": true
+    }
+  ],
+  "errors": [],
+  "ok": true
+}
