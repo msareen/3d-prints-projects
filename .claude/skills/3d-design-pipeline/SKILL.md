@@ -1,6 +1,6 @@
 ---
 name: 3d-design-pipeline
-description: Turn photos, sketches, technical drawings and written descriptions with measurements into a printable part through a three-stage project pipeline. Stage 1 reads every input and writes a precise, fully dimensioned text specification (spec.md + spec.json, every number with its source and confidence). Stage 2 models it parametrically, draws front, side and top elevations plus a sectioned plan view (SVG, checked against the spec), and shows it in a browser 3D viewer. Stage 3 uses the 3d-print-design skill to release checked STL and 3MF files. Use it whenever the user gives images or text with measurements and wants a 3D model, a spec, elevations or drawings, STL or 3MF, or mentions a project under projects/, "new design project", "describe this part", "extract the dimensions", "elevations", "plan view".
+description: Turn photos, sketches, technical drawings and written descriptions with measurements into a printable part through a three-stage project pipeline. Stage 1 reads every input, first extracts the dimensions view by view (front, side and top elevations and a plan section), then writes a precise, fully dimensioned text specification (spec.md + spec.json, every number with its source and confidence). Stage 2 models it parametrically, draws front, side and top elevations plus a sectioned plan view (SVG, checked against the spec), and shows it in a browser 3D viewer. Stage 3 uses the 3d-print-design skill to release checked STL and 3MF files. Use it whenever the user gives images or text with measurements and wants a 3D model, a spec, elevations or drawings, STL or 3MF, or mentions a project under projects/, "new design project", "describe this part", "extract the dimensions", "elevations", "plan view".
 ---
 
 # 3d-design-pipeline
@@ -11,8 +11,8 @@ Every design is a project folder that moves through three stages:
 projects/<project>/
   input/        the user's material: photos, sketches, drawings, notes, PDFs (data only, never code)
   processed/
-    spec.md     stage 1: the precise written description, the dimension register
-    spec.json   stage 1: the same, machine-readable (IDs D1, D2, ...)
+    spec.md     stage 1: the views extracted first, the precise written description, the dimension register
+    spec.json   stage 1: the same, machine-readable (`views`, IDs D1, D2, ...)
     build.py    stage 2: the parametric model (the 3d-print-design template)
     model/      stage 2: checked preview STL + JSON, served to the 3D viewer
     drawings/   stage 2: front / side / top elevations, plan section, A3 sheet
@@ -77,8 +77,8 @@ so its reason for the default does not apply. Its hard limits all still hold:
   Tool names such as `AskUserQuestion` are examples, not dependencies.
 - For measurement requests, say what two surfaces to measure, the unit, and
   why the measurement matters. Batch related requests into one message.
-- Present spec approvals as a short description, the full dimension register
-  table, the assumptions, and links to spec.md and the drawings. Every value
+- Present spec approvals as a short description, the four extracted views with
+  their dimensions, the full dimension register table, the assumptions, and links to spec.md and the drawings. Every value
   must be visible to the user before they confirm. For revisions, still show
   the full table, mark the changed rows and explain their effects.
 - Resume existing work with `status` and the current spec and notes. Reuse
@@ -134,24 +134,35 @@ In short:
 1. Inventory every input file and read every one.
 2. For images, **transcribe every callout verbatim** (number, symbol, what its
    arrows touch) before interpreting anything. Convert all units to mm.
-3. Choose the print orientation and the datum. Z = print direction, and the
-   part's front faces -Y.
-4. Build the dimension register: D1, D2, ... Each entry has a value, a
-   tolerance, a basis (given / measured / derived / estimated / default), a
+3. **Extract the views first.** Before the register, sort everything the
+   inputs say into the front elevation (looking along +Y), side elevation
+   (along -X), top elevation (down -Z) and a plan section at a chosen `cut_z`.
+   For each view: its sources, its outline in words, and every dimension read
+   in it (verbatim callout, then the D-ID). Every feature must appear in at
+   least two views. Write spec.md §4 and spec.json `views`, and show the four
+   views to the user with the first round of questions, so a misread callout
+   is caught before it reaches the register, the model and the drawings.
+   Name the views in model coordinates: Z = print direction, front faces -Y
+   (choose the orientation roughly now, fix the datum in step 4).
+4. Fix the print orientation and the datum.
+5. Build the dimension register from the extracted views: D1, D2, ...
+   Each entry has a value, a tolerance, a basis (given / measured / derived / estimated / default), a
    confidence, whether it is critical, a source, and the fit for mating
    sizes. Never treat a size scaled from a photo as final for a critical
    dimension.
-5. Make it complete: every feature has a size, two position coordinates,
+6. Make it complete: every feature has a size, two position coordinates,
    a depth and a count. Then run the consistency checks (chains, symmetry,
    views agree, physical sense).
-6. Ask only about blocking gaps (`AskUserQuestion`, up to 4 per round, at
+7. Ask only about blocking gaps (`AskUserQuestion`, up to 4 per round, at
    most 2 rounds), plus the print setup (printer, nozzle, material, supports).
    Handle the rest with defaults recorded as assumptions.
-7. Write `processed/spec.md` and `processed/spec.json`
-   ([references/spec-format.md](references/spec-format.md)). Run `pipeline.py check`.
-8. Show the user the description, the full dimension table and the
-   assumptions (on revisions, mark the changed rows), and wait for a yes.
-   Then set `"status": "confirmed"`.
+8. Write `processed/spec.md` and `processed/spec.json`
+   ([references/spec-format.md](references/spec-format.md)). Run `pipeline.py check`:
+   it also checks the views (a critical dimension in no view, a feature in
+   fewer than two views, unknown IDs).
+9. Show the user the description, the four views with their dimensions, the
+   full dimension table and the assumptions (on revisions, mark the changed
+   rows), and wait for a yes. Then set `"status": "confirmed"`.
 
 Do not start modelling while a blocking question is open. A model built on a
 guessed critical dimension wastes a print.
@@ -174,8 +185,10 @@ guessed critical dimension wastes a print.
    then build.py with printcheck. `processed/model/` is replaced only when
    printcheck passes. Read every warning.
 3. **Drawings.** Add `drawing.dimensions` annotations to spec.json for every
-   critical dimension, every hole position and every load-bearing wall. Set
-   `drawing.plan_cut_z` through the important features. Then run
+   critical dimension, every hole position and every load-bearing wall, each
+   in a view whose `views.<view>.dims` lists it. Set `drawing.plan_cut_z`
+   through the important features (normally `views.plan.cut_z`; `draw` falls
+   back to it). Compare each drawn view with its stage 1 extraction. Then run
    `pipeline.py draw <project>`. See [references/drawings.md](references/drawings.md).
    A red annotation, or exit code 1, means the model and the spec disagree.
    Fix the model, or fix the spec with the user. Never move the annotation
@@ -273,7 +286,7 @@ are committed and pushed.
 
 ## Hand-over checklist
 
-- [ ] spec.md + spec.json: confirmed, `check` passes, no estimated critical dimensions
+- [ ] spec.md + spec.json: views extracted (front, side, top, plan), confirmed, `check` passes, no estimated critical dimensions
 - [ ] printcheck passes; every warning is fixed or accepted in the print sheet
 - [ ] `draw` exits 0: envelope and every annotation match the model
 - [ ] the user has seen the drawings and the 3D view; the hand-over message gives the

@@ -12,8 +12,8 @@ Views (model coordinates, mm, Z up; the part's front faces -Y):
     front  front elevation: looking along +Y, X to the right, Z up
     side   right side elevation: looking along -X, Y to the right, Z up
     top    top elevation: looking down, X to the right, Y up
-    plan   plan view: horizontal section at drawing.plan_cut_z (default mid
-           height), looking down; cut material hatched, edges below the cut
+    plan   plan view: horizontal section at drawing.plan_cut_z (else
+           views.plan.cut_z, else mid height), looking down; cut material hatched, edges below the cut
 Elevations show hidden edges dashed.
 
 Checks (written to drawings.json, printed, and drawn in red on the sheet):
@@ -756,6 +756,8 @@ def main(argv=None) -> int:
     cut_z = args.cut_z
     if cut_z is None:
         cut_z = (spec.get("drawing") or {}).get("plan_cut_z")
+    if cut_z is None:   # the cut chosen in the stage 1 view extraction
+        cut_z = ((spec.get("views") or {}).get("plan") or {}).get("cut_z")
     cut_z = float(cut_z) if cut_z is not None else float((lo[2] + hi[2]) / 2)
 
     views = build_views(mesh, cut_z)

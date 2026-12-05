@@ -34,6 +34,12 @@
       "description": ""
     }
   ],
+  "views": {
+    "front": {"looking": "along +Y (viewer at the -Y side); X right, Z up", "sources": [], "outline": "", "dims": [], "features": []},
+    "side": {"looking": "along -X (viewer at the +X side); Y right, Z up", "sources": [], "outline": "", "dims": [], "features": []},
+    "top": {"looking": "down -Z; X right, Y up", "sources": [], "outline": "", "dims": [], "features": []},
+    "plan": {"looking": "down -Z, horizontal section at cut_z; X right, Y up", "cut_z": null, "sources": [], "outline": "", "dims": [], "features": []}
+  },
   "dimensions": [],
   "features": [],
   "assumptions": [],

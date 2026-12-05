@@ -33,6 +33,20 @@ All lengths are in mm, and all positions are model coordinates from the datum
     "quantity": 2
   },
   "parts": [{"name": "wall-hook", "description": "one piece"}],
+  "views": {                            // stage 1, extracted first: see spec-extraction.md §3
+    "front": {
+      "looking": "along +Y (viewer at the -Y side); X right, Z up",
+      "sources": ["input/sketch.jpg"],  // inputs that show this view
+      "outline": "rectangular back plate 40 x 60, hook arm hidden behind it, two screw holes on the centre line",
+      "dims": ["D1", "D2", "D5"],       // every dimension read (or checked) in this view
+      "features": ["F1"],
+      "notes": "sketch is drawn standing; its height is model Z"
+    },
+    "side":  {"looking": "along -X; Y right, Z up", "sources": [], "outline": "...", "dims": ["D2", "D3"], "features": ["F1"]},
+    "top":   {"looking": "down -Z; X right, Y up",  "sources": [], "outline": "...", "dims": ["D1", "D3"], "features": []},
+    "plan":  {"looking": "section at cut_z, down -Z", "cut_z": 2.0,   // = drawing.plan_cut_z
+              "sources": [], "outline": "cut through the plate and both screw holes", "dims": ["D4"], "features": ["F1"]}
+  },
   "dimensions": [
     {
       "id": "D1",                       // D + number, unique, never reused
@@ -58,7 +72,7 @@ All lengths are in mm, and all positions are model coordinates from the datum
     {"id": "Q1", "question": "Is the 30 mm the ring's outer or wire diameter?", "blocking": true, "answer": null}
   ],
   "drawing": {
-    "plan_cut_z": 2.0,                  // plan-view section height; null = mid height
+    "plan_cut_z": 2.0,                  // plan-view section height; null = views.plan.cut_z, else mid height
     "dimensions": [ /* annotations: see drawings.md */ ]
   }
 }
@@ -77,10 +91,19 @@ Always:
   `print.materials[0]` equals `print.material`;
 - build.py `NAME` is a valid part name.
 
+Views (`check_views`):
+- unknown dimension or feature IDs in `views.*.dims` / `features` are errors;
+- `views.plan.cut_z` must be a number or null; a different `drawing.plan_cut_z` warns;
+- a dimension in no view, a feature in fewer than two views, and an annotation in
+  `drawing.dimensions` whose view does not list that dimension all warn;
+- a spec without `views` (written before this step existed) only warns.
+
 Warnings in `draft`, which become errors once `confirmed`:
 - empty summary, datum, print or parts;
 - a critical dimension that is `estimated`, `default` or `confidence: low`;
-- a blocking open question without an `answer`.
+- a blocking open question without an `answer`;
+- a missing view (front, side, top, plan) or an empty `outline`;
+- a critical dimension listed in no view.
 
 ## Linking to build.py
 

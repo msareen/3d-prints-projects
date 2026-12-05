@@ -213,6 +213,73 @@ def check_input_privacy(proj: Path):
     return errors, warnings
 
 
+VIEW_NAMES = ("front", "side", "top", "plan")
+
+
+def check_views(spec: dict, ids: set, confirmed: bool):
+    """Stage 1 starts with the per-view extraction: spec `views` holds the front, side and top
+    elevations and the plan section, each with the dimensions read in that view. Returns
+    (errors, warnings). A spec without `views` (made before this step existed) only warns."""
+    errors, warnings = [], []
+    strict = errors if confirmed else warnings
+    views = spec.get("views")
+    if views is None:
+        warnings.append("no 'views': stage 1 starts by extracting the dimensions view by view "
+                        "(front, side, top elevations and plan section; see references/spec-extraction.md)")
+        return errors, warnings
+    if not isinstance(views, dict):
+        errors.append("views must be an object with the keys front, side, top, plan")
+        return errors, warnings
+    feat_ids = {f.get("id") for f in spec.get("features") or []}
+    dim_seen, feat_seen = set(), {}
+    for vn in VIEW_NAMES:
+        if not isinstance(views.get(vn), dict):
+            strict.append(f"views.{vn} is missing")
+    for vn, v in views.items():
+        if not isinstance(v, dict):
+            errors.append(f"views.{vn} must be an object")
+            continue
+        if not str(v.get("outline") or "").strip():
+            strict.append(f"views.{vn}.outline is empty: describe what this view shows")
+        for ref in v.get("dims") or []:
+            if ref not in ids:
+                errors.append(f"views.{vn}: unknown dimension {ref}")
+            dim_seen.add(ref)
+        for ref in v.get("features") or []:
+            if ref not in feat_ids:
+                errors.append(f"views.{vn}: unknown feature {ref}")
+            feat_seen[ref] = feat_seen.get(ref, 0) + 1
+        for src in v.get("sources") or []:
+            if not isinstance(src, str):
+                errors.append(f"views.{vn}.sources: {src!r} must be a file path")
+    plan = views.get("plan") if isinstance(views.get("plan"), dict) else {}
+    cut = plan.get("cut_z")
+    if cut is not None and (not isinstance(cut, (int, float)) or isinstance(cut, bool)):
+        errors.append("views.plan.cut_z must be a number in mm (or null)")
+    draw_cut = (spec.get("drawing") or {}).get("plan_cut_z")
+    if isinstance(cut, (int, float)) and isinstance(draw_cut, (int, float)) and abs(cut - draw_cut) > 1e-9:
+        warnings.append(f"views.plan.cut_z = {cut} but drawing.plan_cut_z = {draw_cut}: the plan drawing "
+                        "will not cut where the extraction did")
+    for d in spec.get("dimensions") or []:
+        did = d.get("id")
+        if did in dim_seen:
+            continue
+        if d.get("critical"):
+            strict.append(f"{did} is critical but listed in no view: say in which view it is read or checked")
+        elif d.get("basis") != "derived":
+            warnings.append(f"{did} is listed in no view")
+    for fid in sorted(f for f in feat_ids if f):
+        if feat_seen.get(fid, 0) < 2:
+            warnings.append(f"feature {fid} appears in {feat_seen.get(fid, 0)} view(s): with fewer than "
+                            "two, one of its three dimensions may be undefined")
+    for i, a in enumerate((spec.get("drawing") or {}).get("dimensions") or []):
+        vn, did = a.get("view"), a.get("id")
+        if did and vn in views and isinstance(views[vn], dict) and did not in (views[vn].get("dims") or []):
+            warnings.append(f"drawing.dimensions[{i}]: {did} is annotated in the {vn} view but "
+                            f"views.{vn}.dims does not list it")
+    return errors, warnings
+
+
 def check_spec(proj: Path):
     """Returns (errors, warnings)."""
     spec, errors = _load_spec(proj)
@@ -260,6 +327,9 @@ def check_spec(proj: Path):
         for ref in f.get("dims", []) or []:
             if ref not in ids:
                 errors.append(f"features[{i}] {f.get('id', '?')}: unknown dimension {ref}")
+    v_errors, v_warnings = check_views(spec, ids, confirmed)
+    errors += v_errors
+    warnings += v_warnings
     for q in spec.get("open_questions") or []:
         if q.get("blocking") and not q.get("answer"):
             msg = f"open question {q.get('id', '?')} is blocking and unanswered: {q.get('question', '')}"
@@ -773,7 +843,12 @@ def cmd_status(args) -> int:
         released = False
     if not inputs:
         nxt = "add the user's photos / drawings / notes to input/"
-    elif not spec or spec.get("status") != "confirmed":
+    elif not spec or (spec.get("status") != "confirmed" and not any(
+            isinstance(v, dict) and (v.get("outline") or v.get("dims"))
+            for v in (spec.get("views") if isinstance(spec.get("views"), dict) else {}).values())):
+        nxt = ("stage 1: extract the dimensions view by view first (front, side, top elevations, "
+               "plan section) into spec `views`, and show them to the user")
+    elif spec.get("status") != "confirmed":
         nxt = "stage 1: write spec.md + spec.json, resolve questions, get the user's OK, set status confirmed"
     elif released and not printed:
         nxt = f"released: after printing, add photos of the print to {PRINTED_DIR}/ and run `scrub`"
