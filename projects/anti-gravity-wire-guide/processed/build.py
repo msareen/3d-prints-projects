@@ -148,12 +148,14 @@ FLAG_W = 45.0                    # D46 pennant length from the pole to the tip
 FLAG_T = 2.0                     # D47 pennant thickness
 FLAG_GAP = 2.0                   # pennant top edge below the ball
 FLAG_R = 1.0                     # rounding of the pennant corners
+FLAG_SIDE = -1                   # pennant on the -v side of the pole (rev 5: user, mirrored from +v)
+PIN_LOOSEN = 0.05                # extra clearance per side on the pin (rev 5: rev 4 pin too tight to go in)
 AXIS_H = 1.9                     # D48 pole axis above the bed: pin radius x cos45 (45° rule under the lying pin)
 FLAG_ROT = 45.0                  # laid diagonally on its plate (19 cm > the 18 cm bed side)
 FLAG_X = 28.0                    # placed beside the guide in the model (each part gets its own plate)
 FLAG_Y = -64.0
 
-PIN_D = HOLE2_D - 2 * FITS["snug"]            # D40 pin diameter: tight with a little wiggle
+PIN_D = HOLE2_D - 2 * (FITS["snug"] + PIN_LOOSEN)  # D40 pin diameter: snug + 0.05 per side
 TOTAL_L = PIN_L + POLE_L                      # pin tip to the top of the ball
 BALL_U = TOTAL_L - BALL_D / 2                 # ball centre along the pole
 FLAG_U1 = BALL_U - BALL_D / 2 - FLAG_GAP      # pennant top edge along the pole
@@ -187,12 +189,13 @@ PROBES_INSIDE = {"": PROBES_INSIDE_GUIDE, "flag": [
     flag_to_print(PIN_L / 2, 0, AXIS_H),                           # pin
     flag_to_print(PIN_L + POLE_L / 2, 0, AXIS_H),                  # pole
     flag_to_print(BALL_U, 0, AXIS_H + BALL_D / 2 - 0.5),           # ball, above the pole
-    flag_to_print((FLAG_U0 + FLAG_U1) / 2, FLAG_W / 2, FLAG_T / 2),  # pennant
+    flag_to_print((FLAG_U0 + FLAG_U1) / 2, FLAG_SIDE * FLAG_W / 2, FLAG_T / 2),  # pennant
 ]}
 PROBES_OUTSIDE = {"": PROBES_OUTSIDE_GUIDE, "flag": [
     flag_to_print(PIN_L / 2, 0, AXIS_H + PIN_D / 2 + 0.3),         # just above the pin
-    flag_to_print(PIN_L + POLE_L / 2, POLE_D / 2 + 1, AXIS_H),     # beside the pole, below the pennant
-    flag_to_print((FLAG_U0 + FLAG_U1) / 2, FLAG_W / 2, FLAG_T + 0.3),  # just above the pennant
+    flag_to_print(PIN_L + POLE_L / 2, FLAG_SIDE * (POLE_D / 2 + 1), AXIS_H),  # beside the pole, below the pennant
+    flag_to_print((FLAG_U0 + FLAG_U1) / 2, FLAG_SIDE * FLAG_W / 2, FLAG_T + 0.3),  # just above the pennant
+    flag_to_print((FLAG_U0 + FLAG_U1) / 2, -FLAG_SIDE * FLAG_W / 2, FLAG_T / 2),   # the side without the pennant
 ]}
 # ====================== PARAMETERS END ======================
 
@@ -259,7 +262,7 @@ def flag_pole():
     import math
     half = math.atan2(FLAG_H / 2, FLAG_TIP_V)                    # half-angle at the tip
     tip = FLAG_TIP_V + FLAG_R * (1 / math.sin(half) - 1)          # so the rounded tip still reaches FLAG_TIP_V
-    tri = shapely.Polygon([(FLAG_U0, 0), (FLAG_U1, 0), ((FLAG_U0 + FLAG_U1) / 2, tip)])
+    tri = shapely.Polygon([(FLAG_U0, 0), (FLAG_U1, 0), ((FLAG_U0 + FLAG_U1) / 2, FLAG_SIDE * tip)])
     tri = tri.buffer(-FLAG_R, join_style="round").buffer(FLAG_R, join_style="round")
     pennant = cad.chamfered_extrude(tri, FLAG_T, bottom=FOOT_CHAMFER, top=TOP_CHAMFER)
     bed = cad.box(4 * TOTAL_L, 4 * TOTAL_L, 4 * BALL_D)                         # keep z >= 0: the flat

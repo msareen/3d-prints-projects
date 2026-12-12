@@ -1,0 +1,24 @@
+{
+  "bed": [
+    220.0,
+    220.0,
+    250.0
+  ],
+  "parts": [
+    {
+      "file": "PREVIEW-how-it-fits-flag-lifted-15mm.stl",
+      "name": "PREVIEW-how-it-fits-flag-lifted-15mm",
+      "color": "#4f8cff"
+    },
+    {
+      "file": "PREVIEW-how-it-fits-guide-lifted-15mm.stl",
+      "name": "PREVIEW-how-it-fits-guide-lifted-15mm",
+      "color": "#2bb673"
+    },
+    {
+      "file": "PREVIEW-how-it-fits-handle-from-3mf.stl",
+      "name": "PREVIEW-how-it-fits-handle-from-3mf",
+      "color": "#e0a030"
+    }
+  ]
+}

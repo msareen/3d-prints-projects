@@ -1,7 +1,7 @@
 {
   "project": "anti-gravity-wire-guide",
-  "released_utc": "2026-12-05T10:46:01+00:00",
-  "spec_revision": 4,
+  "released_utc": "2026-12-05T12:09:54+00:00",
+  "spec_revision": 5,
   "spec_status": "confirmed",
   "forced": false,
   "materials": [
@@ -17,15 +17,15 @@
     }
   },
   "files": {
-    "anti-gravity-wire-guide-drawing.svg": "87a4f98e1967e586e0ed2caadecf2de504394173c1bd0472d623e7246fd897eb",
-    "anti-gravity-wire-guide-spec.md": "7420cb7ab3b762dd8b8d63706eb1b5eaa9e75783f378fb122a2bf5c8685e41bf",
-    "PLA/anti-gravity-wire-guide-flag.json": "f0325a1d80a62029401ad9eae8f9e10f3e582a366a1c1417c7ffdea8f2b6e1d7",
-    "PLA/anti-gravity-wire-guide-flag.stl": "d73c51fa2a6d79b43b8593d16cbb089389ccd26cd135f28599e76b91d8e40d93",
-    "PLA/anti-gravity-wire-guide-PLA-plates.svg": "16ef3b8d11b59f48a0070268e2b9340e42195c07494b062c238f8507465f33a3",
-    "PLA/anti-gravity-wire-guide-PLA.3mf": "e064dd4c4b70d16ccbeb8ab92e9cad05327e1836dfbc99b8a2b9e4b4b20b2a97",
-    "PLA/anti-gravity-wire-guide.json": "7183c95b1572cf7db1c86532a2c6496802036d51c0a2d78b184bdab125f75024",
+    "anti-gravity-wire-guide-drawing.svg": "90bb7fe1c1e971df3d3fb3da50a96bb4a286c3801b33e00b1af78bddc64788e9",
+    "anti-gravity-wire-guide-spec.md": "984e7e9bd99befd1c87ba66bf318b19c7edb05ec0cdb69f0f47f0de8c8e3add7",
+    "PLA/anti-gravity-wire-guide-flag.json": "8158e226cac7bb75743c69ae5ca35ac7400c5ef731e10ebea0ae98941bd818de",
+    "PLA/anti-gravity-wire-guide-flag.stl": "2a81498cf65eea791826901de0c88ce8a5c1a4b5a75094d31eb7ce6824aa7dae",
+    "PLA/anti-gravity-wire-guide-PLA-plates.svg": "ac054b295f64012111d7adf0212ba11b6932c92ce36aec8d2a09ea8a1419d3e2",
+    "PLA/anti-gravity-wire-guide-PLA.3mf": "ba5eaa56aae99e2213e86aebd7250062ccabd6055ea76fc6422cfb2e388c8371",
+    "PLA/anti-gravity-wire-guide.json": "a511d5974ba7b5223633baeda6e4967e60dab0eb7aff8f05fc3644b0bb04c920",
     "PLA/anti-gravity-wire-guide.stl": "3a52136cfcb4d0066a3da302198cb9ccb3cffe7f3f1b961676121358955af9c4",
-    "PLA/print-sheet.md": "2a28577f8f0852552f2d5a1d728cd8b1e6cfce10573d06e078300f7f6d6912a1"
+    "PLA/print-sheet.md": "11da703e82949eb40596530ad0c8d17e435eeef072384a2e79981264b3cc0bef"
   },
   "printcheck_warnings": {
     "PLA/anti-gravity-wire-guide-flag": [],

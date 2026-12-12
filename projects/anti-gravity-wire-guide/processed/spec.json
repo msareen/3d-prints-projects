@@ -2,9 +2,9 @@
  "schema": "design-pipeline/spec@1",
  "project": "anti-gravity-wire-guide",
  "status": "confirmed",
- "revision": 4,
+ "revision": 5,
  "units": "mm",
- "summary": "Snap-on cable guide for the top grip bar of the Anti-Gravity Handle on a Bambu Lab A1 mini (revision 2, 'straight drop'). A clip wraps the 28.4 x 10.5 mm printed bar tightly (0.05 per side) and hooks 0.8 mm under its bottom chamfers; a Ø3.3 peg in the bar's 3.5 mm top hole stops it sliding. From the clip's top a tall loop (63.5 mm clear inside, 10 mm wide) hangs down beside the bar's outer face. The toolhead cable runs along the bar through the loop and rides up and down inside it as Z moves, so it hangs beside the handle instead of landing on it. The cable is pushed in through a 4.5 mm gap in the loop's bottom wall. Revision 4 adds a second part on its own plate: a flag pole that stands in the vertical Ø5.6 hole in the frame's top corner (above the mount plate), 160 mm tall above the handle with a triangular pennant, so the PTFE filament tube and the cable cannot flip over that side of the handle.",
+ "summary": "Snap-on cable guide for the top grip bar of the Anti-Gravity Handle on a Bambu Lab A1 mini (revision 2, 'straight drop'). A clip wraps the 28.4 x 10.5 mm printed bar tightly (0.05 per side) and hooks 0.8 mm under its bottom chamfers; a Ø3.3 peg in the bar's 3.5 mm top hole stops it sliding. From the clip's top a tall loop (63.5 mm clear inside, 10 mm wide) hangs down beside the bar's outer face. The toolhead cable runs along the bar through the loop and rides up and down inside it as Z moves, so it hangs beside the handle instead of landing on it. The cable is pushed in through a 4.5 mm gap in the loop's bottom wall. Revision 4 adds a second part on its own plate: a flag pole that stands in the vertical Ø5.6 hole in the frame's top corner (above the mount plate), 160 mm tall above the handle with a triangular pennant, (rev 5: pin Ø5.3, pennant mirrored) so the PTFE filament tube and the cable cannot flip over that side of the handle.",
  "inputs": [
   {
    "file": "input/Anti-Gravity_Handle_BambuLab_A1_Mini.gcode(2).3mf",
@@ -49,8 +49,8 @@
   "z": "up = print direction = along the grip bar and the cable (the part lies on its side); the part sits on Z = 0"
  },
  "envelope": {
-  "x": 197.1,
-  "y": 151.6,
+  "x": 211.0,
+  "y": 137.7,
   "z": 12.0,
   "tolerance": 0.5,
   "note": "both parts as placed in the model (guide at the origin, flag pole beside it, diagonal); each is printed on its own plate"
@@ -399,11 +399,11 @@
   {
    "id": "D40",
    "name": "flag pin diameter",
-   "value": 5.4,
+   "value": 5.3,
    "basis": "derived",
    "confidence": "high",
    "critical": true,
-   "source": "D37 - 2 x 0.10 (PLA snug): tight with a little wiggle, as asked",
+   "source": "D37 - 2 x (0.10 snug + 0.05): rev 4's 5.4 was too tight to go into the printed hole (user test 2026-12-05); loosened one 0.05 step per side",
    "fit": null
   },
   {
@@ -621,7 +621,7 @@
     "D46",
     "D47"
    ],
-   "notes": "flat plate, the same on both sides; lies on the bed with the pole, so it sits 0.9 off the pole's centre line on the flat side"
+   "notes": "flat plate, the same on both sides; lies on the bed with the pole, so it sits 0.9 off the pole's centre line on the flat side; rev 5: mirrored to the other side of the pole (user)"
   }
  ],
  "assumptions": [
@@ -710,6 +710,12 @@
    "question": "Is 'PETG pile' the PTFE filament tube?",
    "blocking": false,
    "answer": "yes: the PTFE filament tube; the pole stops the tube and the cable flipping over (2026-12-05)"
+  },
+  {
+   "id": "Q13",
+   "question": "Test print of revision 4: how does the flag pole fit?",
+   "blocking": true,
+   "answer": "pin too tight, does not go in: loosen a very tiny bit; and put the flag on the other side, pointing the other way (2026-12-05)"
   }
  ],
  "drawing": {
@@ -827,8 +833,8 @@
     "id": "D43",
     "view": "top",
     "from": [
-     47.304,
-     -40.878,
+     47.339,
+     -40.913,
      1.9
     ],
     "to": [
@@ -844,13 +850,13 @@
     "id": "D41",
     "view": "top",
     "from": [
-     26.444,
-     -62.444,
+     26.48,
+     -62.48,
      1.9
     ],
     "to": [
-     47.304,
-     -40.878,
+     47.339,
+     -40.913,
      1.9
     ],
     "orient": "aligned",
@@ -879,13 +885,13 @@
     "id": "D40",
     "view": "top",
     "from": [
-     40.516,
-     -55.303,
+     40.48,
+     -55.267,
      1.9
     ],
     "to": [
-     36.697,
-     -51.484,
+     36.733,
+     -51.52,
      1.9
     ],
     "orient": "aligned",
@@ -895,13 +901,13 @@
     "id": "D46",
     "view": "top",
     "from": [
-     140.784,
-     53.733,
+     145.733,
+     48.784,
      1.9
     ],
     "to": [
-     108.964,
-     85.553,
+     177.553,
+     16.964,
      1.9
     ],
     "orient": "aligned",

@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-05T10:45:58+00:00",
+  "generated_utc": "2026-12-05T12:09:52+00:00",
   "scale": "1:2",
   "plan_cut_z": 1.0,
   "bbox": {
@@ -9,13 +9,13 @@
       0.0
     ],
     "max": [
-      163.815,
-      85.738,
+      177.738,
+      71.815,
       12.0
     ],
     "size": [
-      197.065,
-      151.588,
+      210.988,
+      137.665,
       12.0
     ]
   },
@@ -25,34 +25,34 @@
   ],
   "views": {
     "front": {
-      "visible_edges": 1066,
-      "hidden_edges": 283
+      "visible_edges": 1144,
+      "hidden_edges": 208
     },
     "side": {
-      "visible_edges": 748,
-      "hidden_edges": 556
+      "visible_edges": 760,
+      "hidden_edges": 542
     },
     "top": {
-      "visible_edges": 871,
-      "hidden_edges": 188
+      "visible_edges": 854,
+      "hidden_edges": 198
     },
     "plan": {
-      "visible_edges": 132,
+      "visible_edges": 120,
       "hidden_edges": 0
     }
   },
   "checks": [
     {
       "check": "envelope X",
-      "spec": 197.1,
-      "model": 197.065,
+      "spec": 211.0,
+      "model": 210.988,
       "tol": 0.5,
       "ok": true
     },
     {
       "check": "envelope Y",
-      "spec": 151.6,
-      "model": 151.588,
+      "spec": 137.7,
+      "model": 137.665,
       "tol": 0.5,
       "ok": true
     },
@@ -114,7 +114,7 @@
     },
     {
       "check": "D43 top aligned",
-      "measured": 160.023,
+      "measured": 160.022,
       "expect": 160.0,
       "tol": 0.1,
       "ok": true
@@ -135,8 +135,8 @@
     },
     {
       "check": "D40 top aligned",
-      "measured": 5.401,
-      "expect": 5.4,
+      "measured": 5.299,
+      "expect": 5.3,
       "tol": 0.05,
       "ok": true
     },

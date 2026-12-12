@@ -1,6 +1,6 @@
 # anti-gravity-wire-guide: design specification
 
-> Status: **confirmed**, revision 4. All dimensions in mm. Machine-readable twin:
+> Status: **confirmed**, revision 5. All dimensions in mm. Machine-readable twin:
 > `spec.json` (same IDs). The model is built only from what is written here.
 
 ## 1. Purpose and context
@@ -35,8 +35,8 @@ The views were extracted first, from the concept render, the marked-up photo, th
 
 ### 4.1 Top elevation (down -Z = looking along the bar): the main profile
 - Sources: input/Suggested-design.png, input/20261205_133159.jpg, input/3MF mesh
-- Outline: the whole profile: the U clip around the 28.4 x 10.5 bar section with hooks under the bottom chamfers; the leg gap; the tall loop beside the outer leg, 63.5 x 10 inside with R3 corners, and the 5.0 opening in its bottom wall
-- Features: F1, F2, F4, F5
+- Outline: the whole profile: the U clip around the 28.4 x 10.5 bar section with hooks under the bottom chamfers; the leg gap; the tall loop beside the outer leg, 63.5 x 10 inside with R3 corners, and the 5.0 opening in its bottom wall; beside it the flag pole lying diagonally on its own plate: pin, step, pole, ball and pennant
+- Features: F1, F2, F4, F5, F6, F7, F8, F9
 
 | ID | Dimension | Value |
 |---|---|---:|
@@ -57,6 +57,12 @@ The views were extracted first, from the concept render, the marked-up photo, th
 | D10 | opening lead-in width at the outside of the bottom wall | 6.5 |
 | D6 | largest toolhead cable diameter accepted | 7.5 |
 | D7 | smallest toolhead cable diameter retained | 5.5 |
+| D40 | flag pin diameter | 5.3 |
+| D41 | flag pin length into the hole | 30 |
+| D42 | pole diameter above the handle | 7 |
+| D43 | pole height above the handle (shoulder to the top of the ball) | 160 |
+| D45 | pennant height along the pole | 30 |
+| D46 | pennant length from the pole to the tip | 45 |
 
 ```
    loop (hangs beside the outer face)      clip around the bar
@@ -116,7 +122,7 @@ The views were extracted first, from the concept render, the marked-up photo, th
 
 | ID | Dimension | Value |
 |---|---|---:|
-| D40 | flag pin diameter | 5.4 |
+| D40 | flag pin diameter | 5.3 |
 | D41 | flag pin length into the hole | 30 |
 | D42 | pole diameter above the handle | 7 |
 | D43 | pole height above the handle (shoulder to the top of the ball) | 160 |
@@ -152,9 +158,9 @@ The views were extracted first, from the concept render, the marked-up photo, th
 ## 5. Overall description
 
 **Part 2, flag pole (revision 4).** It goes on its own plate.
-- **Pin (F6).** It is Ø5.4 and 30 long, and goes into the Ø5.6 hole in the frame's top corner (the corner above the mount plate,
+- **Pin (F6).** It is Ø5.3 and 30 long, and goes into the Ø5.6 hole in the frame's top corner (the corner above the mount plate,
   58 deep). The fit is tight with a little wiggle, and the pole turns freely, so the flag can point any way.
-- **Pole (F7).** It is Ø7 and stands 160 above the handle. The step from Ø5.4 to Ø7 rests on the high side of the hole rim.
+- **Pole (F7).** It is Ø7 and stands 160 above the handle. The step from Ø5.3 to Ø7 rests on the high side of the hole rim.
 - **Ball (F8).** It is Ø10, on top.
 - **Pennant (F9).** It is a triangle, 30 tall along the pole and 45 out to the tip, 2 thick. It is the same on both sides. It lies on the bed with the pole,
   so it sits 0.9 off the pole's centre line, on the flat side.
@@ -209,7 +215,7 @@ One PLA piece, printed on its side, 48.5 × 68.3 × 12.0.
 | D37 | corner hole diameter (vertical, in the frame's top corner above the mount plate) | 5.6 | measured | high | yes | input 3MF mesh: equal-area diameter 5.57 at handle X -49, Z -14.5, from Y -27 up to the corner surface; user confirmed the hole (marker picture, 2026-12-05) | HOLE2_D |
 | D38 | corner hole usable depth below its top rim | 58 | measured | high | no | input 3MF mesh: Ø5.6 from the rim (Y 31.3 to 35.7 on the rounded corner) down to Y -27, then Ø3.5 to the bottom |  |
 | D39 | corner hole rim height, high side / low side (corner is rounded, R15) | 35.7 | measured | high | no | input 3MF mesh section at Z -14.5: 35.7 on the inner side, 31.3 on the outer side; the shoulder rests on the high side |  |
-| D40 | flag pin diameter | 5.4 | derived | high | yes | D37 - 2 x 0.10 (PLA snug): tight with a little wiggle, as asked |  |
+| D40 | flag pin diameter | 5.3 | derived | high | yes | D37 - 2 x (0.10 snug + 0.05): rev 4's 5.4 was too tight to go into the printed hole (user test 2026-12-05); loosened one 0.05 step per side |  |
 | D41 | flag pin length into the hole | 30 | default | medium | no | about half the 58 mm hole: steady against the 160 mm lever | PIN_L |
 | D42 | pole diameter above the handle | 7 | default | medium | no | stiffer than the pin; the shoulder step rests on the hole rim | POLE_D |
 | D43 | pole height above the handle (shoulder to the top of the ball) | 160 | given | high | no | user: 'vertical cylindrical bar 16cm in length'; answer 2: above the handle, can be longer as it prints diagonally | POLE_L |
@@ -234,7 +240,7 @@ Retired in revision 2 (C-ring design): D8, D11, D12, D14–D18, D22–D24. IDs a
 | F6 | flag pin | 1 | bottom 30 mm of the pole, in the corner hole | D37, D40, D41, D48, D49 | round with a flat on one side (from printing lying down); turns freely in the hole |
 | F7 | pole | 1 | from the shoulder on the hole rim up 160 mm | D42, D43, D39 | the step from Ø5.4 to Ø7 rests on the high side of the rim |
 | F8 | ball top | 1 | top of the pole | D44 |  |
-| F9 | triangular pennant | 1 | on the pole just below the ball; hoist 30 along the pole, tip 45 out | D45, D46, D47 | flat plate, the same on both sides; lies on the bed with the pole, so it sits 0.9 off the pole's centre line on the flat side |
+| F9 | triangular pennant | 1 | on the pole just below the ball; hoist 30 along the pole, tip 45 out | D45, D46, D47 | flat plate, the same on both sides; lies on the bed with the pole, so it sits 0.9 off the pole's centre line on the flat side; rev 5: mirrored to the other side of the pole (user) |
 
 ## 8. Consistency checks
 
@@ -287,6 +293,7 @@ on its side: the clip + loop profile flat on the bed, extruded 12 mm up; the peg
 | Q10 | Test print of revision 2: how does it fit? | yes | clip a little loose (the loop end swings about 2 mm) and peg too loose; make it a tight snap fit and the peg thicker (2026-12-05) |
 | Q11 | Flag pole: which hole, how long, plate, flag shape, direction? | yes | the corner hole marked in the picture; 160 above the handle (can be longer, print diagonally); its own plate; triangular; direction does not matter, same on both sides (2026-12-05) |
 | Q12 | Is 'PETG pile' the PTFE filament tube? | no | yes: the PTFE filament tube; the pole stops the tube and the cable flipping over (2026-12-05) |
+| Q13 | Test print of revision 4: how does the flag pole fit? | yes | pin too tight, does not go in: loosen a very tiny bit; and put the flag on the other side, pointing the other way (2026-12-05) |
 
 ## Revisions
 
@@ -299,3 +306,5 @@ on its side: the clip + loop profile flat on the bed, extruded 12 mm up; the peg
   Clip clearance 0.20 → 0.05 per side (D27 28.8 → 28.5, D28 10.9 → 10.6): a tight snap fit. Peg Ø2.9 → Ø3.3 (D36).
 - Revision 4 (2026-12-05, draft): adds the flag pole on its own plate (D37–D49, F6–F9). Confirmed by the user 2026-12-05.
   Fit, scripted against the 3MF at 12 angles: the step rests on the rim (Y ≈ 35.5), the pin is 30 deep in the Ø5.6 hole, and nothing else touches.
+- Revision 5 (2026-12-05): after the test print the flag pin was too tight to go in. D40 5.4 → 5.3 (one 0.05 step per side, on the pin only).
+  The pennant is mirrored to the other side of the pole, at the user's request.

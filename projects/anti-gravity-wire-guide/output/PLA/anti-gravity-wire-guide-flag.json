@@ -1,33 +1,33 @@
 {
   "name": "anti-gravity-wire-guide-flag",
   "units": "mm",
-  "generated_utc": "2026-12-05T10:45:59+00:00",
+  "generated_utc": "2026-12-05T12:09:53+00:00",
   "generator": "3d-print-design build script",
   "stl": "anti-gravity-wire-guide-flag.stl",
-  "stl_sha256": "d73c51fa2a6d79b43b8593d16cbb089389ccd26cd135f28599e76b91d8e40d93",
+  "stl_sha256": "2a81498cf65eea791826901de0c88ce8a5c1a4b5a75094d31eb7ce6824aa7dae",
   "material": "PLA",
   "density_g_cm3": 1.24,
   "bbox": {
     "min": [
-      26.444,
-      -65.556,
+      26.48,
+      -65.52,
       0.0
     ],
     "max": [
-      163.815,
-      85.738,
+      177.738,
+      71.815,
       6.9
     ],
     "size": [
-      137.37,
-      151.294,
+      151.259,
+      137.335,
       6.9
     ]
   },
-  "volume_mm3": 7129.19,
-  "estimated_mass_g_solid": 8.84,
+  "volume_mm3": 7109.74,
+  "estimated_mass_g_solid": 8.82,
   "mass_note": "upper bound at 100 % infill; a slicer estimate with your infill will be lower",
-  "triangles": 3012,
+  "triangles": 3020,
   "printcheck": {
     "ok": true,
     "errors": [],
@@ -36,7 +36,7 @@
       {
         "name": "units",
         "status": "pass",
-        "message": "size 137.4 x 151.3 x 6.9 mm",
+        "message": "size 151.3 x 137.3 x 6.9 mm",
         "data": {}
       },
       {
@@ -52,9 +52,9 @@
       {
         "name": "volume",
         "status": "pass",
-        "message": "7129.2 mm3",
+        "message": "7109.7 mm3",
         "data": {
-          "volume_mm3": 7129.194
+          "volume_mm3": 7109.741
         }
       },
       {
@@ -69,10 +69,10 @@
       {
         "name": "on_bed",
         "status": "pass",
-        "message": "1712.5 mm2 flat contact on the bed",
+        "message": "1708.2 mm2 flat contact on the bed",
         "data": {
           "min_z": 0.0,
-          "contact_area_mm2": 1712.53,
+          "contact_area_mm2": 1708.18,
           "min_contact_mm2": 10.0,
           "floating_bodies": []
         }
@@ -144,7 +144,7 @@
       {
         "name": "probes",
         "status": "pass",
-        "message": "7 probe point(s) solid/empty as expected",
+        "message": "8 probe point(s) solid/empty as expected",
         "data": {
           "inside": [
             [
@@ -163,8 +163,8 @@
               6.4
             ],
             [
-              127.34850275670995,
-              67.16830791010457,
+              159.1683079101046,
+              35.348502756709934,
               1.0
             ]
           ],
@@ -172,17 +172,22 @@
             [
               38.60660171779821,
               -53.39339828220179,
-              4.8999999999999995
+              4.85
             ],
             [
-              102.59976541518077,
-              16.963726445859695,
+              108.96372644585969,
+              10.599765415180766,
               1.9
+            ],
+            [
+              159.1683079101046,
+              35.348502756709934,
+              2.3
             ],
             [
               127.34850275670995,
               67.16830791010457,
-              2.3
+              1.0
             ]
           ],
           "failed": []
@@ -190,25 +195,25 @@
       }
     ],
     "stats": {
-      "triangles": 3012,
-      "vertices": 1508,
+      "triangles": 3020,
+      "vertices": 1512,
       "bbox_min": [
-        26.444,
-        -65.556,
+        26.48,
+        -65.52,
         0.0
       ],
       "bbox_max": [
-        163.815,
-        85.738,
+        177.738,
+        71.815,
         6.9
       ],
       "size": [
-        137.37,
-        151.294,
+        151.259,
+        137.335,
         6.9
       ],
-      "surface_area_mm2": 5352.43,
-      "volume_mm3": 7129.194,
+      "surface_area_mm2": 5343.56,
+      "volume_mm3": 7109.741,
       "bodies": 1
     }
   },
@@ -295,11 +300,13 @@
     "FLAG_T": 2.0,
     "FLAG_GAP": 2.0,
     "FLAG_R": 1.0,
+    "FLAG_SIDE": -1,
+    "PIN_LOOSEN": 0.05,
     "AXIS_H": 1.9,
     "FLAG_ROT": 45.0,
     "FLAG_X": 28.0,
     "FLAG_Y": -64.0,
-    "PIN_D": 5.4,
+    "PIN_D": 5.3,
     "TOTAL_L": 190.0,
     "BALL_U": 185.0,
     "FLAG_U1": 178.0,
@@ -414,8 +421,8 @@
           6.4
         ],
         [
-          127.348503,
-          67.168308,
+          159.168308,
+          35.348503,
           1.0
         ]
       ]
@@ -452,17 +459,22 @@
         [
           38.606602,
           -53.393398,
-          4.9
+          4.85
         ],
         [
-          102.599765,
-          16.963726,
+          108.963726,
+          10.599765,
           1.9
+        ],
+        [
+          159.168308,
+          35.348503,
+          2.3
         ],
         [
           127.348503,
           67.168308,
-          2.3
+          1.0
         ]
       ]
     }
