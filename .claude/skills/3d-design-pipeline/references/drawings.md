@@ -19,9 +19,13 @@ dimensioned automatically. The scale is the largest ISO scale (10:1, 5:1,
 2:1, 1:1, 1:2, 1:5, ...) at which all four views fit on the sheet. Open SVGs
 in a browser or in VS Code.
 
+These are the same four views extracted in stage 1 (`spec.json` `views`),
+now drawn from the model. Compare each one with its extraction: the outline,
+and every dimension that view lists.
+
 Choose `drawing.plan_cut_z` so the cut passes through the features that
-matter (holes, slots, pockets, wall thickness). Mid height is the default and
-often misses them.
+matter (holes, slots, pockets, wall thickness). Without it, `draw` uses
+`views.plan.cut_z` from the extraction, then mid height, which often misses them.
 
 ## Dimension annotations (`spec.json` → `drawing.dimensions`)
 
@@ -64,7 +68,8 @@ that view.
 ## What to annotate
 
 At least every **critical** dimension, in the view where it is a true length
-(a size along X belongs in the front or top view, not the side view). Add the
+(a size along X belongs in the front or top view, not the side view), and in a
+view whose `views.<view>.dims` lists it (`check` warns otherwise). Add the
 positions of every hole or slot from the datum, and the wall thicknesses that
 carry load. For hole patterns, dimension the pitch (centre to centre, with
 `on_geometry: false`) and one edge to a hole edge (checked).

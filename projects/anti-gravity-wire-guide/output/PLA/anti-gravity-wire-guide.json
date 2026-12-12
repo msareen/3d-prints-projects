@@ -1,0 +1,507 @@
+{
+  "name": "anti-gravity-wire-guide",
+  "units": "mm",
+  "generated_utc": "2026-12-05T12:09:53+00:00",
+  "generator": "3d-print-design build script",
+  "stl": "anti-gravity-wire-guide.stl",
+  "stl_sha256": "3a52136cfcb4d0066a3da302198cb9ccb3cffe7f3f1b961676121358955af9c4",
+  "material": "PLA",
+  "density_g_cm3": 1.24,
+  "bbox": {
+    "min": [
+      -33.25,
+      -65.85,
+      0.0
+    ],
+    "max": [
+      15.25,
+      2.45,
+      12.0
+    ],
+    "size": [
+      48.5,
+      68.3,
+      12.0
+    ]
+  },
+  "volume_mm3": 6005.18,
+  "estimated_mass_g_solid": 7.45,
+  "mass_note": "upper bound at 100 % infill; a slicer estimate with your infill will be lower",
+  "triangles": 1370,
+  "printcheck": {
+    "ok": true,
+    "errors": [],
+    "warnings": [],
+    "checks": [
+      {
+        "name": "units",
+        "status": "pass",
+        "message": "size 48.5 x 68.3 x 12.0 mm",
+        "data": {}
+      },
+      {
+        "name": "watertight",
+        "status": "pass",
+        "message": "closed surface with consistent winding",
+        "data": {
+          "open_edges": 0,
+          "non_manifold_edges": 0,
+          "winding_consistent": true
+        }
+      },
+      {
+        "name": "volume",
+        "status": "pass",
+        "message": "6005.2 mm3",
+        "data": {
+          "volume_mm3": 6005.183
+        }
+      },
+      {
+        "name": "bodies",
+        "status": "pass",
+        "message": "1 body as expected",
+        "data": {
+          "bodies": 1,
+          "expected": 1
+        }
+      },
+      {
+        "name": "on_bed",
+        "status": "pass",
+        "message": "391.1 mm2 flat contact on the bed",
+        "data": {
+          "min_z": 0.0,
+          "contact_area_mm2": 391.14,
+          "min_contact_mm2": 10.0,
+          "floating_bodies": []
+        }
+      },
+      {
+        "name": "build_volume",
+        "status": "pass",
+        "message": "fits 180 x 180 x 180 with 5 mm margin",
+        "data": {
+          "bed": [
+            180.0,
+            180.0,
+            180.0
+          ],
+          "margin": 5.0
+        }
+      },
+      {
+        "name": "overhang",
+        "status": "pass",
+        "message": "no overhang steeper than 45 deg (beyond 1 mm2)",
+        "data": {
+          "limit_deg": 45,
+          "area_mm2": 0.0,
+          "flat_ceiling_area_mm2": 0.0,
+          "bridge_area_mm2": 0.0,
+          "max_bridge_mm": 10.0,
+          "flat_regions": [],
+          "wide_regions_not_measured": 0,
+          "faces": 0
+        }
+      },
+      {
+        "name": "layer_alignment",
+        "status": "pass",
+        "message": "all flat faces sit on 0.2 mm layer boundaries",
+        "data": {
+          "layer_mm": 0.2,
+          "levels_checked": 1,
+          "off_grid_levels": []
+        }
+      },
+      {
+        "name": "small_holes",
+        "status": "pass",
+        "message": "0 hole(s) found, none narrower than 3 mm",
+        "data": {
+          "min_hole_mm": 3.0,
+          "holes_found": 0,
+          "small": [],
+          "horizontal": [],
+          "all": [],
+          "sections_skipped": []
+        }
+      },
+      {
+        "name": "thin_walls",
+        "status": "pass",
+        "message": "no sampled wall thinner than 0.8 mm (2 x nozzle)",
+        "data": {
+          "limit_mm": 0.8,
+          "samples": 400,
+          "samples_asked": 400,
+          "measured": 400,
+          "thin_samples": 0,
+          "min_thickness_mm": 1.99
+        }
+      },
+      {
+        "name": "probes",
+        "status": "pass",
+        "message": "11 probe point(s) solid/empty as expected",
+        "data": {
+          "inside": [
+            [
+              0.0,
+              1.25,
+              6.0
+            ],
+            [
+              -16.25,
+              -5.25,
+              6.0
+            ],
+            [
+              14.25,
+              -5.25,
+              6.0
+            ],
+            [
+              -32.05,
+              -31.700000000000003,
+              6.0
+            ],
+            [
+              -19.65,
+              -31.700000000000003,
+              6.0
+            ],
+            [
+              0.0,
+              -3.0,
+              1.15
+            ]
+          ],
+          "outside": [
+            [
+              -25.849999999999998,
+              -31.700000000000003,
+              6.0
+            ],
+            [
+              -25.849999999999998,
+              -64.65,
+              6.0
+            ],
+            [
+              -17.85,
+              -5.25,
+              6.0
+            ],
+            [
+              7.1,
+              -5.25,
+              6.0
+            ],
+            [
+              0.0,
+              -11.55,
+              6.0
+            ]
+          ],
+          "failed": []
+        }
+      }
+    ],
+    "stats": {
+      "triangles": 1370,
+      "vertices": 687,
+      "bbox_min": [
+        -33.25,
+        -65.85,
+        0.0
+      ],
+      "bbox_max": [
+        15.25,
+        2.45,
+        12.0
+      ],
+      "size": [
+        48.5,
+        68.3,
+        12.0
+      ],
+      "surface_area_mm2": 5842.39,
+      "volume_mm3": 6005.183,
+      "bodies": 1
+    }
+  },
+  "parameters": {
+    "FITS": {
+      "press": 0.05,
+      "snug": 0.1,
+      "sliding": 0.2,
+      "free": 0.3,
+      "source": "fits.json (printer not named, PLA)"
+    },
+    "NAME": "anti-gravity-wire-guide",
+    "MATERIAL": "PLA",
+    "COLOR": {
+      "": "#f07a2a",
+      "flag": "#f0a02a"
+    },
+    "COLOUR_NAME": "orange",
+    "PRINTER": "generic",
+    "PRINTER_BED": [
+      180,
+      180,
+      180
+    ],
+    "NOZZLE": 0.4,
+    "LAYER": 0.2,
+    "OVERHANG_LIMIT": 45,
+    "SUPPORTS_ALLOWED": false,
+    "EXPECTED_BODIES": {
+      "": 1,
+      "flag": 1
+    },
+    "ASSEMBLY": false,
+    "BAR_D": 28.4,
+    "BAR_H": 10.5,
+    "BAR_CHAMFER": 2.5,
+    "HOLE_D": 3.5,
+    "HOLE_OFFSET": 1.0,
+    "CABLE_MAX": 7.5,
+    "CABLE_MIN": 5.5,
+    "GUIDE_L": 12.0,
+    "LEG_T": 2.0,
+    "TOP_T": 2.4,
+    "LIP": 0.8,
+    "LEG_GAP": 1.2,
+    "PEG_L": 6.0,
+    "PEG_TIP": 0.5,
+    "PEG_FLAT": 0.5,
+    "LOOP_L": 63.5,
+    "LOOP_W": 10.0,
+    "LOOP_T": 2.4,
+    "LOOP_R": 2.0,
+    "GAP_W": 4.5,
+    "GAP_MOUTH": 6.5,
+    "EDGE_R": 0.6,
+    "FOOT_CHAMFER": 0.3,
+    "TOP_CHAMFER": 0.3,
+    "CLIP_C": 0.05,
+    "PEG_D": 3.3,
+    "CLIP_IN_W": 28.5,
+    "CLIP_IN_H": 10.6,
+    "BAR_X0": -15.2,
+    "BAR_X1": 13.2,
+    "LEG_OUT0": -17.25,
+    "LEG_OUT1": 15.25,
+    "TOP_Y": 2.45,
+    "FOOT_Y": -10.55,
+    "LOOP_IN1": -20.85,
+    "LOOP_IN0": -30.85,
+    "LOOP_X0": -33.25,
+    "LOOP_TOP": 0.05,
+    "LOOP_BOT": -63.45,
+    "LOOP_Y0": -65.85,
+    "LOOP_CX": -25.85,
+    "PEG_Z": 1.15,
+    "HOLE2_D": 5.6,
+    "PIN_L": 30.0,
+    "PIN_TIP": 0.5,
+    "POLE_D": 7.0,
+    "POLE_L": 160.0,
+    "BALL_D": 10.0,
+    "FLAG_H": 30.0,
+    "FLAG_W": 45.0,
+    "FLAG_T": 2.0,
+    "FLAG_GAP": 2.0,
+    "FLAG_R": 1.0,
+    "FLAG_SIDE": -1,
+    "PIN_LOOSEN": 0.05,
+    "AXIS_H": 1.9,
+    "FLAG_ROT": 45.0,
+    "FLAG_X": 28.0,
+    "FLAG_Y": -64.0,
+    "PIN_D": 5.3,
+    "TOTAL_L": 190.0,
+    "BALL_U": 185.0,
+    "FLAG_U1": 178.0,
+    "FLAG_U0": 148.0,
+    "FLAG_TIP_V": 48.5,
+    "PROBES_INSIDE_GUIDE": [
+      [
+        0.0,
+        1.25,
+        6.0
+      ],
+      [
+        -16.25,
+        -5.25,
+        6.0
+      ],
+      [
+        14.25,
+        -5.25,
+        6.0
+      ],
+      [
+        -32.05,
+        -31.7,
+        6.0
+      ],
+      [
+        -19.65,
+        -31.7,
+        6.0
+      ],
+      [
+        0.0,
+        -3.0,
+        1.15
+      ]
+    ],
+    "PROBES_OUTSIDE_GUIDE": [
+      [
+        -25.85,
+        -31.7,
+        6.0
+      ],
+      [
+        -25.85,
+        -64.65,
+        6.0
+      ],
+      [
+        -17.85,
+        -5.25,
+        6.0
+      ],
+      [
+        7.1,
+        -5.25,
+        6.0
+      ],
+      [
+        0.0,
+        -11.55,
+        6.0
+      ]
+    ],
+    "PROBES_INSIDE": {
+      "": [
+        [
+          0.0,
+          1.25,
+          6.0
+        ],
+        [
+          -16.25,
+          -5.25,
+          6.0
+        ],
+        [
+          14.25,
+          -5.25,
+          6.0
+        ],
+        [
+          -32.05,
+          -31.7,
+          6.0
+        ],
+        [
+          -19.65,
+          -31.7,
+          6.0
+        ],
+        [
+          0.0,
+          -3.0,
+          1.15
+        ]
+      ],
+      "flag": [
+        [
+          38.606602,
+          -53.393398,
+          1.9
+        ],
+        [
+          105.781746,
+          13.781746,
+          1.9
+        ],
+        [
+          158.814755,
+          66.814755,
+          6.4
+        ],
+        [
+          159.168308,
+          35.348503,
+          1.0
+        ]
+      ]
+    },
+    "PROBES_OUTSIDE": {
+      "": [
+        [
+          -25.85,
+          -31.7,
+          6.0
+        ],
+        [
+          -25.85,
+          -64.65,
+          6.0
+        ],
+        [
+          -17.85,
+          -5.25,
+          6.0
+        ],
+        [
+          7.1,
+          -5.25,
+          6.0
+        ],
+        [
+          0.0,
+          -11.55,
+          6.0
+        ]
+      ],
+      "flag": [
+        [
+          38.606602,
+          -53.393398,
+          4.85
+        ],
+        [
+          108.963726,
+          10.599765,
+          1.9
+        ],
+        [
+          159.168308,
+          35.348503,
+          2.3
+        ],
+        [
+          127.348503,
+          67.168308,
+          1.0
+        ]
+      ]
+    }
+  },
+  "preview_color": "#f07a2a",
+  "printer_bed": [
+    180.0,
+    180.0,
+    180.0
+  ],
+  "printer": "generic",
+  "assembly": false,
+  "printer_notes": [],
+  "colour": "orange"
+}

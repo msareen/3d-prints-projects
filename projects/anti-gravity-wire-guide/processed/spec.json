@@ -1,0 +1,1101 @@
+{
+ "schema": "design-pipeline/spec@1",
+ "project": "anti-gravity-wire-guide",
+ "status": "confirmed",
+ "revision": 5,
+ "units": "mm",
+ "summary": "Snap-on cable guide for the top grip bar of the Anti-Gravity Handle on a Bambu Lab A1 mini (revision 2, 'straight drop'). A clip wraps the 28.4 x 10.5 mm printed bar tightly (0.05 per side) and hooks 0.8 mm under its bottom chamfers; a Ø3.3 peg in the bar's 3.5 mm top hole stops it sliding. From the clip's top a tall loop (63.5 mm clear inside, 10 mm wide) hangs down beside the bar's outer face. The toolhead cable runs along the bar through the loop and rides up and down inside it as Z moves, so it hangs beside the handle instead of landing on it. The cable is pushed in through a 4.5 mm gap in the loop's bottom wall. Revision 4 adds a second part on its own plate: a flag pole that stands in the vertical Ø5.6 hole in the frame's top corner (above the mount plate), 160 mm tall above the handle with a triangular pennant, (rev 5: pin Ø5.3, pennant mirrored) so the PTFE filament tube and the cable cannot flip over that side of the handle.",
+ "inputs": [
+  {
+   "file": "input/Anti-Gravity_Handle_BambuLab_A1_Mini.gcode(2).3mf",
+   "kind": "3mf",
+   "notes": "the handle the guide mounts on (Bambu Studio 3MF with mesh 'Body5', 110 x 74 x 59 mm, plus listing pictures). Grip bar section, chamfers and the top hole measured from the mesh by slicing."
+  },
+  {
+   "file": "input/brief.md",
+   "kind": "notes",
+   "notes": "user's request in their own words: cable catches on the handle as Z comes down; guide needs a small side gap to insert the cable; may use the hole on top or a clip arch"
+  },
+  {
+   "file": "input/Suggested-design.png",
+   "kind": "screenshot",
+   "notes": "concept render '01 Straight drop', caption '63.5 mm clear length • concept only': inverted U clip over the bar with inward lips, tall rounded loop hanging from one side, gap at the loop's bottom"
+  },
+  {
+   "file": "input/20261205_080044.jpg",
+   "kind": "photo",
+   "notes": "top-down photo of the handle on the printer, red marks: scribble over the top hole (attach here), tall loop drawn beside the bar on the printer side, red line from the loop straight down to the toolhead"
+  },
+  {
+   "file": "input/20261205_133159.jpg",
+   "kind": "photo",
+   "notes": "caliper across the top of the grip bar: '28.4'"
+  },
+  {
+   "file": "input/20261205_133227.jpg",
+   "kind": "photo",
+   "notes": "caliper across the whole handle frame: '110.7' (mesh 110.0)"
+  },
+  {
+   "file": "input/20261205_133233.jpg",
+   "kind": "photo",
+   "notes": "same measurement, other angle: '110.7'"
+  }
+ ],
+ "datum": {
+  "origin": "the peg axis, on the top face of the grip bar, at the bed",
+  "x": "across the grip bar: +X towards the handle's mount side, -X the outer face where the loop hangs",
+  "y": "installed vertical: +Y up; Y = 0 is the top of the bar, the loop hangs to Y = -66",
+  "z": "up = print direction = along the grip bar and the cable (the part lies on its side); the part sits on Z = 0"
+ },
+ "envelope": {
+  "x": 211.0,
+  "y": 137.7,
+  "z": 12.0,
+  "tolerance": 0.5,
+  "note": "both parts as placed in the model (guide at the origin, flag pole beside it, diagonal); each is printed on its own plate"
+ },
+ "print": {
+  "printer": "Bambu Lab A1 mini",
+  "printer_bed": [
+   180,
+   180,
+   180
+  ],
+  "nozzle": 0.4,
+  "layer": 0.2,
+  "material": "PLA",
+  "materials": [
+   "PLA"
+  ],
+  "supports": false,
+  "orientation": "on its side: the clip + loop profile flat on the bed, extruded 12 mm up; the peg lies on the bed with a 0.5 mm flat; flag pole: lying flat on its own plate, diagonally (pole and pennant on the bed, flat under the pole)",
+  "quantity": 1,
+  "plates": [
+   [
+    "anti-gravity-wire-guide"
+   ],
+   [
+    "flag"
+   ]
+  ]
+ },
+ "parts": [
+  {
+   "name": "anti-gravity-wire-guide",
+   "description": "one piece: snap clip with hooks, locating peg, tall cable loop with a push-in gap"
+  },
+  {
+   "name": "anti-gravity-wire-guide-flag",
+   "description": "flag pole: Ø5.4 pin in the corner hole, Ø7 pole 160 above the handle, ball top, triangular pennant; printed lying flat, diagonally, on its own plate"
+  }
+ ],
+ "dimensions": [
+  {
+   "id": "D1",
+   "name": "grip bar depth (installed front to back)",
+   "value": 28.4,
+   "tol": "±0.2",
+   "basis": "measured",
+   "confidence": "high",
+   "critical": true,
+   "source": "input/20261205_133159.jpg: caliper across the top of the printed grip bar reads '28.4' (3MF mesh 28.0: the print is 0.4 larger)",
+   "fit": null,
+   "param": "BAR_D"
+  },
+  {
+   "id": "D2",
+   "name": "grip bar height (printed, top to bottom face, = top hole length)",
+   "value": 10.5,
+   "tol": "±0.2",
+   "basis": "measured",
+   "confidence": "high",
+   "critical": true,
+   "source": "user caliper 2026-12-05: '10.5 mm'; 3MF mesh 10.0 (the print is 0.5 larger, as D1 is 0.4 larger)",
+   "fit": null,
+   "param": "BAR_H"
+  },
+  {
+   "id": "D3",
+   "name": "grip bar edge chamfer (all four long edges, 45°)",
+   "value": 2.5,
+   "basis": "measured",
+   "confidence": "high",
+   "critical": false,
+   "source": "input 3MF mesh: section corners (27,27)-(29.5,29.5) etc.",
+   "fit": null,
+   "param": "BAR_CHAMFER"
+  },
+  {
+   "id": "D4",
+   "name": "top hole diameter (through the grip bar, screwdriver access)",
+   "value": 3.5,
+   "tol": "±0.15 as printed",
+   "basis": "measured",
+   "confidence": "high",
+   "critical": false,
+   "source": "input 3MF mesh: hole bounds -16.25..-12.75 in the bar section at handle X = -11",
+   "fit": "snug",
+   "param": "HOLE_D"
+  },
+  {
+   "id": "D5",
+   "name": "top hole offset from the bar centreline (across the bar)",
+   "value": 1.0,
+   "basis": "measured",
+   "confidence": "high",
+   "critical": true,
+   "source": "input 3MF mesh: hole centre Z -14.5, bar centre Z -15.5",
+   "fit": null,
+   "param": "HOLE_OFFSET"
+  },
+  {
+   "id": "D6",
+   "name": "largest toolhead cable diameter accepted",
+   "value": 7.5,
+   "basis": "estimated",
+   "confidence": "low",
+   "critical": false,
+   "source": "user has no calipers (2026-12-03); designed as a range 5.5..7.5",
+   "fit": null,
+   "param": "CABLE_MAX"
+  },
+  {
+   "id": "D7",
+   "name": "smallest toolhead cable diameter retained",
+   "value": 5.5,
+   "basis": "estimated",
+   "confidence": "low",
+   "critical": false,
+   "source": "user has no calipers (2026-12-03); designed as a range 5.5..7.5",
+   "fit": null,
+   "param": "CABLE_MIN"
+  },
+  {
+   "id": "D9",
+   "name": "cable opening in the loop's bottom wall",
+   "value": 4.5,
+   "basis": "default",
+   "confidence": "medium",
+   "critical": false,
+   "source": "1.0 below D7 so a 5.5 cable cannot fall out; narrowed from 5.0 at the user's request (2026-12-05: 'a little tighter'); the long loop walls flex to let the cable in",
+   "fit": null,
+   "param": "GAP_W"
+  },
+  {
+   "id": "D10",
+   "name": "opening lead-in width at the outside of the bottom wall",
+   "value": 6.5,
+   "basis": "default",
+   "confidence": "medium",
+   "critical": false,
+   "source": "funnel that spreads the lips as the cable is pushed in",
+   "fit": null,
+   "param": "GAP_MOUTH"
+  },
+  {
+   "id": "D13",
+   "name": "guide length along the bar and the cable (print height)",
+   "value": 12.0,
+   "basis": "default",
+   "confidence": "medium",
+   "critical": false,
+   "source": "stiff enough for the 63.5 loop; 60 layers",
+   "fit": null,
+   "param": "GUIDE_L"
+  },
+  {
+   "id": "D19",
+   "name": "peg length below the top of the bar",
+   "value": 6.0,
+   "basis": "default",
+   "confidence": "medium",
+   "critical": false,
+   "source": "locator only; well short of the 10.5 hole",
+   "fit": null,
+   "param": "PEG_L"
+  },
+  {
+   "id": "D20",
+   "name": "peg tip chamfer",
+   "value": 0.5,
+   "basis": "default",
+   "confidence": "medium",
+   "critical": false,
+   "source": "lead-in into the hole",
+   "fit": null,
+   "param": "PEG_TIP"
+  },
+  {
+   "id": "D21",
+   "name": "peg flat at the bed",
+   "value": 0.5,
+   "basis": "default",
+   "confidence": "medium",
+   "critical": false,
+   "source": "flat reaches the 45° tangent points of the Ø3.3 peg, so no part of the lying peg overhangs more than 45°; 2.3 mm wide first layer",
+   "fit": null,
+   "param": "PEG_FLAT"
+  },
+  {
+   "id": "D25",
+   "name": "handle overall width (printed), scale check",
+   "value": 110.7,
+   "basis": "measured",
+   "confidence": "high",
+   "critical": false,
+   "source": "input/20261205_133227.jpg and _133233.jpg: caliper '110.7' across the frame (mesh 110.0, +0.6 %)",
+   "fit": null
+  },
+  {
+   "id": "D26",
+   "name": "cable loop clear length (inside, vertical)",
+   "value": 63.5,
+   "basis": "given",
+   "confidence": "high",
+   "critical": false,
+   "source": "input/Suggested-design.png: caption '63.5 mm clear length'; confirmed by the user 2026-12-05 (answer 2a)",
+   "fit": null,
+   "param": "LOOP_L"
+  },
+  {
+   "id": "D27",
+   "name": "clip inside width",
+   "value": 28.5,
+   "basis": "derived",
+   "confidence": "high",
+   "critical": true,
+   "source": "D1 + 2 x 0.05 (PLA press clearance): tight snap; rev 2 had 0.20 per side and the printed clip was loose (user test print 2026-12-05)",
+   "fit": null
+  },
+  {
+   "id": "D28",
+   "name": "clip inside height, bridge underside to the hook bottoms",
+   "value": 10.6,
+   "basis": "derived",
+   "confidence": "high",
+   "critical": true,
+   "source": "D2 + 2 x 0.05",
+   "fit": null
+  },
+  {
+   "id": "D29",
+   "name": "clip leg thickness",
+   "value": 2.0,
+   "basis": "default",
+   "confidence": "medium",
+   "critical": false,
+   "source": "5 perimeters; thin enough to flex over the bar",
+   "fit": null,
+   "param": "LEG_T"
+  },
+  {
+   "id": "D30",
+   "name": "top bridge thickness",
+   "value": 2.4,
+   "basis": "default",
+   "confidence": "medium",
+   "critical": false,
+   "source": "6 perimeters; carries the loop",
+   "fit": null,
+   "param": "TOP_T"
+  },
+  {
+   "id": "D31",
+   "name": "hook depth under the bar's bottom chamfers",
+   "value": 0.8,
+   "basis": "default",
+   "confidence": "medium",
+   "critical": false,
+   "source": "leg strain 1.5 x 2.0 x 0.8 / 12.6² ≈ 1.5 % (PLA 1–2 %); 45° hook on the 45° chamfer: snaps on and pulls off by hand",
+   "fit": null,
+   "param": "LIP"
+  },
+  {
+   "id": "D32",
+   "name": "gap between the outer leg and the loop",
+   "value": 1.2,
+   "basis": "default",
+   "confidence": "medium",
+   "critical": false,
+   "source": "> D31 0.8: the outer leg can flex while the loop stays put; reduced from 2.0 at the user's request (2026-12-05)",
+   "fit": null,
+   "param": "LEG_GAP"
+  },
+  {
+   "id": "D33",
+   "name": "loop wall thickness",
+   "value": 2.4,
+   "basis": "default",
+   "confidence": "medium",
+   "critical": false,
+   "source": "6 perimeters",
+   "fit": null,
+   "param": "LOOP_T"
+  },
+  {
+   "id": "D34",
+   "name": "loop clear width inside",
+   "value": 10.0,
+   "basis": "default",
+   "confidence": "medium",
+   "critical": false,
+   "source": "D6 7.5 + 2.5: the cable slides freely",
+   "fit": null,
+   "param": "LOOP_W"
+  },
+  {
+   "id": "D35",
+   "name": "loop inside corner radius",
+   "value": 2.0,
+   "basis": "default",
+   "confidence": "medium",
+   "critical": false,
+   "source": "no corner for the cable to catch on; small enough to leave a flat beside the 5.0 opening",
+   "fit": null,
+   "param": "LOOP_R"
+  },
+  {
+   "id": "D36",
+   "name": "peg diameter",
+   "value": 3.3,
+   "basis": "derived",
+   "confidence": "medium",
+   "critical": false,
+   "source": "D4 - 2 x 0.10 (PLA snug); rev 2's 2.9 was loose in the printed hole (user test print 2026-12-05)",
+   "fit": null
+  },
+  {
+   "id": "D37",
+   "name": "corner hole diameter (vertical, in the frame's top corner above the mount plate)",
+   "value": 5.6,
+   "basis": "measured",
+   "confidence": "high",
+   "critical": true,
+   "source": "input 3MF mesh: equal-area diameter 5.57 at handle X -49, Z -14.5, from Y -27 up to the corner surface; user confirmed the hole (marker picture, 2026-12-05)",
+   "fit": "snug",
+   "param": "HOLE2_D"
+  },
+  {
+   "id": "D38",
+   "name": "corner hole usable depth below its top rim",
+   "value": 58.0,
+   "basis": "measured",
+   "confidence": "high",
+   "critical": false,
+   "source": "input 3MF mesh: Ø5.6 from the rim (Y 31.3 to 35.7 on the rounded corner) down to Y -27, then Ø3.5 to the bottom",
+   "fit": null
+  },
+  {
+   "id": "D39",
+   "name": "corner hole rim height, high side / low side (corner is rounded, R15)",
+   "value": 35.7,
+   "basis": "measured",
+   "confidence": "high",
+   "critical": false,
+   "source": "input 3MF mesh section at Z -14.5: 35.7 on the inner side, 31.3 on the outer side; the shoulder rests on the high side",
+   "fit": null
+  },
+  {
+   "id": "D40",
+   "name": "flag pin diameter",
+   "value": 5.3,
+   "basis": "derived",
+   "confidence": "high",
+   "critical": true,
+   "source": "D37 - 2 x (0.10 snug + 0.05): rev 4's 5.4 was too tight to go into the printed hole (user test 2026-12-05); loosened one 0.05 step per side",
+   "fit": null
+  },
+  {
+   "id": "D41",
+   "name": "flag pin length into the hole",
+   "value": 30.0,
+   "basis": "default",
+   "confidence": "medium",
+   "critical": false,
+   "source": "about half the 58 mm hole: steady against the 160 mm lever",
+   "fit": null,
+   "param": "PIN_L"
+  },
+  {
+   "id": "D42",
+   "name": "pole diameter above the handle",
+   "value": 7.0,
+   "basis": "default",
+   "confidence": "medium",
+   "critical": false,
+   "source": "stiffer than the pin; the shoulder step rests on the hole rim",
+   "fit": null,
+   "param": "POLE_D"
+  },
+  {
+   "id": "D43",
+   "name": "pole height above the handle (shoulder to the top of the ball)",
+   "value": 160.0,
+   "basis": "given",
+   "confidence": "high",
+   "critical": false,
+   "source": "user: 'vertical cylindrical bar 16cm in length'; answer 2: above the handle, can be longer as it prints diagonally",
+   "fit": null,
+   "param": "POLE_L"
+  },
+  {
+   "id": "D44",
+   "name": "ball on top of the pole, diameter",
+   "value": 10.0,
+   "basis": "default",
+   "confidence": "medium",
+   "critical": false,
+   "source": "looks finished; lying on the bed it is cut by the same flat as the pole (no overhang over 45°)",
+   "fit": null,
+   "param": "BALL_D"
+  },
+  {
+   "id": "D45",
+   "name": "pennant height along the pole",
+   "value": 30.0,
+   "basis": "default",
+   "confidence": "medium",
+   "critical": false,
+   "source": "user: triangular flag; size chosen here",
+   "fit": null,
+   "param": "FLAG_H"
+  },
+  {
+   "id": "D46",
+   "name": "pennant length from the pole to the tip",
+   "value": 45.0,
+   "basis": "default",
+   "confidence": "medium",
+   "critical": false,
+   "source": "user: triangular flag; size chosen here",
+   "fit": null,
+   "param": "FLAG_W"
+  },
+  {
+   "id": "D47",
+   "name": "pennant thickness",
+   "value": 2.0,
+   "basis": "default",
+   "confidence": "medium",
+   "critical": false,
+   "source": "a flat plate on the bed (z 0..2): the same shape on both sides; its mid-plane is 0.9 below the pole axis, on the pole's flat side (it must lie on the bed with the pole)",
+   "fit": null,
+   "param": "FLAG_T"
+  },
+  {
+   "id": "D48",
+   "name": "flat under the lying pole and pin, below the axis",
+   "value": 1.9,
+   "basis": "derived",
+   "confidence": "high",
+   "critical": false,
+   "source": "pin radius 2.7 x cos45 = 1.91: the lying pin's underside is no steeper than 45°; the pole and ball share the same flat",
+   "fit": null,
+   "param": "AXIS_H"
+  },
+  {
+   "id": "D49",
+   "name": "pin tip chamfer",
+   "value": 0.5,
+   "basis": "default",
+   "confidence": "medium",
+   "critical": false,
+   "source": "lead-in into the hole",
+   "fit": null,
+   "param": "PIN_TIP"
+  }
+ ],
+ "features": [
+  {
+   "id": "F1",
+   "name": "snap clip (top bridge and two legs)",
+   "count": 1,
+   "position": "around the bar section: X -17.25..15.25, Y -10.55..2.45, Z 0..12",
+   "dims": [
+    "D1",
+    "D2",
+    "D3",
+    "D13",
+    "D27",
+    "D28",
+    "D29",
+    "D30"
+   ],
+   "notes": "wraps the bar; the inner corners follow the bar's 2.5 chamfers"
+  },
+  {
+   "id": "F2",
+   "name": "hooks",
+   "count": 2,
+   "position": "leg feet, under the bottom chamfers at X -15.4..-14.4 and 12.4..13.4, Y -10.7..-9.1",
+   "dims": [
+    "D31",
+    "D3"
+   ],
+   "notes": "45° top face on the 45° chamfer"
+  },
+  {
+   "id": "F3",
+   "name": "locating peg",
+   "count": 1,
+   "position": "axis along Y at X = 0, Z = 0.95, from Y = 0 down to Y = -6",
+   "dims": [
+    "D4",
+    "D5",
+    "D36",
+    "D19",
+    "D20",
+    "D21"
+   ],
+   "notes": "in the 3.5 top hole, snug (Ø3.3); the hole is 1.0 towards the mount side, so the clip fits one way round"
+  },
+  {
+   "id": "F4",
+   "name": "cable loop",
+   "count": 1,
+   "position": "beside the outer leg: interior X -30.85..-20.85, Y -63.45..0.05; outside X -33.25..-18.45, Y -65.85..2.45",
+   "dims": [
+    "D26",
+    "D32",
+    "D33",
+    "D34",
+    "D35"
+   ],
+   "notes": "hangs from the top bridge; the cable runs along Z through it"
+  },
+  {
+   "id": "F5",
+   "name": "cable opening",
+   "count": 1,
+   "position": "centre of the loop's bottom wall, X = -25.85, Y -65.85..-63.45",
+   "dims": [
+    "D9",
+    "D10"
+   ],
+   "notes": "push the cable up through it; 4.5 wide, 6.5 lead-in"
+  },
+  {
+   "id": "F6",
+   "name": "flag pin",
+   "count": 1,
+   "position": "bottom 30 mm of the pole, in the corner hole",
+   "dims": [
+    "D37",
+    "D40",
+    "D41",
+    "D48",
+    "D49"
+   ],
+   "notes": "round with a flat on one side (from printing lying down); turns freely in the hole"
+  },
+  {
+   "id": "F7",
+   "name": "pole",
+   "count": 1,
+   "position": "from the shoulder on the hole rim up 160 mm",
+   "dims": [
+    "D42",
+    "D43",
+    "D39"
+   ],
+   "notes": "the step from Ø5.4 to Ø7 rests on the high side of the rim"
+  },
+  {
+   "id": "F8",
+   "name": "ball top",
+   "count": 1,
+   "position": "top of the pole",
+   "dims": [
+    "D44"
+   ],
+   "notes": ""
+  },
+  {
+   "id": "F9",
+   "name": "triangular pennant",
+   "count": 1,
+   "position": "on the pole just below the ball; hoist 30 along the pole, tip 45 out",
+   "dims": [
+    "D45",
+    "D46",
+    "D47"
+   ],
+   "notes": "flat plate, the same on both sides; lies on the bed with the pole, so it sits 0.9 off the pole's centre line on the flat side; rev 5: mirrored to the other side of the pole (user)"
+  }
+ ],
+ "assumptions": [
+  "A1: the cable diameter was not measured; the loop accepts 5.5 to 7.5 mm. Thinner may slip out through the 4.5 opening; much thicker will not pass it.",
+  "A2: the loop hangs on the bar's OUTER face (away from the handle's mount block). On the mount side, the block 50 mm below the bar would hit it. Checked against the 3MF: no overlap.",
+  "A3: the top hole is 1.0 mm towards the mount side, so the clip fits only one way round (peg in the hole, loop on the outer face).",
+  "A4: the printed bar is 28.4 x 10.5 (calipers); the chamfers and the hole position are taken from the 3MF.",
+  "A5: the clip snaps on from above (legs spread 0.8 each) and pulls off by hand. It grips the bar with 0.05 per side, and the hooks pull it down onto the bar's 45° chamfers.",
+  "A6: Bambu Lab A1 mini, 180 x 180 x 180 mm, 0.4 mm nozzle, 0.2 mm layers, PLA, no supports.",
+  "A7: the handle (BY-NC, from the supplied 3MF) is only a measuring and fit-check reference; it is not modified or released.",
+  "A8: Suggested-design.png is the user's concept; the loop width, wall, opening and hook sizes are defaults chosen here.",
+  "A9: the flag pole turns freely in the round hole, so the flag can point any way (user: 'how does it matter where it point').",
+  "A10: the pin has a 1.9 flat on one side (it prints lying down), so it fits with a little wiggle in that direction (user: 'a little wiggle is fine').",
+  "A11: the pole prints lying flat, diagonally, on its own plate of the 3MF (user: separate plate). The pennant is a flat plate, the same on both sides; it sits 0.9 off the pole's centre line, on the flat side.",
+  "A12: the pole stops the PTFE filament tube and the toolhead cable from flipping over that side of the handle (user, 2026-12-05)."
+ ],
+ "open_questions": [
+  {
+   "id": "Q1",
+   "question": "Which wire, and its diameter?",
+   "blocking": true,
+   "answer": "toolhead cable only; no calipers, so design for 5.5 to 7.5 mm (2026-12-03)"
+  },
+  {
+   "id": "Q2",
+   "question": "How does it attach?",
+   "blocking": true,
+   "answer": "peg in the top hole + saddle over the bar (2026-12-03)"
+  },
+  {
+   "id": "Q3",
+   "question": "Slide or grip the cable?",
+   "blocking": true,
+   "answer": "slide freely (2026-12-03); superseded in revision 2 by the straight-drop loop"
+  },
+  {
+   "id": "Q4",
+   "question": "Height above the handle?",
+   "blocking": true,
+   "answer": "15 mm (2026-12-03); superseded in revision 2 by the straight-drop loop"
+  },
+  {
+   "id": "Q5",
+   "question": "Printer, nozzle, material?",
+   "blocking": true,
+   "answer": "A1 mini, 0.4 mm, PLA (2026-12-03)"
+  },
+  {
+   "id": "Q6",
+   "question": "Cable path: does the cable run along the bar through the tall loop (riding up and down its 63.5 mm slot as Z moves), or drop vertically through it?",
+   "blocking": true,
+   "answer": "1a: the cable runs along the bar through the loop and rides up and down in it (2026-12-05)"
+  },
+  {
+   "id": "Q7",
+   "question": "Is 63.5 mm the loop's inside length to keep, and where should the loop sit: hanging below the bar, or rising above it?",
+   "blocking": true,
+   "answer": "2a: keep 63.5 inside, the loop hangs down beside the bar (2026-12-05)"
+  },
+  {
+   "id": "Q8",
+   "question": "Attachment: snap clip around the whole bar (lips under the bottom chamfers) plus the peg in the top hole, clip only, or the revision 1 saddle?",
+   "blocking": true,
+   "answer": "3a: snap clip around the whole bar + peg in the top hole (2026-12-05)"
+  },
+  {
+   "id": "Q9",
+   "question": "Measurements: bar height (top to bottom face, next to the hole) and the toolhead cable diameter, with calipers.",
+   "blocking": true,
+   "answer": "bar height 10.5 mm (user caliper; 3MF 10.0). Cable diameter not given: range 5.5..7.5 kept (2026-12-05)"
+  },
+  {
+   "id": "Q10",
+   "question": "Test print of revision 2: how does it fit?",
+   "blocking": true,
+   "answer": "clip a little loose (the loop end swings about 2 mm) and peg too loose; make it a tight snap fit and the peg thicker (2026-12-05)"
+  },
+  {
+   "id": "Q11",
+   "question": "Flag pole: which hole, how long, plate, flag shape, direction?",
+   "blocking": true,
+   "answer": "the corner hole marked in the picture; 160 above the handle (can be longer, print diagonally); its own plate; triangular; direction does not matter, same on both sides (2026-12-05)"
+  },
+  {
+   "id": "Q12",
+   "question": "Is 'PETG pile' the PTFE filament tube?",
+   "blocking": false,
+   "answer": "yes: the PTFE filament tube; the pole stops the tube and the cable flipping over (2026-12-05)"
+  },
+  {
+   "id": "Q13",
+   "question": "Test print of revision 4: how does the flag pole fit?",
+   "blocking": true,
+   "answer": "pin too tight, does not go in: loosen a very tiny bit; and put the flag on the other side, pointing the other way (2026-12-05)"
+  }
+ ],
+ "drawing": {
+  "plan_cut_z": 1.0,
+  "dimensions": [
+   {
+    "id": "D27",
+    "view": "top",
+    "from": [
+     -15.25,
+     -5,
+     6
+    ],
+    "to": [
+     13.25,
+     -5,
+     6
+    ],
+    "offset": -90
+   },
+   {
+    "id": "D29",
+    "view": "top",
+    "from": [
+     -17.25,
+     -5,
+     6
+    ],
+    "to": [
+     -15.25,
+     -5,
+     6
+    ],
+    "offset": -82
+   },
+   {
+    "id": "D28",
+    "view": "top",
+    "from": [
+     5,
+     0.05,
+     6
+    ],
+    "to": [
+     -16,
+     -10.55,
+     6
+    ],
+    "orient": "vertical",
+    "offset": 30
+   },
+   {
+    "id": "D34",
+    "view": "top",
+    "from": [
+     -30.85,
+     -30,
+     6
+    ],
+    "to": [
+     -20.85,
+     -30,
+     6
+    ],
+    "offset": -8
+   },
+   {
+    "id": "D26",
+    "view": "top",
+    "from": [
+     -25.85,
+     0.05,
+     6
+    ],
+    "to": [
+     -28.5,
+     -63.45,
+     6
+    ],
+    "orient": "vertical",
+    "offset": -14
+   },
+   {
+    "id": "D9",
+    "view": "top",
+    "from": [
+     -28.1,
+     -64.2,
+     6
+    ],
+    "to": [
+     -23.6,
+     -64.2,
+     6
+    ],
+    "offset": 10
+   },
+   {
+    "id": "D13",
+    "view": "front",
+    "from": [
+     -16.4,
+     -10.7,
+     0
+    ],
+    "to": [
+     -16.4,
+     -10.7,
+     12
+    ],
+    "orient": "vertical",
+    "offset": -10
+   },
+   {
+    "id": "D43",
+    "view": "top",
+    "from": [
+     47.339,
+     -40.913,
+     1.9
+    ],
+    "to": [
+     162.35,
+     70.35,
+     1.9
+    ],
+    "orient": "aligned",
+    "offset": 12,
+    "tol": 0.1
+   },
+   {
+    "id": "D41",
+    "view": "top",
+    "from": [
+     26.48,
+     -62.48,
+     1.9
+    ],
+    "to": [
+     47.339,
+     -40.913,
+     1.9
+    ],
+    "orient": "aligned",
+    "offset": 10,
+    "on_geometry": true,
+    "expect": 30.004166377354995,
+    "tol": 0.05
+   },
+   {
+    "id": "D42",
+    "view": "top",
+    "from": [
+     101.186,
+     4.236,
+     1.9
+    ],
+    "to": [
+     96.236,
+     9.186,
+     1.9
+    ],
+    "orient": "aligned",
+    "offset": 10
+   },
+   {
+    "id": "D40",
+    "view": "top",
+    "from": [
+     40.48,
+     -55.267,
+     1.9
+    ],
+    "to": [
+     36.733,
+     -51.52,
+     1.9
+    ],
+    "orient": "aligned",
+    "offset": 10
+   },
+   {
+    "id": "D46",
+    "view": "top",
+    "from": [
+     145.733,
+     48.784,
+     1.9
+    ],
+    "to": [
+     177.553,
+     16.964,
+     1.9
+    ],
+    "orient": "aligned",
+    "offset": 10,
+    "on_geometry": false
+   },
+   {
+    "id": "D45",
+    "view": "top",
+    "from": [
+     132.652,
+     40.652,
+     1.9
+    ],
+    "to": [
+     153.865,
+     61.865,
+     1.9
+    ],
+    "orient": "aligned",
+    "offset": -10,
+    "on_geometry": false
+   }
+  ]
+ },
+ "views": {
+  "top": {
+   "looking": "down -Z (installed: along the grip bar); X across the bar, Y up",
+   "sources": [
+    "input/Suggested-design.png",
+    "input/20261205_133159.jpg",
+    "input/3MF mesh"
+   ],
+   "outline": "the whole profile: the U clip around the 28.4 x 10.5 bar section with hooks under the bottom chamfers; the leg gap; the tall loop beside the outer leg, 63.5 x 10 inside with R3 corners, and the 5.0 opening in its bottom wall; beside it the flag pole lying diagonally on its own plate: pin, step, pole, ball and pennant",
+   "dims": [
+    "D1",
+    "D2",
+    "D3",
+    "D26",
+    "D27",
+    "D28",
+    "D29",
+    "D30",
+    "D31",
+    "D32",
+    "D33",
+    "D34",
+    "D35",
+    "D9",
+    "D10",
+    "D6",
+    "D7",
+    "D40",
+    "D41",
+    "D42",
+    "D43",
+    "D45",
+    "D46"
+   ],
+   "features": [
+    "F1",
+    "F2",
+    "F4",
+    "F5",
+    "F6",
+    "F7",
+    "F8",
+    "F9"
+   ]
+  },
+  "front": {
+   "looking": "along +Y (installed: from below); X across the bar, Z along the bar",
+   "sources": [
+    "input/Suggested-design.png"
+   ],
+   "outline": "the leg feet with the hooks, the loop's bottom wall with its opening, all 12 long along the bar; the peg end on the bed side",
+   "dims": [
+    "D13",
+    "D9",
+    "D34",
+    "D20",
+    "D21"
+   ],
+   "features": [
+    "F1",
+    "F2",
+    "F4",
+    "F5",
+    "F3"
+   ]
+  },
+  "side": {
+   "looking": "along -X (installed: at the outer face of the bar); Y up, Z along the bar",
+   "sources": [
+    "input/20261205_080044.jpg",
+    "input/Suggested-design.png"
+   ],
+   "outline": "the loop's outer wall, 68.3 tall x 12 long; the peg (hidden) at the bed end",
+   "dims": [
+    "D13",
+    "D19",
+    "D26"
+   ],
+   "features": [
+    "F4",
+    "F3",
+    "F1"
+   ]
+  },
+  "plan": {
+   "looking": "down -Z, section through the peg",
+   "cut_z": 1.0,
+   "sources": [
+    "input/3MF mesh",
+    "input/20261205_080044.jpg"
+   ],
+   "outline": "cut through the clip, the loop and the peg: the peg runs down from the bridge into the hole position, 1.0 off the bar centre",
+   "dims": [
+    "D5",
+    "D36",
+    "D19",
+    "D4",
+    "D21"
+   ],
+   "features": [
+    "F1",
+    "F3",
+    "F4"
+   ]
+  },
+  "flag-side": {
+   "looking": "flag pole standing in the hole, seen side-on with the pennant face-on",
+   "sources": [
+    "input/brief.md",
+    "input/3MF mesh"
+   ],
+   "outline": "Ø5.4 pin 30 long (in the hole), step to the Ø7 pole, pole up 160 above the handle to a Ø10 ball; triangular pennant 30 tall x 45 long just below the ball",
+   "dims": [
+    "D40",
+    "D41",
+    "D42",
+    "D43",
+    "D44",
+    "D45",
+    "D46",
+    "D49"
+   ],
+   "features": [
+    "F6",
+    "F7",
+    "F8",
+    "F9"
+   ]
+  },
+  "flag-end": {
+   "looking": "down the pole from above (installed), or along the pole as printed",
+   "sources": [
+    "input/3MF mesh"
+   ],
+   "outline": "the Ø10 ball and Ø7 pole circles with the 1.9 flat on one side; the pennant seen edge-on, 2 thick, flush with the flat side (mid-plane 0.9 off the axis)",
+   "dims": [
+    "D42",
+    "D44",
+    "D47",
+    "D48"
+   ],
+   "features": [
+    "F7",
+    "F8",
+    "F9",
+    "F6"
+   ]
+  },
+  "handle-corner": {
+   "looking": "section through the corner hole (handle Z = -14.5), from the 3MF",
+   "sources": [
+    "input/3MF mesh",
+    "user's confirmation of the hole"
+   ],
+   "outline": "vertical Ø5.6 hole 58 deep in the rounded top corner above the mount plate, rim 35.7 on the inner side and 31.3 on the outer side; Ø3.5 at the bottom",
+   "dims": [
+    "D37",
+    "D38",
+    "D39"
+   ],
+   "features": [
+    "F6"
+   ]
+  }
+ }
+}
