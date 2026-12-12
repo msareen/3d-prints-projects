@@ -1,0 +1,592 @@
+{
+  "name": "bed-side-table",
+  "units": "mm",
+  "generated_utc": "2026-12-12T14:35:14+00:00",
+  "generator": "3d-print-design build script",
+  "stl": "bed-side-table.stl",
+  "stl_sha256": "8c2c0b7a936b86c111cfdb24513291d5ac5119fd1561a981ae88728811d54380",
+  "material": "PLA",
+  "density_g_cm3": 1.24,
+  "bbox": {
+    "min": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "max": [
+      88.6,
+      170.0,
+      180.0
+    ],
+    "size": [
+      88.6,
+      170.0,
+      180.0
+    ]
+  },
+  "volume_mm3": 394783.1,
+  "estimated_mass_g_solid": 489.53,
+  "mass_note": "upper bound at 100 % infill; a slicer estimate with your infill will be lower",
+  "triangles": 2510,
+  "printcheck": {
+    "ok": true,
+    "errors": [],
+    "warnings": [
+      "overhang"
+    ],
+    "checks": [
+      {
+        "name": "units",
+        "status": "pass",
+        "message": "size 88.6 x 170.0 x 180.0 mm",
+        "data": {}
+      },
+      {
+        "name": "watertight",
+        "status": "pass",
+        "message": "closed surface with consistent winding",
+        "data": {
+          "open_edges": 0,
+          "non_manifold_edges": 0,
+          "winding_consistent": true
+        }
+      },
+      {
+        "name": "volume",
+        "status": "pass",
+        "message": "394783.1 mm3",
+        "data": {
+          "volume_mm3": 394783.095
+        }
+      },
+      {
+        "name": "bodies",
+        "status": "pass",
+        "message": "1 body as expected",
+        "data": {
+          "bodies": 1,
+          "expected": 1
+        }
+      },
+      {
+        "name": "on_bed",
+        "status": "pass",
+        "message": "3809.6 mm2 flat contact on the bed",
+        "data": {
+          "min_z": 0.0,
+          "contact_area_mm2": 3809.61,
+          "min_contact_mm2": 10.0,
+          "floating_bodies": []
+        }
+      },
+      {
+        "name": "build_volume",
+        "status": "pass",
+        "message": "fits 180 x 180 x 180 with 5 mm margin",
+        "data": {
+          "bed": [
+            180.0,
+            180.0,
+            180.0
+          ],
+          "margin": 5.0
+        }
+      },
+      {
+        "name": "overhang",
+        "status": "warn",
+        "message": "2020.1 mm2 of downward faces steeper than 45 deg (1991.7 mm2 of it flat, not a short bridge); supports needed or redesign (chamfer, teardrop, split)",
+        "data": {
+          "limit_deg": 45,
+          "area_mm2": 2020.11,
+          "flat_ceiling_area_mm2": 1991.68,
+          "bridge_area_mm2": 0.0,
+          "max_bridge_mm": 10.0,
+          "flat_regions": [
+            {
+              "z": 168.8,
+              "span_mm": 12.0,
+              "span_is_upper_bound": true,
+              "supported_outline": 0.53,
+              "area_mm2": 1955.68,
+              "bridge": false
+            },
+            {
+              "z": 10.8,
+              "span_mm": 4.27,
+              "span_is_upper_bound": true,
+              "supported_outline": 0.09,
+              "area_mm2": 17.99,
+              "bridge": false
+            },
+            {
+              "z": 10.8,
+              "span_mm": 2.0,
+              "span_is_upper_bound": true,
+              "supported_outline": 0.09,
+              "area_mm2": 17.99,
+              "bridge": false
+            },
+            {
+              "z": 168.8,
+              "span_mm": 0.04,
+              "span_is_upper_bound": true,
+              "supported_outline": 0.5,
+              "area_mm2": 0.0,
+              "bridge": false
+            },
+            {
+              "z": 168.8,
+              "span_mm": 0.13,
+              "span_is_upper_bound": true,
+              "supported_outline": 0.5,
+              "area_mm2": 0.0,
+              "bridge": false
+            },
+            {
+              "z": 168.8,
+              "span_mm": 0.04,
+              "span_is_upper_bound": true,
+              "supported_outline": 0.5,
+              "area_mm2": 0.0,
+              "bridge": false
+            },
+            {
+              "z": 168.8,
+              "span_mm": 0.13,
+              "span_is_upper_bound": true,
+              "supported_outline": 0.5,
+              "area_mm2": 0.0,
+              "bridge": false
+            },
+            {
+              "z": 168.8,
+              "span_mm": 0.15,
+              "span_is_upper_bound": true,
+              "supported_outline": 0.5,
+              "area_mm2": 0.0,
+              "bridge": false
+            },
+            {
+              "z": 168.8,
+              "span_mm": 0.1,
+              "span_is_upper_bound": true,
+              "supported_outline": 0.5,
+              "area_mm2": 0.0,
+              "bridge": false
+            },
+            {
+              "z": 168.8,
+              "span_mm": 0.11,
+              "span_is_upper_bound": true,
+              "supported_outline": 0.5,
+              "area_mm2": 0.0,
+              "bridge": false
+            }
+          ],
+          "wide_regions_not_measured": 0,
+          "faces": 87,
+          "bbox_min": [
+            0.0,
+            1.0,
+            10.8
+          ],
+          "bbox_max": [
+            12.0,
+            170.0,
+            179.2
+          ],
+          "main_z_levels": [
+            {
+              "z": 168.8,
+              "area_mm2": 1955.69
+            },
+            {
+              "z": 10.8,
+              "area_mm2": 35.99
+            },
+            {
+              "z": 179.2,
+              "area_mm2": 5.89
+            },
+            {
+              "z": 178.3,
+              "area_mm2": 3.92
+            },
+            {
+              "z": 179.1,
+              "area_mm2": 3.92
+            }
+          ]
+        }
+      },
+      {
+        "name": "layer_alignment",
+        "status": "pass",
+        "message": "all flat faces sit on 0.2 mm layer boundaries",
+        "data": {
+          "layer_mm": 0.2,
+          "levels_checked": 7,
+          "off_grid_levels": []
+        }
+      },
+      {
+        "name": "small_holes",
+        "status": "pass",
+        "message": "3 hole(s) found, none narrower than 3 mm; 2 horizontal hole(s): use a teardrop or accept a rough top",
+        "data": {
+          "min_hole_mm": 3.0,
+          "holes_found": 3,
+          "small": [],
+          "horizontal": [
+            {
+              "axis": "x",
+              "min_width_mm": 6.99,
+              "center": [
+                9.75,
+                125.0,
+                175.7
+              ]
+            },
+            {
+              "axis": "x",
+              "min_width_mm": 162.99,
+              "center": [
+                9.75,
+                85.5,
+                85.7
+              ]
+            }
+          ],
+          "all": [
+            {
+              "axis": "x",
+              "min_width_mm": 6.99,
+              "center": [
+                9.75,
+                125.0,
+                175.7
+              ]
+            },
+            {
+              "axis": "z",
+              "min_width_mm": 38.69,
+              "center": [
+                36.57,
+                114.65,
+                19.8
+              ]
+            },
+            {
+              "axis": "x",
+              "min_width_mm": 162.99,
+              "center": [
+                9.75,
+                85.5,
+                85.7
+              ]
+            }
+          ],
+          "sections_skipped": []
+        }
+      },
+      {
+        "name": "thin_walls",
+        "status": "pass",
+        "message": "no sampled wall thinner than 0.8 mm (2 x nozzle)",
+        "data": {
+          "limit_mm": 0.8,
+          "samples": 400,
+          "samples_asked": 400,
+          "measured": 400,
+          "thin_samples": 0,
+          "min_thickness_mm": 1.939
+        }
+      },
+      {
+        "name": "probes",
+        "status": "pass",
+        "message": "8 probe point(s) solid/empty as expected",
+        "data": {
+          "inside": [
+            [
+              13.5,
+              40.0,
+              80.0
+            ],
+            [
+              30.0,
+              3.5,
+              80.0
+            ],
+            [
+              50.0,
+              85.0,
+              80.0
+            ],
+            [
+              6.0,
+              2.5,
+              80.0
+            ],
+            [
+              50.0,
+              5.0,
+              80.0
+            ]
+          ],
+          "outside": [
+            [
+              35.0,
+              40.0,
+              80.0
+            ],
+            [
+              6.0,
+              100.0,
+              80.0
+            ],
+            [
+              60.0,
+              130.0,
+              80.0
+            ]
+          ],
+          "failed": []
+        }
+      }
+    ],
+    "stats": {
+      "triangles": 2510,
+      "vertices": 1253,
+      "bbox_min": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "bbox_max": [
+        88.6,
+        170.0,
+        180.0
+      ],
+      "size": [
+        88.6,
+        170.0,
+        180.0
+      ],
+      "surface_area_mm2": 154435.31,
+      "volume_mm3": 394783.095,
+      "bodies": 1
+    }
+  },
+  "parameters": {
+    "FITS": {
+      "press": 0.05,
+      "snug": 0.1,
+      "sliding": 0.2,
+      "free": 0.3,
+      "source": "fits.json (printer not named, PLA)"
+    },
+    "NAME": "bed-side-table",
+    "MATERIAL": "PLA",
+    "COLOR": {
+      "": "#4f8cff",
+      "fit-test": "#f59e0b",
+      "fit-test-l": "#22c55e"
+    },
+    "COLOUR_NAME": {
+      "": "blue",
+      "fit-test": "orange",
+      "fit-test-l": "green"
+    },
+    "PRINTER": "generic",
+    "PRINTER_BED": [
+      180,
+      180,
+      180
+    ],
+    "NOZZLE": 0.4,
+    "LAYER": 0.2,
+    "OVERHANG_LIMIT": 45,
+    "SUPPORTS_ALLOWED": true,
+    "EXPECTED_BODIES": 1,
+    "ASSEMBLY": false,
+    "PLATE_IN_T": 8.0,
+    "PLATE_OUT_T": 10.0,
+    "GAP": 72.0,
+    "LZ": 171.4,
+    "TRAY_L": 169.0,
+    "TRAY_Y0": 1.0,
+    "FLOOR_T": 4.6,
+    "FLOOR_T_END": 4.6,
+    "TAPER_Y0": 170.0,
+    "RIM_H": 12.0,
+    "RIM_T_Y": 3.0,
+    "RIM_T_Z": 2.6,
+    "FILLET_R": 1.0,
+    "EDGE_R": 1.0,
+    "FOOT_CHAMFER": 0.4,
+    "TOP_CHAMFER": 0.6,
+    "BRACE_T": 3.6,
+    "BRACE_X": 76.5,
+    "BRACE_Y": 164.0,
+    "RIB_T": 2.0,
+    "RIB_Y_STRAIGHT": 162.1,
+    "RIB_TOP_X": 3.0,
+    "RIB_Y_LEAN": 142.4,
+    "RIB_LEAN": 2.4,
+    "RIB_Z0": 10.8,
+    "RIB_L": 150.0,
+    "EYE_D": 10.0,
+    "EYE_HOLE_D": 7.0,
+    "EYE_Y": 125.0,
+    "EYE_Z": 175.0,
+    "EYE_X0": 5.0,
+    "IN_DEPTH": 40.0,
+    "TEST_L": 30.0,
+    "OUT_DEPTH": 72.0,
+    "TEST_IN_ROOT_T": 8.0,
+    "TEST_IN_ROOT_L": 25.0,
+    "TEST_IN_TIP_T": 6.3,
+    "TEST_IN_TIP_L": 15.0,
+    "TEST_CAP_T": 4.6,
+    "TESTL_CAP_LEN": 20.0,
+    "TESTL_Y0": 100.0,
+    "TEST_Y0": 0.0,
+    "EYE_HOLE_DZ": 0.7,
+    "EYE_T": 5.0,
+    "TEST_X0": 100.0,
+    "PROBES_INSIDE": {
+      "": [
+        [
+          13.5,
+          40.0,
+          80.0
+        ],
+        [
+          30.0,
+          3.5,
+          80.0
+        ],
+        [
+          50.0,
+          85.0,
+          80.0
+        ],
+        [
+          6.0,
+          2.5,
+          80.0
+        ],
+        [
+          50.0,
+          5.0,
+          80.0
+        ]
+      ],
+      "fit-test": [
+        [
+          115.0,
+          40.0,
+          1.5
+        ],
+        [
+          115.0,
+          4.0,
+          20.0
+        ],
+        [
+          115.0,
+          85.0,
+          40.0
+        ]
+      ],
+      "fit-test-l": [
+        [
+          115.0,
+          119.0,
+          1.5
+        ],
+        [
+          115.0,
+          103.0,
+          10.0
+        ],
+        [
+          115.0,
+          105.0,
+          40.0
+        ]
+      ]
+    },
+    "PROBES_OUTSIDE": {
+      "": [
+        [
+          35.0,
+          40.0,
+          80.0
+        ],
+        [
+          6.0,
+          100.0,
+          80.0
+        ],
+        [
+          60.0,
+          130.0,
+          80.0
+        ]
+      ],
+      "fit-test": [
+        [
+          115.0,
+          40.0,
+          20.0
+        ],
+        [
+          115.0,
+          40.0,
+          60.0
+        ],
+        [
+          115.0,
+          0.5,
+          40.0
+        ]
+      ],
+      "fit-test-l": [
+        [
+          115.0,
+          119.0,
+          20.0
+        ],
+        [
+          115.0,
+          98.0,
+          10.0
+        ],
+        [
+          115.0,
+          100.0,
+          40.0
+        ]
+      ]
+    },
+    "FLOOR_X0": 12.0,
+    "FLOOR_X1": 16.6,
+    "TRAY_Y1": 170.0,
+    "OUT_Y0": 80.0,
+    "OUT_Y1": 90.0,
+    "OVERLAP": 0.5
+  },
+  "preview_color": "#4f8cff",
+  "printer_bed": [
+    180.0,
+    180.0,
+    180.0
+  ],
+  "printer": "generic",
+  "assembly": false,
+  "printer_notes": [],
+  "colour": "blue"
+}

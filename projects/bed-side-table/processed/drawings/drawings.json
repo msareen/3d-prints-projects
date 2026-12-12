@@ -1,0 +1,175 @@
+{
+  "generated_utc": "2026-12-12T14:35:13+00:00",
+  "scale": "1:5",
+  "plan_cut_z": 60.0,
+  "bbox": {
+    "min": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "max": [
+      130.0,
+      170.0,
+      180.0
+    ],
+    "size": [
+      130.0,
+      170.0,
+      180.0
+    ]
+  },
+  "parts": [
+    "bed-side-table-fit-test-l",
+    "bed-side-table-fit-test",
+    "bed-side-table"
+  ],
+  "views": {
+    "front": {
+      "visible_edges": 1182,
+      "hidden_edges": 90
+    },
+    "side": {
+      "visible_edges": 976,
+      "hidden_edges": 285
+    },
+    "top": {
+      "visible_edges": 880,
+      "hidden_edges": 262
+    },
+    "plan": {
+      "visible_edges": 381,
+      "hidden_edges": 0
+    }
+  },
+  "checks": [
+    {
+      "check": "envelope X",
+      "spec": 130.0,
+      "model": 130.0,
+      "tol": 0.5,
+      "ok": true
+    },
+    {
+      "check": "envelope Y",
+      "spec": 170.0,
+      "model": 170.0,
+      "tol": 0.5,
+      "ok": true
+    },
+    {
+      "check": "envelope Z",
+      "spec": 180.0,
+      "model": 180.0,
+      "tol": 0.5,
+      "ok": true
+    },
+    {
+      "check": "D1 top vertical",
+      "measured": 8.0,
+      "expect": 8.0,
+      "tol": 0.05,
+      "ok": true
+    },
+    {
+      "check": "D3 top vertical",
+      "measured": 72.0,
+      "expect": 72.0,
+      "tol": 0.3,
+      "ok": true
+    },
+    {
+      "check": "D2 top vertical",
+      "measured": 10.0,
+      "expect": 10.0,
+      "tol": 0.05,
+      "ok": true
+    },
+    {
+      "check": "D36 top horizontal",
+      "measured": 40.0,
+      "expect": 40.0,
+      "tol": 1.0,
+      "ok": true
+    },
+    {
+      "check": "D38 top horizontal",
+      "measured": 72.0,
+      "expect": 72.0,
+      "tol": 0.05,
+      "ok": true
+    },
+    {
+      "check": "D4 top horizontal",
+      "measured": 88.6,
+      "expect": 88.6,
+      "tol": 0.05,
+      "ok": true
+    },
+    {
+      "check": "D31 top vertical",
+      "measured": 170.0,
+      "expect": 170.0,
+      "tol": 0.05,
+      "ok": true
+    },
+    {
+      "check": "D5 front vertical",
+      "measured": 171.4,
+      "expect": 171.4,
+      "tol": 0.05,
+      "ok": true
+    },
+    {
+      "check": "D32 front vertical",
+      "measured": 180.0,
+      "expect": 180.0,
+      "tol": 0.05,
+      "ok": true
+    },
+    {
+      "check": "D41 side horizontal",
+      "measured": 6.3,
+      "expect": 6.3,
+      "tol": 0.05,
+      "ok": true
+    },
+    {
+      "check": "D39 side horizontal",
+      "measured": 8.0,
+      "expect": 8.0,
+      "tol": 0.05,
+      "ok": true
+    },
+    {
+      "check": "D44 side horizontal",
+      "measured": 20.0,
+      "expect": 20.0,
+      "tol": 0.05,
+      "ok": true
+    },
+    {
+      "check": "D43 side vertical",
+      "measured": 4.6,
+      "expect": 4.6,
+      "tol": 0.05,
+      "ok": true
+    },
+    {
+      "check": "D7 plan horizontal",
+      "measured": 4.6,
+      "expect": 4.6,
+      "tol": 0.05,
+      "ok": true
+    },
+    {
+      "check": "D11 plan vertical",
+      "measured": 3.0,
+      "expect": 3.0,
+      "tol": 0.05,
+      "ok": true
+    }
+  ],
+  "errors": [],
+  "ok": true
+}

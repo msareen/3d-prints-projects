@@ -1,0 +1,1105 @@
+{
+  "schema": "design-pipeline/spec@1",
+  "project": "bed-side-table",
+  "status": "confirmed",
+  "revision": 8,
+  "units": "mm",
+  "summary": "A bedside shelf that hooks over a bed ledge, modelled on the user's Mensolina_per_letto 3MF: a 170 x 171.4 tray (4.6 thick floor, 12 high rim, two phone ribs, a glasses eyelet) on two hook plates. The inner plate (towards the mattress, at the tray end) is 7 thick and 40 deep; the outer plate (room side) is 10 thick and 72 deep, with the original diagonal brace on its tray-side face. The gap between them grows from 25.4 to 72 mm. A second small part, a 30 mm slice of the hook, is for testing the fit on the ledge. Prints standing in PLA on the A1 mini, 87 x 180 x 180.",
+  "inputs": [
+    {
+      "file": "input/Mensolina_per_letto_PLA.3mf",
+      "kind": "model",
+      "notes": "reference shelf: A1 mini, PLA, 0.4 / 0.2, tree supports; mesh sections measured for every size"
+    },
+    {
+      "file": "input/brief.md",
+      "kind": "text",
+      "notes": "the user's words and the answers to the stage 1 questions"
+    }
+  ],
+  "datum": {
+    "origin": "the corner at the tray end (Y = 0, mattress side), the rim top (X = 0), the bed (Z = 0)",
+    "x": "hook direction: 0 at the rim top, grows downward in use; the inner plate ends at X = 56.6, the outer at X = 88.6",
+    "y": "from the tray end (mattress side) towards the far end of the tray; front faces -Y",
+    "z": "up = print direction = along the bed ledge; the part stands on Z = 0"
+  },
+  "envelope": {
+    "x": 130,
+    "y": 170,
+    "z": 180,
+    "tolerance": 0.5
+  },
+  "print": {
+    "printer_bed": [
+      180,
+      180,
+      180
+    ],
+    "nozzle": 0.4,
+    "layer": 0.2,
+    "material": "PLA",
+    "materials": [
+      "PLA"
+    ],
+    "supports": true,
+    "orientation": "standing: the rim end wall and the plate edges on the bed (Z = 0), the tray floor vertical, the eyelet at the top; footprint 88.6 x 170, height 180",
+    "quantity": 1,
+    "plates": [
+      [
+        "bed-side-table"
+      ],
+      [
+        "fit-test"
+      ],
+      [
+        "fit-test-l"
+      ]
+    ],
+    "extra_3mf": {
+      "fit-test": [
+        "fit-test"
+      ],
+      "fit-test-l": [
+        "fit-test-l"
+      ]
+    }
+  },
+  "parts": [
+    {
+      "name": "bed-side-table",
+      "description": "one piece: tray with hook plates, diagonal brace, phone ribs and eyelet"
+    },
+    {
+      "name": "bed-side-table-fit-test",
+      "description": "a 30 long slice of the hook (cap + two plates, same gap and depths; inner plate stepped 8 then 6.3 thick, cap 4.6) to test on the ledge before printing the shelf"
+    },
+    {
+      "name": "bed-side-table-fit-test-l",
+      "description": "an additional small test: only the inverse L (cap 4.6 thick, 20 long, + the stepped inner plate 8 then 6.3 thick) to check the plate thickness on its own"
+    }
+  ],
+  "views": {
+    "front": {
+      "looking": "along +Y (viewer at the -Y side, at the tray end and the inner plate); X right, Z up",
+      "sources": [
+        "input/Mensolina_per_letto_PLA.3mf"
+      ],
+      "outline": "the tray-end wall (rim, X 0..16.6) and the inner plate (X 16.6..56.6) as a 171.4 tall panel; behind it the outer plate shows from X 56.6 to X 88.6; the eyelet ring peeks over the top edge near X 5..10 up to Z 180",
+      "dims": [
+        "D4",
+        "D5",
+        "D26",
+        "D29",
+        "D30",
+        "D32",
+        "D36",
+        "D38"
+      ],
+      "features": [
+        "F1",
+        "F2",
+        "F8"
+      ],
+      "notes": "the diagonal brace is on the far (tray) side of the outer plate and is hidden here"
+    },
+    "side": {
+      "looking": "along -X (viewer at the +X side, at the hook plate tips); Y right, Z up",
+      "sources": [
+        "input/Mensolina_per_letto_PLA.3mf"
+      ],
+      "outline": "the two plate edges as strips 171.4 tall: the inner plate Y 0..8 and the outer plate Y 80..90 with the 72 gap between; the tray floor runs on to Y 170; the eyelet ring above the top edge at Y 125",
+      "dims": [
+        "D1",
+        "D2",
+        "D3",
+        "D5",
+        "D6",
+        "D12",
+        "D24",
+        "D25",
+        "D27",
+        "D28",
+        "D29",
+        "D31",
+        "D32",
+        "D34",
+        "D35",
+        "D37",
+        "D39",
+        "D40",
+        "D41",
+        "D42",
+        "D43",
+        "D44"
+      ],
+      "features": [
+        "F1",
+        "F2",
+        "F3",
+        "F8",
+        "F10",
+        "F11"
+      ],
+      "notes": "the diagonal brace and the phone ribs (Z 10.8..160.8) are hidden behind the outer plate and the rim"
+    },
+    "top": {
+      "looking": "down -Z; X right, Y up",
+      "sources": [
+        "input/Mensolina_per_letto_PLA.3mf"
+      ],
+      "outline": "the profile that is the same all along Z: the tray as a 12 deep rim around a 4.6 thick floor along the left (X 0..16.6), the inner plate Y 0..8 running right to X 56, the outer plate Y 80..90 running to X 88 with the 72 gap between, the diagonal brace from the outer plate's tray-side face back to the floor, two phone ribs near the far end",
+      "dims": [
+        "D1",
+        "D2",
+        "D3",
+        "D4",
+        "D6",
+        "D7",
+        "D8",
+        "D9",
+        "D10",
+        "D11",
+        "D13",
+        "D16",
+        "D17",
+        "D18",
+        "D19",
+        "D20",
+        "D21",
+        "D22",
+        "D23",
+        "D31",
+        "D33",
+        "D36",
+        "D38"
+      ],
+      "features": [
+        "F1",
+        "F2",
+        "F3",
+        "F4",
+        "F5",
+        "F6",
+        "F7",
+        "F10",
+        "F11"
+      ],
+      "notes": "Y = 0 is the tray end (the mattress side); X = 0 is the rim top, X grows downward in use"
+    },
+    "plan": {
+      "looking": "down -Z, horizontal section at cut_z; X right, Y up",
+      "cut_z": 60.0,
+      "sources": [
+        "input/Mensolina_per_letto_PLA.3mf"
+      ],
+      "outline": "cut through both hook plates, the floor with the rim walls, the diagonal brace, both phone ribs",
+      "dims": [
+        "D1",
+        "D2",
+        "D3",
+        "D7",
+        "D10",
+        "D11",
+        "D16",
+        "D19"
+      ],
+      "features": [
+        "F1",
+        "F2",
+        "F3",
+        "F4",
+        "F5",
+        "F6",
+        "F7"
+      ],
+      "notes": "the ring (top of Z) and the rim walls at the Z ends are not cut at this height"
+    }
+  },
+  "dimensions": [
+    {
+      "id": "D1",
+      "name": "inner hook plate thickness at the root (first 25 below the floor; mattress side)",
+      "value": 8.0,
+      "basis": "given",
+      "confidence": "high",
+      "critical": false,
+      "source": "user: the plate towards the mattress had 'max 7mm thickness' (the 3MF has 7.0); later 'first 25mm (more than original) you can go thick': 8 chosen (= D39), the extra goes on the mattress-side face; the last 15 are D41",
+      "fit": null,
+      "param": "PLATE_IN_T"
+    },
+    {
+      "id": "D2",
+      "name": "outer hook plate thickness (room side, with the diagonal brace)",
+      "value": 10.0,
+      "basis": "given",
+      "confidence": "high",
+      "critical": false,
+      "source": "user: the outer plate 'could have more thickness'; 10 chosen from the options offered",
+      "fit": null,
+      "param": "PLATE_OUT_T"
+    },
+    {
+      "id": "D3",
+      "name": "rail gap, inner clear width between the two hook plates",
+      "value": 72.0,
+      "basis": "given",
+      "confidence": "high",
+      "critical": true,
+      "source": "user brief: 'bedhook ... 71.5mm (inner)'; the 3MF has 25.4 (then 72.0, user, 2026-12-12)",
+      "fit": "free",
+      "tol": "+0.3/-0.0",
+      "param": "GAP"
+    },
+    {
+      "id": "D4",
+      "name": "overall depth X: rim top to the outer hook plate tip",
+      "value": 88.6,
+      "basis": "derived",
+      "confidence": "high",
+      "critical": true,
+      "source": "D10 + D7 + D38 = 12 + 4.6 + 72",
+      "fit": null
+    },
+    {
+      "id": "D5",
+      "name": "tray and hook plate length along Z",
+      "value": 171.4,
+      "basis": "measured",
+      "confidence": "high",
+      "critical": true,
+      "source": "input/Mensolina_per_letto_PLA.3mf (object_1.model, sections measured): body spans 171.4 along Z (eyelet up to 180)",
+      "fit": null,
+      "param": "LZ"
+    },
+    {
+      "id": "D6",
+      "name": "tray length along Y (Y 1..170)",
+      "value": 169.0,
+      "basis": "derived",
+      "confidence": "high",
+      "critical": true,
+      "source": "3MF 180 shortened by 10 at the far end (printcheck wants 5 mm free on each side of the A1 mini bed, = D31) and by 1 for the thick root (D45)",
+      "fit": null,
+      "param": "TRAY_L"
+    },
+    {
+      "id": "D7",
+      "name": "floor thickness (= the cap of the test, D43)",
+      "value": 4.6,
+      "basis": "derived",
+      "confidence": "high",
+      "critical": false,
+      "source": "structural review 2026-12-12: 3 -> 4 (stress -44 %, sag /2.4), then user: ledge bridge +0.5 -> 4.6 (0.2 grid); the underside goes down so the tray inside stays the same (3MF 3.0)",
+      "fit": null,
+      "param": "FLOOR_T"
+    },
+    {
+      "id": "D8",
+      "name": "floor thickness at the far end (= D7: the taper of the 3MF is dropped)",
+      "value": 4.6,
+      "basis": "derived",
+      "confidence": "high",
+      "critical": false,
+      "source": "structural review: the 1 mm lip beyond the brace foot was the weakest spot; the 3MF tapers 3 -> 1",
+      "fit": null,
+      "param": "FLOOR_T_END"
+    },
+    {
+      "id": "D9",
+      "name": "floor taper start (Y); no taper now, so it is the far end",
+      "value": 170.0,
+      "basis": "derived",
+      "confidence": "high",
+      "critical": false,
+      "source": "= D6: with D8 = D7 the floor stays 4 mm to the end",
+      "fit": null,
+      "param": "TAPER_Y0"
+    },
+    {
+      "id": "D10",
+      "name": "rim height above the floor top",
+      "value": 12.0,
+      "basis": "measured",
+      "confidence": "high",
+      "critical": false,
+      "source": "input/Mensolina_per_letto_PLA.3mf (object_1.model, sections measured): rim top x=-36, floor top x=-24",
+      "fit": null,
+      "param": "RIM_H"
+    },
+    {
+      "id": "D11",
+      "name": "rim wall thickness at the two Y ends",
+      "value": 3.0,
+      "basis": "measured",
+      "confidence": "high",
+      "critical": false,
+      "source": "input/Mensolina_per_letto_PLA.3mf (object_1.model, sections measured): y=87..90 at the far end",
+      "fit": null,
+      "param": "RIM_T_Y"
+    },
+    {
+      "id": "D12",
+      "name": "rim wall thickness at the two Z ends",
+      "value": 2.6,
+      "basis": "measured",
+      "confidence": "medium",
+      "critical": false,
+      "source": "input/Mensolina_per_letto_PLA.3mf (object_1.model, sections measured): z=-90..-87.4 and 78.9..81.4 (2.5 to 2.6; 2.6 = 13 layers)",
+      "fit": null,
+      "param": "RIM_T_Z"
+    },
+    {
+      "id": "D13",
+      "name": "inside fillet on every inside corner of the profile",
+      "value": 1.0,
+      "basis": "default",
+      "confidence": "medium",
+      "critical": false,
+      "source": "structural review: R2.5 would keep a square-cornered ledge from seating; the 3MF has about R2.5",
+      "fit": null,
+      "param": "FILLET_R"
+    },
+    {
+      "id": "D16",
+      "name": "diagonal brace thickness (outer plate to floor)",
+      "value": 3.6,
+      "basis": "measured",
+      "confidence": "medium",
+      "critical": false,
+      "source": "input/Mensolina_per_letto_PLA.3mf (object_1.model, sections measured): section of the brace across its slope",
+      "fit": null,
+      "param": "BRACE_T"
+    },
+    {
+      "id": "D17",
+      "name": "diagonal brace foot on the outer plate: X of its inner face",
+      "value": 76.5,
+      "basis": "derived",
+      "confidence": "medium",
+      "critical": false,
+      "source": "keeps the 51 deg angle with the foot at Y 164: 16.6 + (164 - 90) / 1.2345 = 76.5 (the outer plate's far face is at Y 90)",
+      "fit": null,
+      "param": "BRACE_X"
+    },
+    {
+      "id": "D18",
+      "name": "diagonal brace foot on the floor underside: Y of its inner face",
+      "value": 164.0,
+      "basis": "derived",
+      "confidence": "medium",
+      "critical": false,
+      "source": "structural review: foot moved out from 154.9 to 164, so the unsupported lip beyond it is only 6 mm",
+      "fit": null,
+      "param": "BRACE_Y"
+    },
+    {
+      "id": "D19",
+      "name": "phone rib thickness (both ribs)",
+      "value": 2.0,
+      "basis": "measured",
+      "confidence": "high",
+      "critical": false,
+      "source": "input/Mensolina_per_letto_PLA.3mf (object_1.model, sections measured): ribs 2.0 thick",
+      "fit": null,
+      "param": "RIB_T"
+    },
+    {
+      "id": "D20",
+      "name": "straight phone rib: Y of its near face",
+      "value": 162.1,
+      "basis": "derived",
+      "confidence": "high",
+      "critical": false,
+      "source": "input/Mensolina_per_letto_PLA.3mf (object_1.model, sections measured): y=82.08..84.08, +90, then -10 with the shorter far end (same distance to the end wall)",
+      "fit": null,
+      "param": "RIB_Y_STRAIGHT"
+    },
+    {
+      "id": "D21",
+      "name": "phone rib top, X (both ribs)",
+      "value": 3.0,
+      "basis": "measured",
+      "confidence": "high",
+      "critical": false,
+      "source": "input/Mensolina_per_letto_PLA.3mf (object_1.model, sections measured): rib top at x=-33 -> X 3.0 (9 above the floor top)",
+      "fit": null,
+      "param": "RIB_TOP_X"
+    },
+    {
+      "id": "D22",
+      "name": "leaning phone rib: Y of its near face at the floor",
+      "value": 142.4,
+      "basis": "derived",
+      "confidence": "high",
+      "critical": false,
+      "source": "input/Mensolina_per_letto_PLA.3mf (object_1.model, sections measured): y=62.43..64.5 at the floor, +90, then -10 with the shorter far end",
+      "fit": null,
+      "param": "RIB_Y_LEAN"
+    },
+    {
+      "id": "D23",
+      "name": "leaning phone rib: lean towards +Y over its height",
+      "value": 2.4,
+      "basis": "measured",
+      "confidence": "medium",
+      "critical": false,
+      "source": "input/Mensolina_per_letto_PLA.3mf (object_1.model, sections measured): top face 2.4 further along +Y than the base (about 15 deg)",
+      "fit": null,
+      "param": "RIB_LEAN"
+    },
+    {
+      "id": "D24",
+      "name": "phone rib start Z",
+      "value": 10.8,
+      "basis": "measured",
+      "confidence": "high",
+      "critical": false,
+      "source": "input/Mensolina_per_letto_PLA.3mf (object_1.model, sections measured): ribs run z=-79.3..70.7 -> Z 10.8..160.8",
+      "fit": null,
+      "param": "RIB_Z0"
+    },
+    {
+      "id": "D25",
+      "name": "phone rib length along Z",
+      "value": 150.0,
+      "basis": "measured",
+      "confidence": "high",
+      "critical": false,
+      "source": "input/Mensolina_per_letto_PLA.3mf (object_1.model, sections measured): z=-79.3..70.7",
+      "fit": null,
+      "param": "RIB_L"
+    },
+    {
+      "id": "D26",
+      "name": "eyelet ring outer diameter",
+      "value": 10.0,
+      "basis": "measured",
+      "confidence": "high",
+      "critical": false,
+      "source": "input/Mensolina_per_letto_PLA.3mf (object_1.model, sections measured): ring y=40..50",
+      "fit": null,
+      "param": "EYE_D"
+    },
+    {
+      "id": "D27",
+      "name": "eyelet hole diameter",
+      "value": 7.0,
+      "basis": "measured",
+      "confidence": "high",
+      "critical": false,
+      "source": "input/Mensolina_per_letto_PLA.3mf (object_1.model, sections measured): hole y=41.5..48.5, z=82.3..89.1",
+      "fit": null,
+      "param": "EYE_HOLE_D"
+    },
+    {
+      "id": "D28",
+      "name": "eyelet centre Y",
+      "value": 125.0,
+      "basis": "derived",
+      "confidence": "high",
+      "critical": false,
+      "source": "input/Mensolina_per_letto_PLA.3mf (object_1.model, sections measured): y=45 -> Y 135, then -10 with the shorter far end (same distance to the end wall)",
+      "fit": null,
+      "param": "EYE_Y"
+    },
+    {
+      "id": "D29",
+      "name": "eyelet outer centre Z (ring top at Z 180)",
+      "value": 175.0,
+      "basis": "measured",
+      "confidence": "high",
+      "critical": false,
+      "source": "input/Mensolina_per_letto_PLA.3mf (object_1.model, sections measured): ring top z=90 -> Z 180; hole centre sits 0.7 higher",
+      "fit": null,
+      "param": "EYE_Z"
+    },
+    {
+      "id": "D30",
+      "name": "eyelet X start (ring is 5 thick along X)",
+      "value": 5.0,
+      "basis": "measured",
+      "confidence": "high",
+      "critical": false,
+      "source": "input/Mensolina_per_letto_PLA.3mf (object_1.model, sections measured): ring x=-31..-26 -> X 5..10",
+      "fit": null,
+      "param": "EYE_X0"
+    },
+    {
+      "id": "D31",
+      "name": "overall length Y (A1 mini bed 180 less 2 x 5 margin)",
+      "value": 170.0,
+      "basis": "derived",
+      "confidence": "high",
+      "critical": true,
+      "source": "180 - 2 x 5, the printcheck margin; the 3MF has 180",
+      "fit": null
+    },
+    {
+      "id": "D32",
+      "name": "overall height Z (A1 mini bed limit, ring top)",
+      "value": 180.0,
+      "basis": "measured",
+      "confidence": "high",
+      "critical": true,
+      "source": "3MF bounding box Z 180.0 = A1 mini bed Z; kept",
+      "fit": null
+    },
+    {
+      "id": "D33",
+      "name": "outer corner round on the profile (every convex corner)",
+      "value": 1.0,
+      "basis": "given",
+      "confidence": "high",
+      "critical": false,
+      "source": "user 2026-12-12: 'keep the outer edge corner very slightly rounder, so no sharp edge'; 1.0 is the largest that every 3 mm wall allows with margin",
+      "fit": null,
+      "param": "EDGE_R"
+    },
+    {
+      "id": "D34",
+      "name": "bottom edge chamfer at Z = 0 (bed side)",
+      "value": 0.4,
+      "basis": "default",
+      "confidence": "high",
+      "critical": false,
+      "source": "repo template: 0.3 to 0.5 hides elephant foot and softens the edge",
+      "fit": null,
+      "param": "FOOT_CHAMFER"
+    },
+    {
+      "id": "D35",
+      "name": "top edge chamfer at the far end of Z",
+      "value": 0.6,
+      "basis": "default",
+      "confidence": "high",
+      "critical": false,
+      "source": "repo template: 3 layers, cosmetic",
+      "fit": null,
+      "param": "TOP_CHAMFER"
+    },
+    {
+      "id": "D36",
+      "name": "inner hook plate depth below the floor underside (goes between mattress and frame)",
+      "value": 40.0,
+      "basis": "given",
+      "confidence": "high",
+      "critical": true,
+      "source": "user: 'inner mean go toward mattress has 40mm limit'; the 3MF has 57",
+      "fit": "free",
+      "tol": "+0.0/-1.0",
+      "param": "IN_DEPTH"
+    },
+    {
+      "id": "D37",
+      "name": "fit test piece length along Z",
+      "value": 30.0,
+      "basis": "default",
+      "confidence": "medium",
+      "critical": false,
+      "source": "design choice (new): long enough to feel the fit, small enough to print quickly",
+      "fit": null,
+      "param": "TEST_L"
+    },
+    {
+      "id": "D38",
+      "name": "outer hook plate depth below the floor underside",
+      "value": 72.0,
+      "basis": "given",
+      "confidence": "high",
+      "critical": true,
+      "source": "user: the outer plate 'could have ... long length'; 72 chosen from the options offered (the 3MF has 57)",
+      "fit": null,
+      "param": "OUT_DEPTH"
+    },
+    {
+      "id": "D39",
+      "name": "fit test piece: inner plate root thickness (first section, from the cap)",
+      "value": 8.0,
+      "basis": "default",
+      "confidence": "medium",
+      "critical": false,
+      "source": "user: 'first 25mm (more than original) you can go thick'; 1.0 more than the 7 of the shelf, chosen for the test. The extra goes on the mattress-side face; the gap-side face stays at Y 7",
+      "fit": null,
+      "param": "TEST_IN_ROOT_T"
+    },
+    {
+      "id": "D40",
+      "name": "fit test piece: inner plate root section length (from the cap)",
+      "value": 25.0,
+      "basis": "given",
+      "confidence": "high",
+      "critical": false,
+      "source": "user: 'first 25mm'",
+      "fit": null,
+      "param": "TEST_IN_ROOT_L"
+    },
+    {
+      "id": "D41",
+      "name": "fit test piece and shelf: inner plate tip thickness (last section)",
+      "value": 6.3,
+      "basis": "given",
+      "confidence": "high",
+      "critical": false,
+      "source": "user: 'last 15mm go 0.7mm less than original': 7 - 0.7 = 6.3; later tried 5.6 and 5.8, then 'revert that 0.5mm reduction' and 'go ahead with 6.3'; the thinner face is the mattress side, so the 72 gap stays",
+      "fit": null,
+      "param": "TEST_IN_TIP_T"
+    },
+    {
+      "id": "D42",
+      "name": "fit test piece: inner plate tip section length",
+      "value": 15.0,
+      "basis": "given",
+      "confidence": "high",
+      "critical": false,
+      "source": "user: 'last 15mm' (25 + 15 = 40 = D36)",
+      "fit": null,
+      "param": "TEST_IN_TIP_L"
+    },
+    {
+      "id": "D43",
+      "name": "fit test piece: cap (ledge bridge) thickness",
+      "value": 4.6,
+      "basis": "derived",
+      "confidence": "high",
+      "critical": false,
+      "source": "user: 'increase the whole ledge bridge by 0.5mm' on the 4 of the shelf; 4.5 rounded up to 4.6 so every flat face sits on the 0.2 layer grid",
+      "fit": null,
+      "param": "TEST_CAP_T"
+    },
+    {
+      "id": "D44",
+      "name": "inverse-L test piece: cap length beyond the inner plate's gap face",
+      "value": 20.0,
+      "basis": "default",
+      "confidence": "medium",
+      "critical": false,
+      "source": "design choice: long enough for the L to rest on the ledge and be held in the hand; user: 'a test print with just this small inverse L'",
+      "fit": null,
+      "param": "TESTL_CAP_LEN"
+    },
+    {
+      "id": "D45",
+      "name": "tray end set back from the inner plate's mattress-side face (Y)",
+      "value": 1.0,
+      "basis": "derived",
+      "confidence": "high",
+      "critical": false,
+      "source": "the 8 root is 1 more than the 7 of before; the tray keeps Y 1..170 so the footprint stays 170 (printcheck margin)",
+      "fit": null,
+      "param": "TRAY_Y0"
+    }
+  ],
+  "features": [
+    {
+      "id": "F1",
+      "name": "inner hook plate (mattress side)",
+      "count": 1,
+      "position": "Y 0..8 (D1) at the root, 6.3 thick (Y 1.7..8) for the last 15 (D41), 45 deg step on the mattress-side face; its face is 1 proud of the tray end (D45); X 16.6..56.6 under the floor, Z 0..171.4",
+      "dims": [
+        "D1",
+        "D5",
+        "D36"
+      ],
+      "notes": "goes between the mattress and the frame: 40 deep; 8 thick for the first 25 below the floor, a 45 deg step, 6.3 thick for the last 15"
+    },
+    {
+      "id": "F2",
+      "name": "outer hook plate (room side)",
+      "count": 1,
+      "position": "Y 80..90 (D1+D3 .. +D2), X 16.6..88.6 (D38 = 72 under the floor), Z 0..171.4",
+      "dims": [
+        "D2",
+        "D3",
+        "D4",
+        "D5",
+        "D38"
+      ],
+      "notes": "thicker and longer than the inner plate; the rail gap D3 lies between F1 and F2; carries the diagonal brace on its tray-side face"
+    },
+    {
+      "id": "F3",
+      "name": "tray floor",
+      "count": 1,
+      "position": "X 12..16.6 (D7 thick), Y 1..170, Z 0..171.4; flat to the far end (the 3MF taper is dropped)",
+      "dims": [
+        "D5",
+        "D6",
+        "D7",
+        "D8",
+        "D9"
+      ],
+      "notes": "the floor bridges the whole gap D3 between the plates"
+    },
+    {
+      "id": "F4",
+      "name": "rim",
+      "count": 1,
+      "position": "X 0..12 around the floor edge: D11 at the two Y ends, D12 at the two Z ends",
+      "dims": [
+        "D10",
+        "D11",
+        "D12",
+        "D13",
+        "D33",
+        "D34",
+        "D35"
+      ],
+      "notes": "inside fillet D13 at the floor; outer corners rounded D33; chamfers D34 (bed side) and D35 (top) at the two Z ends"
+    },
+    {
+      "id": "F5",
+      "name": "diagonal brace",
+      "count": 1,
+      "position": "from the outer plate's tray-side face at X 76.8, Y 89 up to the floor underside at X 16, Y 164; full Z length",
+      "dims": [
+        "D16",
+        "D17",
+        "D18"
+      ],
+      "notes": "same angle as the 3MF (51 deg); longer because the plate is deeper"
+    },
+    {
+      "id": "F6",
+      "name": "leaning phone rib",
+      "count": 1,
+      "position": "base on the floor top at Y 142.4, leaning +Y by D23 to X 3; Z 10.8..160.8",
+      "dims": [
+        "D19",
+        "D21",
+        "D22",
+        "D23",
+        "D24",
+        "D25"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "F7",
+      "name": "straight phone rib",
+      "count": 1,
+      "position": "Y 162.1..164.1, X 3..12, Z 10.8..160.8 (a slot to the end wall)",
+      "dims": [
+        "D19",
+        "D20",
+        "D21",
+        "D24",
+        "D25"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "F8",
+      "name": "eyelet ring",
+      "count": 1,
+      "position": "centre Y 125, Z 175, X 5..10, on the top rim edge; hole centre Z 175.7",
+      "dims": [
+        "D26",
+        "D27",
+        "D28",
+        "D29",
+        "D30",
+        "D32"
+      ],
+      "notes": "for hanging glasses; prints as a vertical disc"
+    },
+    {
+      "id": "F10",
+      "name": "fit test piece (second part)",
+      "count": 1,
+      "position": "its own plate: a short U channel, 30 long: cap (ledge bridge) 4.6 thick over the whole width; inner plate stepped: 8 thick for the first 25 above the cap, 6.3 thick for the last 15 (the thickness change is on the mattress-side face, with a 45 deg lead-in where it steps); outer plate 10 thick, 72 deep, as the shelf; gap 72",
+      "dims": [
+        "D3",
+        "D36",
+        "D37",
+        "D38",
+        "D39",
+        "D40",
+        "D41",
+        "D42",
+        "D43"
+      ],
+      "notes": "TEST of the changes the user asked for (inner plate tighter at the tip, thicker bridge); the shelf itself is unchanged until the test says they work"
+    },
+    {
+      "id": "F11",
+      "name": "inverse-L test piece (third part)",
+      "count": 1,
+      "position": "its own plate: 30 long, Y 100..128 beside the fit test piece in the model frame; cap 4.6 thick and 28 wide (from the plate's mattress-side face, Y -1, to 20 beyond the gap face) with the same stepped inner plate: 8 thick for the first 25 above the cap, 6.3 thick for the last 15",
+      "dims": [
+        "D36",
+        "D37",
+        "D39",
+        "D40",
+        "D41",
+        "D42",
+        "D43",
+        "D44"
+      ],
+      "notes": "an additional test requested by the user: checks the inner plate thickness on its own, without the outer plate and the 72 gap"
+    }
+  ],
+  "assumptions": [
+    "A1: The gap D3 = 72 is the finished clear width between the plates; no clearance is added. FDM shrinks such a slot by about 0.1 per side, which is fine for a loose fit. If the ledge must be a tight fit, tell me its real width.",
+    "A2: Axes: X is the hook direction (0 at the rim top, grows downward in use), Y runs from the tray end (the mattress side) to the far end of the tray, Z is along the bed rail and the print direction. The part prints standing, as the 3MF does.",
+    "A3: Inner and outer are as the user defines them seen from above: the INNER plate is the one towards the mattress (at the tray end), 8 thick at the root, 6.3 at the tip, and at most 40 deep (D36); the OUTER plate is the room-side plate, 10 thick (D2) and 72 deep (D38). Both numbers for the outer plate were chosen from options; say if you want others.",
+    "A4: The tray is 170 long, not the 3MF's 180 (D6, D31): printcheck needs 5 mm free on each side of the 180 mm bed, as on the bathroom-plate. The 10 mm come off the far end, and the phone ribs and the eyelet move with the far end (D20, D22, D28). The outer plate moves so the gap is 72: it is at Y 79..89; the tray runs 81 beyond it.",
+    "A5: No X-brace (cross support): the user removed it on 2026-12-12 after seeing the draft. The thicker (10) and longer (72) outer plate with the diagonal brace is the stiffening. If the shelf flexes in use, a rib pattern can be added in a revision.",
+    "A6: The diagonal brace keeps its 51 deg angle but its foot on the floor moves out to Y 164 (D18), so only a 6 mm lip is unsupported at the far end; it attaches to the outer plate at X 76.8 (D17), 11.2 above the tip. The leaning phone rib (Y 142.4..146.8) and the straight one (Y 162.1..164.1) stand on the other side of the floor.",
+    "A7: Rim, floor, ribs and the eyelet are taken from the 3MF sections (measured), rounded to 0.1. The inside fillet R1 (D13) is a design choice and is modelled on every inside corner of the profile. Outer corners are rounded R1 (D33, user) and the two ends of Z are chamfered 0.4 / 0.6 (D34, D35).",
+    "A8: The 3MF used tree supports (auto) and a 'Strength' profile with 6 walls. SUPPORTS_ALLOWED is true here; the rim wall at the top end of Z overhangs 12 mm over the tray. Supports on the rim underside only.",
+    "A9: PLA only, Bambu Lab A1 mini, 0.4 nozzle, 0.2 layer, quantity 1 of the shelf and 1 of the test piece (all as in the 3MF).",
+    "A10: '40 mm max inside the bed' is read as the inner plate hanging 40 mm below the floor underside (D36). If 40 mm is the whole depth from the rim top, the plate would be only 25 deep: say so.",
+    "A11: The fit test piece is a separate part on its own plate: cap 4.6 thick (D43), inner plate 8 thick for the first 25 and 6.3 thick for the last 15 (D39 to D42), outer plate 10 thick and 72 deep, gap 72, 30 long (D37), no tray, no ribs. It prints with the cap on the bed (footprint 90 x 30, height 76.6), no supports.",
+    "A20: Revision 8 (2026-12-12): the user reverted the extra 0.5 mm: the tip is 7 - 0.7 = 6.3 thick again (D41), on the shelf and on both test pieces. The cap and floor stay 4.6, the root 8.",
+    "A19: Revision 7 (2026-12-12): the shelf now has the inner plate of the test pieces (user asked where the 45 deg 15 mm drop is in the final render). The root is 8 thick, so its mattress-side face is 1 proud of the tray end: the tray is set back 1 (D45) and is 169 long so the footprint stays 170. The cap of the tests is the floor: 4 -> 4.6 (D7), thickened downwards so the tray inside is unchanged. The test pieces are unchanged. Not yet checked on the ledge: print the inverse L first.",
+    "A18: Revision 6 (2026-12-12): the user corrected the tip to a total reduction of 1.2 mm (0.7 + 0.5), so D41 = 7 - 1.2 = 5.8 (rev 5 had 5.6). It applies to both test pieces; the shelf still has the plain 7 mm inner plate (D1) until a test fits.",
+    "A17: Revision 5 (2026-12-12): the inner plate tip goes from 6.3 to 5.6 thick (D41, user: 'reduce the last 15mm depth by 0.7mm more'), 1.4 below the shelf's 7. 'Adjust the final plate' is read as the print plates: the fit test piece is updated and a third part, the inverse-L (D44 = 20 cap length, my choice), is released on its own plate. The shelf is still unchanged (D1 7, D7 4) until a test fits.",
+    "A16: Revision 3 (2026-12-12) changes only the fit test piece, as the user asked ('first just give me a test'): the inner plate is thinner at its tip and the cap thicker. D1 and D7 of the shelf stay 7 and 4 until the test shows the change works. The test root thickness of 8 (D39) is my choice; the user only said thicker. The thin face is the mattress-side one (the user said 'inner edge'), so the gap D3 is not changed. Say if the 'inner edge' meant something else.",
+    "A12: The 3MF has a 1.9 mm bump at Y about 90, X 15 (the brace foot fillet); it is dropped.",
+    "A14: In the model frame the fit test piece sits beside the shelf at X 100..130 (Y 1..90.5, the plate gap face at Y 8) so the preview and the drawings do not overlap; it is released on its own plate (print.plates).",
+    "A15: Revision 2 applies the structural review (2026-12-12): floor 3 -> 4 mm (D7, thickened downwards so the tray inside is unchanged), fillets R2.5 -> R1 (D13, so a square ledge seats), brace foot Y 154.9 -> 164 and the floor taper dropped (D8, D9, D17, D18). The review put the static safety factor at about 17, the creep margin at about 4 at 23 C and under 2 near 45 C. The ledge corner radius and height are unknown: the fit test piece will show whether it seats.",
+    "A13: The part is 170 in Y and 180 high; a brim of up to 5 mm fits in Y. The 88.6 mm in X leaves plenty of room."
+  ],
+  "open_questions": [
+    {
+      "id": "Q1",
+      "question": "Is 72 the real ledge width or a size to print as given? (assumed: printed as given, A1)",
+      "blocking": false,
+      "answer": "given: 72 inner (user)"
+    }
+  ],
+  "drawing": {
+    "plan_cut_z": 60.0,
+    "dimensions": [
+      {
+        "id": "D1",
+        "view": "top",
+        "from": [
+          30,
+          0,
+          60
+        ],
+        "to": [
+          30,
+          8,
+          60
+        ],
+        "offset": 28
+      },
+      {
+        "id": "D3",
+        "view": "top",
+        "from": [
+          40,
+          8,
+          60
+        ],
+        "to": [
+          40,
+          80,
+          60
+        ],
+        "offset": 18
+      },
+      {
+        "id": "D2",
+        "view": "top",
+        "from": [
+          60,
+          80,
+          60
+        ],
+        "to": [
+          60,
+          90,
+          60
+        ],
+        "offset": 28
+      },
+      {
+        "id": "D36",
+        "view": "top",
+        "from": [
+          16.6,
+          40,
+          60
+        ],
+        "to": [
+          56.6,
+          5,
+          60
+        ],
+        "orient": "horizontal",
+        "offset": 38
+      },
+      {
+        "id": "D38",
+        "view": "top",
+        "from": [
+          16.6,
+          40,
+          60
+        ],
+        "to": [
+          88.6,
+          85,
+          60
+        ],
+        "orient": "horizontal",
+        "offset": 48
+      },
+      {
+        "id": "D4",
+        "view": "top",
+        "from": [
+          0,
+          85,
+          60
+        ],
+        "to": [
+          88.6,
+          85,
+          60
+        ],
+        "offset": 58
+      },
+      {
+        "id": "D31",
+        "view": "top",
+        "from": [
+          30,
+          0,
+          60
+        ],
+        "to": [
+          3,
+          170,
+          60
+        ],
+        "orient": "vertical",
+        "offset": -22
+      },
+      {
+        "id": "D5",
+        "view": "front",
+        "from": [
+          30,
+          0,
+          0
+        ],
+        "to": [
+          30,
+          0,
+          171.4
+        ],
+        "offset": 16
+      },
+      {
+        "id": "D32",
+        "view": "front",
+        "from": [
+          7.5,
+          0,
+          0
+        ],
+        "to": [
+          7.5,
+          0,
+          180
+        ],
+        "offset": -16
+      },
+      {
+        "id": "D41",
+        "view": "side",
+        "from": [
+          115,
+          1.7,
+          40
+        ],
+        "to": [
+          115,
+          8,
+          40
+        ],
+        "offset": 14
+      },
+      {
+        "id": "D39",
+        "view": "side",
+        "from": [
+          115,
+          0,
+          15
+        ],
+        "to": [
+          115,
+          8,
+          15
+        ],
+        "offset": 26
+      },
+      {
+        "id": "D44",
+        "view": "side",
+        "from": [
+          115,
+          108,
+          20
+        ],
+        "to": [
+          115,
+          128,
+          2.3
+        ],
+        "orient": "horizontal",
+        "offset": 14
+      },
+      {
+        "id": "D43",
+        "view": "side",
+        "from": [
+          115,
+          40,
+          0
+        ],
+        "to": [
+          115,
+          40,
+          4.6
+        ],
+        "offset": 14
+      },
+      {
+        "id": "D7",
+        "view": "plan",
+        "from": [
+          12,
+          40,
+          60
+        ],
+        "to": [
+          16.6,
+          40,
+          60
+        ],
+        "offset": 12
+      },
+      {
+        "id": "D11",
+        "view": "plan",
+        "from": [
+          6,
+          1,
+          60
+        ],
+        "to": [
+          6,
+          4,
+          60
+        ],
+        "offset": -12
+      }
+    ]
+  }
+}

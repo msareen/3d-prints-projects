@@ -1,0 +1,45 @@
+{
+  "project": "bed-side-table",
+  "released_utc": "2026-12-12T14:35:17+00:00",
+  "spec_revision": 8,
+  "spec_status": "confirmed",
+  "forced": false,
+  "materials": [
+    "PLA"
+  ],
+  "fits": {
+    "PLA": {
+      "source": "fits.json (printer not named, PLA)",
+      "press": 0.05,
+      "snug": 0.1,
+      "sliding": 0.2,
+      "free": 0.3
+    }
+  },
+  "files": {
+    "bed-side-table-drawing.svg": "34c10dfd5acb9483674ef7415b1d8d32e44ce1cf09c4e3c1c2680eae0bfd4291",
+    "bed-side-table-spec.md": "fa9a28542a54b6ecf932f9ace92e3f41c768756037998086c0599eb1050d241c",
+    "PLA/bed-side-table-fit-test-l.json": "8d077d6ec16a2dff79e773735ee4637c3371885959f36b311e56b5a3aa95e534",
+    "PLA/bed-side-table-fit-test-l.stl": "62051606bfa99c73fdeca2b32b5497b323db1a342bc715819a1d6f5eac658c0b",
+    "PLA/bed-side-table-fit-test.json": "f39bf4ddc58ae5894ded36dc1300e658e7c85ec85ba69a47485448ebc80939b2",
+    "PLA/bed-side-table-fit-test.stl": "823c5d0109e91188d9de3b11bcc0fa0ee16441c44531babc979d791c60cd668d",
+    "PLA/bed-side-table-PLA-fit-test-l.3mf": "3b51e9ebe7e6e7d125019a425f6a29c379ef63023b5ee37b052bbca081643365",
+    "PLA/bed-side-table-PLA-fit-test.3mf": "104b209d51a9009f49a67a37ffcb3005de3a2fa36996eb083251bb086730e4b8",
+    "PLA/bed-side-table-PLA-plates.svg": "bf06878a6d5ce3b2a592fd5269647c878b132498e03fc01b57dc215965423a6b",
+    "PLA/bed-side-table-PLA.3mf": "22152fbb0da85211c290a8ee37094194cd6c44b6e42da8b9993a583e60ecb19a",
+    "PLA/bed-side-table.json": "761e64f763208dee3fc2da397c5bafc2f7449dc4f6cc2196d701a1fcac3168ca",
+    "PLA/bed-side-table.stl": "8c2c0b7a936b86c111cfdb24513291d5ac5119fd1561a981ae88728811d54380",
+    "PLA/print-sheet.md": "211dfa518b02b6e65f437fa1458a346bd498352c117ee88cfed469af5faa3ead"
+  },
+  "printcheck_warnings": {
+    "PLA/bed-side-table-fit-test-l": [
+      "overhang: 44.1 mm2 of downward faces steeper than 45 deg (0.0 mm2 of it flat, not a short bridge); supports needed or redesign (chamfer, teardrop, split)"
+    ],
+    "PLA/bed-side-table-fit-test": [
+      "overhang: 44.1 mm2 of downward faces steeper than 45 deg (0.0 mm2 of it flat, not a short bridge); supports needed or redesign (chamfer, teardrop, split)"
+    ],
+    "PLA/bed-side-table": [
+      "overhang: 2020.1 mm2 of downward faces steeper than 45 deg (1991.7 mm2 of it flat, not a short bridge); supports needed or redesign (chamfer, teardrop, split)"
+    ]
+  }
+}
